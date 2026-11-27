@@ -1,0 +1,371 @@
+/* =====================================================================
+   SmartGST Mobile Camera Barcode Scanner Styles
+   ===================================================================== */
+
+.pos-barcode {
+    gap: 6px;
+    padding: 0 4px 0 10px;
+}
+
+.pos-barcode-cam-btn {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border: none;
+    border-radius: 5px;
+    padding: 6px 10px;
+    margin: 3px 0;
+    background: #0d47a1;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.pos-barcode-cam-btn:hover {
+    background: #0a3a82;
+}
+
+.pos-barcode-cam-btn:active {
+    transform: scale(0.97);
+}
+
+.barcode-input-group {
+    display: flex;
+    align-items: stretch;
+    gap: 6px;
+}
+
+.barcode-input-group .form-control {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.btn-scan-barcode-field {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    border: 1px solid #0d47a1;
+    border-radius: 5px;
+    padding: 0 11px;
+    background: #eaf2ff;
+    color: #0d47a1;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.btn-scan-barcode-field:hover {
+    background: #0d47a1;
+    color: #fff;
+}
+
+/* Native Capacitor ML Kit transparent-webview mode */
+html.smartgst-native-scanning,
+body.smartgst-native-scanning {
+    background: transparent !important;
+    background-color: transparent !important;
+}
+
+body.smartgst-native-scanning > *:not(#smartgstScannerOverlay) {
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+
+/* Fullscreen Scanner Overlay */
+#smartgstScannerOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    background: rgba(10, 15, 28, 0.96);
+    color: #fff;
+    font-family: 'Sora', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    padding: env(safe-area-inset-top, 12px) 16px env(safe-area-inset-bottom, 16px);
+    box-sizing: border-box;
+    visibility: visible !important;
+}
+
+#smartgstScannerOverlay.active {
+    display: flex;
+}
+
+#smartgstScannerOverlay.native-mode {
+    background: transparent !important;
+}
+
+.sgst-scan-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 4px;
+    z-index: 3;
+}
+
+.sgst-scan-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.sgst-scan-badge {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: rgba(13, 71, 161, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+}
+
+.sgst-scan-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+}
+
+.sgst-scan-subtitle {
+    margin: 2px 0 0;
+    font-size: 11.5px;
+    color: rgba(255, 255, 255, 0.8);
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+}
+
+.sgst-scan-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.sgst-scan-icon-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(15, 23, 42, 0.72);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.sgst-scan-icon-btn.active {
+    background: #f59e0b;
+    border-color: #fbbf24;
+    color: #111827;
+}
+
+.sgst-scan-icon-btn.close-btn-scan {
+    background: rgba(220, 38, 38, 0.85);
+    border-color: rgba(248, 113, 113, 0.5);
+}
+
+/* Camera viewport container */
+.sgst-scan-stage {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 16px;
+    margin: 6px 0;
+}
+
+#smartgstQrReader {
+    width: 100%;
+    max-width: 520px;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #000;
+}
+
+#smartgstQrReader video {
+    width: 100% !important;
+    height: auto !important;
+    max-height: 58vh;
+    object-fit: cover;
+    border-radius: 14px;
+}
+
+/* Native viewfinder cutout box */
+.sgst-native-viewfinder {
+    display: none;
+    position: relative;
+    width: min(76vw, 310px);
+    height: min(46vw, 200px);
+    border-radius: 14px;
+    box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.52);
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    overflow: hidden;
+}
+
+#smartgstScannerOverlay.native-mode .sgst-native-viewfinder {
+    display: block;
+}
+
+#smartgstScannerOverlay.native-mode #smartgstQrReader {
+    display: none;
+}
+
+.sgst-corner {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    border-color: #38bdf8;
+    border-style: solid;
+}
+
+.sgst-corner.tl { top: 0; left: 0; border-width: 4px 0 0 4px; border-top-left-radius: 10px; }
+.sgst-corner.tr { top: 0; right: 0; border-width: 4px 4px 0 0; border-top-right-radius: 10px; }
+.sgst-corner.bl { bottom: 0; left: 0; border-width: 0 0 4px 4px; border-bottom-left-radius: 10px; }
+.sgst-corner.br { bottom: 0; right: 0; border-width: 0 4px 4px 0; border-bottom-right-radius: 10px; }
+
+.sgst-laser {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    height: 2.5px;
+    background: linear-gradient(90deg, transparent, #22c55e, #86efac, #22c55e, transparent);
+    box-shadow: 0 0 10px #22c55e;
+    animation: sgstScanLaser 2s ease-in-out infinite;
+}
+
+@keyframes sgstScanLaser {
+    0%, 100% { top: 14%; }
+    50% { top: 84%; }
+}
+
+.sgst-scan-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 8px 0 4px;
+    z-index: 3;
+}
+
+.sgst-scan-status {
+    min-height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    background: rgba(15, 23, 42, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.sgst-scan-status.is-success {
+    background: rgba(21, 128, 61, 0.9);
+    border-color: #4ade80;
+}
+
+.sgst-scan-status.is-error {
+    background: rgba(185, 28, 28, 0.9);
+    border-color: #f87171;
+}
+
+.sgst-scan-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.sgst-mode-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: rgba(15, 23, 42, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+}
+
+.sgst-mode-toggle input {
+    accent-color: #22c55e;
+    width: 16px;
+    height: 16px;
+}
+
+.sgst-manual-entry {
+    display: flex;
+    gap: 6px;
+    flex: 1 1 200px;
+}
+
+.sgst-manual-entry input {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(15, 23, 42, 0.85);
+    color: #fff;
+    font-size: 13px;
+}
+
+.sgst-manual-entry input::placeholder {
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.sgst-manual-entry button {
+    border: none;
+    border-radius: 8px;
+    padding: 8px 14px;
+    background: #0d47a1;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.sgst-done-btn {
+    border: none;
+    border-radius: 10px;
+    padding: 10px 18px;
+    background: #16a34a;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+@media (max-width: 576px) {
+    .pos-barcode-cam-btn span {
+        display: inline;
+    }
+    .btn-scan-barcode-field {
+        padding: 0 10px;
+        font-size: 12px;
+    }
+}

@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartGST® - Accounting Software | Powered by inRGB® Solutions </title>
+
+    <!-- Font Awesome (loaded once) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- jQuery (full build, loaded once, BEFORE jQuery UI and plugins) -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/smoothness/jquery-ui.css">
+
+    <!-- Bootstrap JS (bundle already includes Popper, so no separate Popper file) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <link href="css/loader.css" rel="stylesheet" />
+    <link href="css/styles.css" rel="stylesheet" />
+    <link href="css/responsive.css" rel="stylesheet" />
+    <link href="css/sidebar.css" rel="stylesheet" />
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/simplePagination.js/1.6/simplePagination.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/simplePagination.js/1.6/jquery.simplePagination.min.js"></script>
+
+    <style>
+        /* =====================================================================
+           REPORT GRID
+           - Desktop: 5 columns x 2 rows (9 cards, last slot empty)
+           - Tablet (<=900px): 2 columns x 5 rows
+           - Phone (<=600px): stacked list, natural scroll
+           The wrapper height is set in JS (sizeReportGrid) to the exact space
+           between the top menu and the footer, so the grid fills the screen
+           with no page scroll on desktop/tablet.
+           minmax(0, 1fr) is used so no card can force its row/column bigger
+           than the others (this was the cause of the oversized last card).
+           ===================================================================== */
+        .report-grid {
+            --bg: #f4f6f9;
+            --card: #ffffff;
+            --border: #e7eaf0;
+            --text: #1f2733;
+            --muted: #6b7685;
+            --blue: #2f6fed;
+            --skyblue: #0A75C7;
+            --green: #1e9e6b;
+            --orange: #f2994a;
+            --pink: #e0447a;
+            --purple: #7c5cf0;
+            --teal: #17a2a2;
+            --yellow: #e0a52b;
+            --red: #e0473f;
+            --indigo: #4a56c9;
+            --brown: #a9682f;
+            --radius: 14px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-sizing: border-box;
+            padding: clamp(14px, 2.5vw, 24px);
+        }
+
+            .report-grid * {
+                box-sizing: border-box;
+            }
+
+            .report-grid .page {
+                width: 100%;
+                max-width: 1600px;
+                margin: 0 auto;
+                flex: 1 1 auto;
+                min-height: 0;
+                display: flex;
+            }
+
+            .report-grid .grid {
+                display: grid;
+                grid-template-columns: repeat(5, minmax(0, 1fr));
+                grid-template-rows: repeat(2, minmax(0, 1fr));
+                align-items: stretch;
+                gap: clamp(14px, 2vw, 24px);
+                width: 100%;
+                flex: 1 1 auto;
+                min-height: 0;
+            }
+
+            .report-grid .card {
+                background: var(--card);
+                border: 1px solid var(--border);
+                border-radius: var(--radius);
+                text-align: center;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                box-shadow: 0 1px 2px rgba(20, 30, 50, .03);
+                text-decoration: none;
+                color: inherit;
+                cursor: pointer;
+                padding: clamp(14px, 2vw, 24px);
+                height: 100%;
+                min-height: 0;
+                height: 100%;
+                box-sizing: border-box;
+                align-self: stretch;
+                overflow: hidden;
+                transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+            }
+
+                .report-grid .card:hover {
+                    transform: translateY(-4px);
+                    box-shadow: 0 8px 20px rgba(20,30,50,.10);
+                    border-color: var(--border);
+                    text-decoration: none;
+                    color: inherit;
+                }
+
+                .report-grid .card .circle {
+                    width: clamp(46px, 9vh, 110px);
+                    height: clamp(46px, 9vh, 110px);
+                    border-radius: 50%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: clamp(18px, 4vh, 44px);
+                    margin-bottom: clamp(8px, 1.6vh, 18px);
+                    flex-shrink: 0;
+                }
+
+                    .report-grid .card .circle i {
+                        color: inherit;
+                    }
+
+                .report-grid .card h3 {
+                    font-size: clamp(13px, 2vh, 23px);
+                    font-weight: 700;
+                    margin: 0;
+                    line-height: 1.25;
+                }
+
+            /* ---- Colour helpers (text/icon colour + soft circle background) ---- */
+            .report-grid .c-blue {
+                color: var(--blue);
+            }
+
+            .report-grid .bg-blue {
+                background: #e8f0fe;
+            }
+
+            .report-grid .c-skyblue {
+                color: var(--skyblue);
+            }
+
+            .report-grid .bg-skyblue {
+                background: #e3f1fb;
+            }
+
+            .report-grid .c-green {
+                color: var(--green);
+            }
+            .report-grid .c-strong-blue {
+                color:#0A75C7;
+            }
+
+            .report-grid .bg-green {
+                background: #e5f7ef;
+            }
+
+            .report-grid .c-orange {
+                color: var(--orange);
+            }
+
+            .report-grid .bg-orange {
+                background: #fdece0;
+            }
+
+            .report-grid .c-pink {
+                color: var(--pink);
+            }
+
+            .report-grid .bg-pink {
+                background: #fbe7ee;
+            }
+
+            .report-grid .c-purple {
+                color: var(--purple);
+            }
+
+            .report-grid .bg-purple {
+                background: #efeafd;
+            }
+
+            .report-grid .c-teal {
+                color: var(--teal);
+            }
+
+            .report-grid .bg-teal {
+                background: #e2f5f5;
+            }
+
+            .report-grid .c-yellow {
+                color: var(--yellow);
+            }
+
+            .report-grid .bg-yellow {
+                background: #fbf1de;
+            }
+
+            .report-grid .c-red {
+                color: var(--red);
+            }
+
+            .report-grid .bg-red {
+                background: #fbe6e5;
+            }
+
+            .report-grid .c-indigo {
+                color: var(--indigo);
+            }
+
+            .report-grid .bg-indigo {
+                background: #e7e9fa;
+            }
+
+            .report-grid .c-brown {
+                color: var(--brown);
+            }
+
+            .report-grid .bg-brown {
+                background: #f3e7dc;
+            }
+
+        /* ---- Tablet: 2 columns / 5 rows (fits 9 cards) ---- */
+        @media (max-width: 900px) {
+            .report-grid .grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                grid-template-rows: repeat(5, minmax(0, 1fr));
+            }
+        }
+
+        /* ---- Phone: natural-scroll stacked list ---- */
+        @media (max-width: 600px) {
+            .report-grid {
+                overflow: visible;
+                height: auto !important;
+                max-height: none !important;
+                padding: 16px 14px 30px;
+            }
+
+                .report-grid .page {
+                    display: block;
+                }
+
+                .report-grid .grid {
+                    grid-template-columns: 1fr;
+                    grid-template-rows: none;
+                    gap: 14px;
+                    min-height: 0;
+                }
+
+                .report-grid .card {
+                    flex-direction: row;
+                    justify-content: flex-start;
+                    text-align: left;
+                    height: auto;
+                    min-height: 84px;
+                    padding: 16px 18px;
+                }
+
+                    .report-grid .card .circle {
+                        width: 54px;
+                        height: 54px;
+                        font-size: 22px;
+                        margin-bottom: 0;
+                        margin-right: 16px;
+                    }
+
+                    .report-grid .card h3 {
+                        font-size: 16.5px;
+                    }
+        }
+
+        @media (max-width: 380px) {
+            .report-grid .grid {
+                gap: 12px;
+            }
+
+            .report-grid .card {
+                min-height: 72px;
+                padding: 12px;
+            }
+
+                .report-grid .card .circle {
+                    width: 46px;
+                    height: 46px;
+                    font-size: 20px;
+                    margin-right: 13px;
+                }
+
+                .report-grid .card h3 {
+                    font-size: 15px;
+                }
+        }
+    </style>
+
+</head>
+<body>
+
+    <div id="pageLoader" class="page-loader hidden" aria-hidden="true">
+        <img src="images/loading.gif" alt="Loading...">
+    </div>
+
+    <header>
+        <div class="menu-toggle" aria-label="Toggle navigation">
+            <span class="hamburger">?</span>
+        </div>
+        <div class="header-left">
+            <img src="images/logo.png" alt="Logo" width="200">
+        </div>
+        <div class="header-right">
+            <div class="header-fy-inline">
+                <label for="headerFinancialYear">Financial Year</label>
+                <select id="headerFinancialYear" name="headerFinancialYear">
+                    <option value="25-26" selected>25-26</option>
+                    <option value="24-25">24-25</option>
+                    <option value="23-24">23-24</option>
+                </select>
+            </div>
+            <div class="header-profile-wrap">
+                <button type="button" class="header-icon-btn" id="headerProfileBtn" aria-label="Account menu" aria-expanded="false">
+                    <i class="fa-solid fa-circle-user"></i>
+                </button>
+                <ul class="header-profile-menu" id="headerProfileMenu">
+                    <li><a href="companyprofile.html"><i class="fa-solid fa-building"></i> Company Profile</a></li>
+                    <li><a href="#" id="change-password-link1"><i class="fa-solid fa-key"></i> Change Password</a></li>
+                    <li><a href="templete.html"><i class="fa-solid fa-cogs"></i> Template Setting</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <!-- Bootstrap Modal Structure -->
+    <div class="modal fade" id="myModal" tabindex="-1" aria-labelledby="modalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content modal-invoice">
+                <div class="modal-header">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" id="modalBody">
+                    <!-- External HTML content will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="overlay"></div>
+
+    <div class="top-menu">
+        <h2 class="top-menu-page-title">Report Dashboard</h2>
+        <div class="top-menu-right">
+
+            <a href="login.html?loggedout=1" id="logoutBtn">Logout » </a>
+            <div class="top-menu-item">
+                <a href="#"> My Account <i class="fa-solid fa-caret-down"></i> </a>
+                <ul class="top-submenu">
+                    <li><a href="companyprofile.html"><i class="fa-solid fa-building"></i> Company Profile</a></li>
+                    <li><a href="#" id="change-password-link"><i class="fa-solid fa-key"></i> Change Password</a></li>
+                    <li><a href="templete.html"><i class="fa-solid fa-cogs"></i> Template Setting</a></li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="profileModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Your Profile</h2>
+
+            <!-- Form for User Inputs -->
+            <form id="profileForm">
+                <div class="mb-3">
+                    <label for="userName" class="form-label">
+                        Full Name <span class="text-danger">*</span>
+                    </label>
+                    <input type="text" class="form-control" id="userName" placeholder="Enter your full name">
+                </div>
+                <div class="mb-3">
+                    <label for="userEmail" class="form-label">Email address <span class="text-danger">*</span></label>
+                    <input type="email" class="form-control" id="userEmail" placeholder="Enter your email" required>
+                </div>
+                <div class="mb-3">
+                    <label for="userMobile" class="form-label">Mobile Number <span class="text-danger">*</span></label>
+                    <input type="tel" class="form-control" id="userMobile" placeholder="Enter your mobile number" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Submit</button>
+            </form>
+
+            <!-- Success Alert (Hidden by default) -->
+            <div id="successAlert" class="alert alert-success mt-3" role="alert" style="display: none;">
+                Profile updated successfully!
+            </div>
+        </div>
+    </div>
+
+
+    <div id="changePasswordModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Change Password</h2>
+
+            <form id="changePasswordForm" novalidate>
+                <div class="mb-3 password-wrapper" id="oldPasswordWrapper">
+                    <label for="oldPassword" class="form-label">Old Password</label>
+                    <input type="password" class="form-control" id="oldPassword" required>
+                    <i class="fa-solid fa-eye-slash toggle-password" data-target="oldPassword"></i>
+                    <small class="pw-hint" id="oldPasswordHint"></small>
+                </div>
+                <div class="mb-3 password-wrapper" id="newPasswordWrapper">
+                    <label for="newPassword" class="form-label">New Password</label>
+                    <input type="password" class="form-control" id="newPassword" required minlength="6">
+                    <i class="fa-solid fa-eye-slash toggle-password" data-target="newPassword"></i>
+                    <small class="pw-hint" id="newPasswordHint"></small>
+                </div>
+                <div class="mb-3 password-wrapper" id="confirmPasswordWrapper">
+                    <label for="confirmPassword" class="form-label">Confirm Password</label>
+                    <input type="password" class="form-control" id="confirmPassword" required>
+                    <i class="fa-solid fa-eye-slash toggle-password" data-target="confirmPassword"></i>
+                    <small class="pw-hint" id="confirmPasswordHint"></small>
+                </div>
+                <button type="submit" class="btn btn-primary">Change Password</button>
+            </form>
+
+            <div id="passwordSuccessAlert" class="alert alert-success mt-3">Password changed successfully!</div>
+            <div id="passwordErrorAlert" class="alert alert-danger mt-3">New and Confirm Passwords do not match!</div>
+        </div>
+    </div>
+
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <nav class="mainnav">
+        <div class="sidebar-head">
+            <span class="sidebar-title">SmartGST™ Software</span>
+            <button class="sidebar-collapse-btn" id="sidebarCollapseBtn" aria-label="Collapse menu">
+                <i class="fa-solid fa-angles-left"></i>
+            </button>
+        </div>
+        <div class="company-profile">
+            <div class="company-logo">
+                <img src="images/profile.gif" alt="" id="companyLogo">
+            </div>
+            <div class="company-name" id="companyName">inRGB Solution</div>
+        </div>
+        <ul>
+            <li><a href="../index.html"><i class="fa-solid fa-gauge"></i><span class="label">Dashboard</span></a></li>
+            <li>
+                <a href="#" class="has-submenu"><i class="fa-solid fa-users"></i><span class="label">Clients</span> <i class="fa-solid fa-caret-down"></i></a>
+                <ul class="submenu">
+                    <li><a href="../addclient.html">Add Client</a></li>
+                    <li><a href="viewclient.html">Clients Summary</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="#" class="has-submenu"><i class="fa-solid fa-truck"></i><span class="label">Vendors</span> <i class="fa-solid fa-caret-down"></i></a>
+                <ul class="submenu">
+                    <li><a href="../addvendor.html">Add Vendor</a></li>
+                    <li><a href="viewvendor.html">Vendor Summary</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="#" class="has-submenu"><i class="fa-solid fa-box"></i><span class="label">Products</span> <i class="fa-solid fa-caret-down"></i></a>
+                <ul class="submenu">
+                    <li><a href="../addproduct.html">Add Product</a></li>
+                    <li><a href="viewproducts.html">Product Summary</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="#" class="has-submenu"><i class="fa-solid fa-cart-shopping"></i><span class="label">Sales</span> <i class="fa-solid fa-caret-down"></i></a>
+                <ul class="submenu">
+                    <li><a href="pos-billing.html">POS Billing</a></li>
+                    <li><a href="../addinvoicing.html">Add Invoice</a></li><li><a href="../addproinvoice.html">Add Proforma Invoice</a></li>
+                    <li><a href="../creditnote.html">Credit Note</a></li>
+                    <li><a href="receivablerpt.html">Receivables/Receipts</a></li>
+                    <li><a href="viewreceipts.html">Receipt Summary</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="#" class="has-submenu"><i class="fa-solid fa-basket-shopping"></i><span class="label">Purchase</span> <i class="fa-solid fa-caret-down"></i></a>
+                <ul class="submenu">
+                    <li><a href="../addpurchase.html">Add Purchase</a></li>
+                    <li><a href="../debitnote.html">Debit Note</a></li>
+                    <li><a href="../payableresipt.html">Payable/Receipts</a></li>
+                    <li><a href="../viewpayments.html">Receipt Summary</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="#" class="has-submenu"><i class="fa-solid fa-file-signature"></i><span class="label">Quotation</span> <i class="fa-solid fa-caret-down"></i></a>
+                <ul class="submenu">
+                    <li><a href="../addquote.html">Add Quotation</a></li>
+                    <li><a href="viewquote.html">Quotation Summary</a></li>
+                </ul>
+            </li>
+            <li><a href="viewinventory.html"><i class="fa-solid fa-warehouse"></i><span class="label">Inventory</span></a></li>
+            <li>
+                <a href="#" class="has-submenu">
+                    <i class="fa-solid fa-coins"></i>
+                    <span class="label">Expenses</span>
+                    <i class="fa-solid fa-caret-down"></i>
+                </a>
+                <ul class="submenu">
+                    <li><a href="addexpenses.html">Add Expenses</a></li>
+                    <li><a href="viewexpenses.html">Expenses Summary</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="reports.html"><i class="fa-solid fa-chart-line"></i><span class="label">Reports</span></a>
+            </li>
+            <li><a href="contact.html"><i class="fa-solid fa-envelope"></i><span class="label">Contact</span></a></li>
+            <li class="mobile-logout-item"><a href="login.html?loggedout=1"><i class="fa-solid fa-right-from-bracket"></i><span class="label">Logout</span></a></li>
+        </ul>
+    </nav>
+
+
+    <div class="report-grid">
+        <div class="page">
+            <div class="grid">
+                <a class="card" href="viewinvoicing.html">
+                    <div class="circle bg-blue c-blue"><i class="fa-solid fa-chart-line"></i></div>
+                    <h3 class="c-blue">Sales Summary</h3>
+                </a>
+                <a class="card" href="salesbycustomer.html">
+                    <div class="circle bg-yellow c-yellow"><i class="fa-solid fa-user-tag"></i></div>
+                    <h3 class="c-yellow">Sales Summary by Customer</h3>
+                </a>
+                <a class="card" href="salesbycustomer.html">
+                    <div class="circle bg-yellow c-yellow"><i class="fa-solid fa-user-tag"></i></div>
+                    <h3 class="c-yellow">Sales By HSN Code</h3>
+                </a>
+
+                <a class="card" href="addproinvoice.html">
+                    <div class="circle bg-blue c-strong-blue"><i class="fa-solid fa-receipt fa-1x" c-strong-blue"></i></div>
+                    <h3 class="c-strong-blue">Proforma Invoice Summary</h3>
+                </a>
+
+                <a class="card" href="viewcreditnote.html">
+                    <div class="circle bg-green c-green"><i class="fa-solid fa-file-invoice"></i></div>
+                    <h3 class="c-green">Credit Note Summary</h3>
+                </a>
+
+                <a class="card" href="viewpurchase.html">
+                    <div class="circle bg-brown c-brown"><i class="fa-solid fa-cart-shopping"></i></div>
+                    <h3 class="c-brown">Purchase Summary</h3>
+                </a>
+                <a class="card" href="viewdebitnote.html">
+                    <div class="circle bg-pink c-pink"><i class="fa-solid fa-file-invoice-dollar"></i></div>
+                    <h3 class="c-pink">Debit Note Summary</h3>
+                </a>
+                <a class="card" href="gstrone.html">
+                    <div class="circle bg-purple c-purple"><i class="fa-solid fa-file-lines"></i></div>
+                    <h3 class="c-purple">GSTR-1 (Sales)</h3>
+                </a>
+                <a class="card" href="gstronereturn.html">
+                    <div class="circle bg-red c-red"><i class="fa-solid fa-file-lines"></i></div>
+                    <h3 class="c-red">GSTR-2 (Purchase)</h3>
+                </a>
+
+                <a class="card" href="viewquote.html">
+                    <div class="circle bg-indigo c-indigo"><i class="fa-solid fa-file-signature"></i></div>
+                    <h3 class="c-indigo">Quotation Summary</h3>
+                </a>
+
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-left">
+            <p>Powered By inRGB Solutions Pvt Ltd.,</p>
+        </div>
+        <div class="footer-right">
+            <div class="social-icons">
+                <span class="social-icons-label">Follow Us</span>
+                <i class="fab fa-facebook"></i>
+                <i class="fab fa-youtube"></i>
+                <i class="fab fa-instagram"></i>
+            </div>
+        </div>
+    </footer>
+
+    <nav class="mobile-bottom-nav" id="mobileBottomNav">
+        <a href="../index.html" class="mnav-item active">
+            <i class="fa-solid fa-house"></i>
+            <span>Dashboard</span>
+        </a>
+        <a href="../addclient.html" class="mnav-item">
+            <i class="fa-solid fa-user-plus"></i>
+            <span>Customer</span>
+        </a>
+        <a href="../addinvoicing.html" class="mnav-fab" aria-label="Add Invoice">
+            <i class="fa-solid fa-plus"></i>
+        </a>
+        <a href="../addproduct.html" class="mnav-item">
+            <i class="fa-solid fa-box"></i>
+            <span>Add Product</span>
+        </a>
+        <a href="login.html?loggedout=1" class="mnav-item">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>Logout</span>
+        </a>
+    </nav>
+
+    <script src="js/report.js"></script>
+    <script src="js/loader.js"></script>
+    <script src="js/sales.js"></script>
+
+    <!-- Sizes .report-grid to exactly fill the space between the top menu and
+         the footer, so the cards fill one screen with no page scroll on
+         desktop/tablet. Skipped on phones (<=600px), where CSS uses natural
+         scroll instead. -->
+    <script>
+        function sizeReportGrid() {
+            var wrapper = document.querySelector(".report-grid");
+            var footer = document.querySelector(".footer");
+            if (!wrapper) return;
+
+            if (window.innerWidth <= 600) {
+                wrapper.style.height = "";
+                wrapper.style.maxHeight = "";
+                return;
+            }
+
+            var topOffset = wrapper.getBoundingClientRect().top + window.scrollY;
+            var footerHeight = footer ? footer.offsetHeight : 0;
+            var available = window.innerHeight - topOffset - footerHeight;
+            var finalHeight = Math.max(available, 420);
+
+            wrapper.style.height = finalHeight + "px";
+            wrapper.style.maxHeight = finalHeight + "px";
+        }
+
+        window.addEventListener("load", sizeReportGrid);
+        window.addEventListener("resize", sizeReportGrid);
+        setTimeout(sizeReportGrid, 250);
+    </script>
+
+    <!-- NOTE: rename this file to "changepass.js" (no space) and update the path below -->
+    <script src="js/Change pass.js"></script>
+
+</body>
+
+</html>

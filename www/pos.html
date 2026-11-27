@@ -1,0 +1,199 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POS System</title>
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            display: flex;
+            flex-wrap: wrap;
+        }
+        .products, .cart {
+            flex: 1;
+            min-width: 300px;
+            padding: 10px;
+        }
+        .product {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px;
+            border: 1px solid #ddd;
+            margin: 5px;
+            cursor: pointer;
+            align-items: center;
+        }
+        .product img {
+            width: 50px;
+            height: 50px;
+            margin-right: 10px;
+        }
+        .cart {
+            border-left: 2px solid #ddd;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: center;
+        }
+        .qty-controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .qty-btn {
+            padding: 5px 10px;
+            cursor: pointer;
+            border: none;
+            background: #ddd;
+            margin: 0 5px;
+        }
+        .delete-item {
+            cursor: pointer;
+            color: red;
+            font-size: 18px;
+        }
+        .checkout {
+            background: green;
+            color: white;
+            padding: 10px;
+            text-align: center;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+            .cart {
+                border-left: none;
+                border-top: 2px solid #ddd;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>POS System</h1>
+
+    <div class="container">
+        <div class="products">
+            <div class="product" data-name="Product 1" data-price="10">
+                <img src="https://via.placeholder.com/50" alt="Product 1 Image">
+                <span>Product 1 - $10</span>
+            </div>
+            <div class="product" data-name="Product 2" data-price="15">
+                <img src="https://via.placeholder.com/50" alt="Product 2 Image">
+                <span>Product 2 - $15</span>
+            </div>
+            <div class="product" data-name="Product 3" data-price="20">
+                <img src="https://via.placeholder.com/50" alt="Product 3 Image">
+                <span>Product 3 - $20</span>
+            </div>
+        </div>
+        <div class="cart">
+            <h2>Cart</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Total</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody class="cart-items"></tbody>
+            </table>
+            <h3>Total: $<span id="total-price">0</span></h3>
+            <div class="checkout">Checkout</div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            let cart = [];
+
+            // Event handler for product selection
+            $('.product').click(function() {
+                let name = $(this).data('name');
+                let price = $(this).data('price');
+                let existingProduct = cart.find(item => item.name === name);
+                
+                if (existingProduct) {
+                    existingProduct.qty++;
+                } else {
+                    cart.push({ name, price, qty: 1 });
+                }
+                updateCart();
+            });
+
+            // Update the cart display
+            function updateCart() {
+                let totalPrice = 0;
+                $('.cart-items').empty();
+                cart.forEach((item, index) => {
+                    let itemTotal = item.price * item.qty;
+                    totalPrice += itemTotal;
+                    $('.cart-items').append(`
+                        <tr>
+                            <td>${item.name}</td>
+                            <td>$${item.price}</td>
+                            <td>
+                                <div class="qty-controls">
+                                    <button class="qty-btn decrement" data-index="${index}">-</button>
+                                    <input type="number" min="1" value="${item.qty}" data-index="${index}" class="qty-input" readonly>
+                                    <button class="qty-btn increment" data-index="${index}">+</button>
+                                </div>
+                            </td>
+                            <td>$${itemTotal}</td>
+                            <td><i class="fas fa-trash delete-item" data-index="${index}"></i></td>
+                        </tr>
+                    `);
+                });
+                $('#total-price').text(totalPrice);
+            }
+
+            // Increase quantity
+            $(document).on('click', '.increment', function() {
+                let index = $(this).data('index');
+                cart[index].qty++;
+                updateCart();
+            });
+
+            // Decrease quantity
+            $(document).on('click', '.decrement', function() {
+                let index = $(this).data('index');
+                if (cart[index].qty > 1) {
+                    cart[index].qty--;
+                }
+                updateCart();
+            });
+
+            // Remove item from cart
+            $(document).on('click', '.delete-item', function() {
+                let index = $(this).data('index');
+                cart.splice(index, 1);
+                updateCart();
+            });
+        });
+    </script>
+</body>
+</html>

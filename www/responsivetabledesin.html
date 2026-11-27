@@ -1,0 +1,219 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Table with Actions Menu</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/simplePagination.js/1.6/jquery.simplePagination.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/simplePagination.js/1.6/simplePagination.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            width: 90%;
+            margin: auto;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            display: table;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f4f4f4;
+            cursor: pointer;
+        }
+
+        .action-menu {
+            position: relative;
+            display: inline-block;
+        }
+
+        .action-btn {
+            background-color: #007bff;
+            color: white;
+            padding: 6px 12px;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .dropdown {
+            display: none;
+            position: absolute;
+            background: white;
+            box-shadow: 0px 4px 8px rgba(0,0,0,0.2);
+            min-width: 150px;
+            z-index: 1000;
+            border-radius: 5px;
+        }
+
+            .dropdown a {
+                display: block;
+                padding: 8px;
+                text-decoration: none;
+                color: black;
+            }
+
+                .dropdown a:hover {
+                    background: #f1f1f1;
+                }
+
+        .has-submenu {
+            position: relative;
+        }
+
+        .submenu {
+            display: none;
+            position: absolute;
+            right: 100%;
+            top: 0;
+            background: white;
+            box-shadow: 0px 4px 8px rgba(0,0,0,0.2);
+            min-width: 150px;
+            border-radius: 5px;
+        }
+
+        .has-submenu:hover .submenu {
+            display: block;
+        }
+
+        /* Responsive Table Styles */
+        @media (max-width: 768px) {
+            table, thead, tbody, th, td, tr {
+                display: block;
+            }
+
+            thead {
+                display: none;
+            }
+
+            tr {
+                margin-bottom: 10px;
+                border: 1px solid #ddd;
+                border-radius: 5px;
+                padding: 10px;
+                box-shadow: 0px 2px 4px rgba(0,0,0,0.1);
+            }
+
+            td {
+                border: none;
+                position: relative;
+                padding-left: 50%;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+                td::before {
+                    content: attr(data-label);
+                    position: absolute;
+                    left: 10px;
+                    font-weight: bold;
+                    white-space: nowrap;
+                }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <table id="dataTable">
+            <thead>
+                <tr>
+                    <th>Invoice Number</th>
+                    <th>Customer Name</th>
+                    <th>Date</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Table rows will be inserted here -->
+            </tbody>
+        </table>
+        <div id="pagination"></div>
+    </div>
+
+    <script>
+        $(document).ready(function () {
+            var items = [];
+            for (var i = 1; i <= 50; i++) {
+                var status = i % 2 == 0 ? '<i class="fas fa-check-circle" style="color:green;"></i> Paid' : '<i class="fas fa-exclamation-circle" style="color:red;"></i> Pending';
+                var actionMenu = `
+                        <div class="action-menu">
+                            <button class="action-btn">Actions ▼</button>
+                            <div class="dropdown">
+                                <a href="#">View Details</a>
+                                <a href="#">Edit</a>
+                                <div class="has-submenu">
+                                    <a href="#">More Actions ▶</a>
+                                    <div class="submenu">
+                                        <a href="#">Send Email</a>
+                                        <a href="#">Generate Report</a>
+                                    </div>
+                                </div>
+                                <a href="#" class="delete">Delete</a>
+                            </div>
+                        </div>
+                    `;
+                items.push('<tr>' +
+                    '<td data-label="Invoice Number">INV-' + i + '</td>' +
+                    '<td data-label="Customer Name">Customer ' + i + '</td>' +
+                    '<td data-label="Date">2025-03-03</td>' +
+                    '<td data-label="Amount">$' + (Math.random() * 1000).toFixed(2) + '</td>' +
+                    '<td data-label="Status">' + status + '</td>' +
+                    '<td data-label="Action">' + actionMenu + '</td>' +
+                    '</tr>');
+            }
+
+            var perPage = 10;
+            function showPage(page) {
+                $('#dataTable tbody').html(items.slice((page - 1) * perPage, page * perPage).join(''));
+            }
+
+            $('#pagination').pagination({
+                items: items.length,
+                itemsOnPage: perPage,
+                displayedPages: 3,
+                edges: 1,
+                prevText: "&laquo;",
+                nextText: "&raquo;",
+                onPageClick: function (pageNumber) {
+                    showPage(pageNumber);
+                }
+            });
+
+            showPage(1);
+
+            $(document).on('click', '.action-btn', function (e) {
+                e.stopPropagation();
+                $('.dropdown').hide();
+                $(this).next('.dropdown').toggle();
+            });
+
+            $(document).click(function () {
+                $('.dropdown').hide();
+            });
+
+            $(document).on('click', '.delete', function (e) {
+                e.preventDefault();
+                $(this).closest('tr').remove();
+            });
+        });
+    </script>
+</body>
+</html>

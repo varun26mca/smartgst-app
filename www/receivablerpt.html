@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartGST® - Accounting Software | Powered by inRGB® Solutions </title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap JS, Popper.js -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/smoothness/jquery-ui.css">
+    <link href="css/loader.css" rel="stylesheet" />
+    <link href="css/styles.css" rel="stylesheet" />
+    <link href="css/responsive.css" rel="stylesheet" />
+    <link href="css/sidebar.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/simplePagination.js/1.6/simplePagination.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/simplePagination.js/1.6/jquery.simplePagination.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+
+
+    <style>
+        /* Mobile alignment fix: keep even spacing on stacked form columns,
+           regardless of the no-padding-right utility used for desktop grids */
+        @media (max-width: 767.98px) {
+            .row.gx-3 > [class*="col-"].no-padding-right {
+                padding-right: var(--bs-gutter-x, 0.75rem);
+            }
+
+            .row.gx-3 > [class*="col-"] {
+                padding-left: var(--bs-gutter-x, 0.75rem);
+                padding-right: var(--bs-gutter-x, 0.75rem);
+            }
+
+            /* Left-align all form labels on mobile (instead of centered) */
+            .form-label,
+            .card-body label {
+                text-align: left;
+                display: block;
+                width: 100%;
+            }
+        }
+
+        /* Hover effect: Edit/Delete icons and Excel/PDF icons grow + dim on mouseover */
+        .icon-container a,
+        #btnExcel,
+        #btnPdf {
+            display: inline-block;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+
+            .icon-container a:hover,
+            #btnExcel:hover,
+            #btnPdf:hover {
+                transform: scale(1.15);
+                opacity: 0.8;
+            }
+
+            /* Click effect: icons shrink briefly when pressed */
+            .icon-container a:active,
+            #btnExcel:active,
+            #btnPdf:active {
+                transform: scale(0.9);
+            }
+
+        /* Row hover: light blue background while mouse is over a table row */
+        #tbleffect tbody tr:hover {
+            background-color: #9fcdff;
+            cursor: pointer;
+        }
+    </style>
+
+</head>
+<body>
+
+    <div id="pageLoader" class="page-loader hidden" aria-hidden="true">
+        <img src="images/loading.gif" alt="Loading...">
+    </div>
+
+    <header>
+        <div class="menu-toggle" aria-label="Toggle navigation">
+            <span class="hamburger">?</span>
+        </div>
+        <div class="header-left">
+            <img src="images/logo.png" alt="Logo" width="200">
+        </div>
+        <div class="header-right">
+            <div class="header-fy-inline">
+                <label for="headerFinancialYear">Financial Year</label>
+                <select id="headerFinancialYear" name="headerFinancialYear">
+                    <option value="25-26" selected="">25-26</option>
+                    <option value="24-25">24-25</option>
+                    <option value="23-24">23-24</option>
+                </select>
+            </div>
+            <div class="header-profile-wrap">
+                <button type="button" class="header-icon-btn" id="headerProfileBtn" aria-label="Account menu" aria-expanded="false">
+                    <i class="fa-solid fa-circle-user"></i>
+                </button>
+                <ul class="header-profile-menu" id="headerProfileMenu">
+                    <li><a href="companyprofile.html"><i class="fa-solid fa-building"></i> Company Profile</a></li>
+                    <li><a href="#" id="change-password-link1"><i class="fa-solid fa-key"></i> Change Password</a></li>
+                    <li><a href="templete.html"><i class="fa-solid fa-cogs"></i> Template Setting</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <!-- Bootstrap Modal Structure -->
+    <div class="modal fade" id="myModal" tabindex="-1" aria-labelledby="modalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content modal-invoice">
+                <div class="modal-header">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" id="modalBody">
+                    <!-- External HTML content will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="overlay"></div>
+
+    <div class="top-menu">
+        <h2 class="top-menu-page-title">Invoice Receivables</h2>
+        <div class="top-menu-right">
+
+            <a href="login.html?loggedout=1" id="logoutBtn">Logout » </a>
+            <div class="top-menu-item">
+                <a href=""> My Account <i class="fa-solid fa-caret-down"></i>  </a>
+                <ul class="top-submenu">
+                    <li><a href="companyprofile.html"><i class="fa-solid fa-building"></i>Company Profile</a></li>
+                    <li><a href="#" id="change-password-link"><i class="fa-solid fa-key"></i> Change Password</a></li>
+                    <li><a href="templete.html"><i class="fa-solid fa-cogs"></i>Template Setting</a></li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="profileModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Your Profile</h2>
+
+            <!-- Form for User Inputs -->
+            <form id="profileForm">
+                <div class="mb-3">
+                    <label for="userName" class="form-label">
+                        Full Name <span class="text-danger">*</span>
+                    </label>
+                    <input type="text" class="form-control" id="userName" placeholder="Enter your full name">
+                </div>
+                <div class="mb-3">
+                    <label for="userEmail" class="form-label">Email address <span class="text-danger">*</span></label>
+                    <input type="email" class="form-control" id="userEmail" placeholder="Enter your email" required>
+                </div>
+                <div class="mb-3">
+                    <label for="userMobile" class="form-label">Mobile Number<span class="text-danger">*</span></label>
+                    <input type="tel" class="form-control" id="userMobile" placeholder="Enter your mobile number" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Submit</button>
+            </form>
+
+            <!-- Success Alert (Hidden by default) -->
+            <div id="successAlert" class="alert alert-success mt-3" role="alert" style="display: none;">
+                Profile updated successfully!
+            </div>
+        </div>
+    </div>
+
+
+    <div id="changePasswordModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Change Password</h2>
+
+            <form id="changePasswordForm" novalidate>
+                <div class="mb-3 password-wrapper" id="oldPasswordWrapper">
+                    <label for="oldPassword" class="form-label">Old Password</label>
+                    <input type="password" class="form-control" id="oldPassword" required>
+                    <i class="fa-solid fa-eye-slash toggle-password" data-target="oldPassword"></i>
+                    <small class="pw-hint" id="oldPasswordHint"></small>
+                </div>
+                <div class="mb-3 password-wrapper" id="newPasswordWrapper">
+                    <label for="newPassword" class="form-label">New Password</label>
+                    <input type="password" class="form-control" id="newPassword" required minlength="6">
+                    <i class="fa-solid fa-eye-slash toggle-password" data-target="newPassword"></i>
+                    <small class="pw-hint" id="newPasswordHint"></small>
+                </div>
+                <div class="mb-3 password-wrapper" id="confirmPasswordWrapper">
+                    <label for="confirmPassword" class="form-label">Confirm Password</label>
+                    <input type="password" class="form-control" id="confirmPassword" required>
+                    <i class="fa-solid fa-eye-slash toggle-password" data-target="confirmPassword"></i>
+                    <small class="pw-hint" id="confirmPasswordHint"></small>
+                </div>
+                <button type="submit" class="btn btn-primary">Change Password</button>
+            </form>
+
+            <div id="passwordSuccessAlert" class="alert alert-success mt-3">Password changed successfully!</div>
+            <div id="passwordErrorAlert" class="alert alert-danger mt-3">New and Confirm Passwords do not match!</div>
+        </div>
+    </div>
+
+
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <nav class="mainnav">
+        <div class="sidebar-head">
+            <span class="sidebar-title">SmartGST™ Software</span>
+            <button class="sidebar-collapse-btn" id="sidebarCollapseBtn" aria-label="Collapse menu">
+                <i class="fa-solid fa-angles-left"></i>
+            </button>
+        </div>
+        <div class="company-profile">
+            <div class="company-logo">
+                <!--<a href="profile.html" class="profile-icon" title="Profile">
+                <i class="fa fa-user"></i>
+                        </a>-->
+                <img src="images/profile.gif" alt="" id="companyLogo">
+            </div>
+            <div class="company-name" id="companyName">inRGB Solution</div>
+        </div>
+        <ul>
+            <li><a href="../index.html"><i class="fa-solid fa-gauge"></i><span class="label">Dashboard</span></a></li>
+            <li>
+                <a href="#" class="has-submenu"><i class="fa-solid fa-users"></i><span class="label">Clients</span> <i class="fa-solid fa-caret-down"></i></a>
+                <ul class="submenu">
+                    <li><a href="../addclient.html">Add Client</a></li>
+                    <li><a href="viewclient.html">Clients Summary</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="#" class="has-submenu"><i class="fa-solid fa-truck"></i><span class="label">Vendors</span> <i class="fa-solid fa-caret-down"></i></a>
+                <ul class="submenu">
+                    <li><a href="../addvendor.html">Add Vendor</a></li>
+                    <li><a href="viewvendor.html">Venor Summary</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="#" class="has-submenu"><i class="fa-solid fa-box"></i><span class="label">Products</span> <i class="fa-solid fa-caret-down"></i></a>
+                <ul class="submenu">
+                    <li><a href="../addproduct.html">Add Product</a></li>
+                    <li><a href="viewproducts.html">Product Summary</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="#" class="has-submenu"><i class="fa-solid fa-cart-shopping"></i><span class="label">Sales</span> <i class="fa-solid fa-caret-down"></i></a>
+                <ul class="submenu">
+                    <li><a href="pos-billing.html">POS Billing</a></li>
+                    <li><a href="../addinvoicing.html">Add Invoice</a></li><li><a href="../addproinvoice.html">Add Proforma Invoice</a></li>
+                    <li><a href="../creditnote.html">Credit Note</a></li>
+                    <li><a href="receivablerpt.html">Receivables/Receipts</a></li>
+                    <li><a href="viewreceipts.html">Receipt Summary</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="#" class="has-submenu"><i class="fa-solid fa-basket-shopping"></i><span class="label">Purchase</span> <i class="fa-solid fa-caret-down"></i></a>
+                <ul class="submenu">
+                    <li><a href="../addpurchase.html">Add Purchase</a></li>
+                    <li><a href="../debitnote.html">Debit Note</a></li>
+                    <li><a href="../payableresipt.html">Payable/Receipts</a></li>
+                    <li><a href="../viewpayments.html">Receipt Summary</a></li>
+
+
+                </ul>
+            </li>
+            <li>
+                <a href="#" class="has-submenu"><i class="fa-solid fa-file-signature"></i><span class="label">Quotation</span> <i class="fa-solid fa-caret-down"></i></a>
+                <ul class="submenu">
+                    <li><a href="../addquote.html">Add Quotation</a></li>
+                    <li><a href="viewquote.html">Quotation Summary</a></li>
+                </ul>
+            </li>
+            <li><a href="viewinventory.html"><i class="fa-solid fa-warehouse"></i><span class="label">Inventory</span></a></li>
+            <li>
+                <a href="#" class="has-submenu">
+                    <i class="fa-solid fa-coins"></i>
+                    <span class="label">Expenses</span>
+                    <i class="fa-solid fa-caret-down"></i>
+                </a>
+                <ul class="submenu">
+                    <li>
+                        <a href="addexpenses.html" class="has-submenu"> Add Expenses  </a>
+
+                    </li>
+                    <li>
+                        <a href="viewexpenses.html" class="has-submenu">Expenses Summary  </a>
+
+                    </li>
+                </ul>
+            </li>
+            <li>
+                <a href="reports.html" class="has-submenu"><i class="fa-solid fa-chart-line"></i><span class="label">Reports</span> </a>
+
+            <li><a href="contact.html"><i class="fa-solid fa-envelope"></i><span class="label">Contact</span></a></li>
+            <li class="mobile-logout-item"><a href="login.html?loggedout=1"><i class="fa-solid fa-right-from-bracket"></i><span class="label">Logout</span></a></li>
+        </ul>
+    </nav>
+    <div class="container">
+
+        <div class="row mt-4">
+            <div class="col-md-12">
+                <div class="card h-auto">
+                    <div class="card-header bg-secondary text-white d-flex align-items-center">
+                        <h5 class="dashboard-title mb-0">Search Clients</h5>
+                    </div>
+                    <div class="row mt-4 gx-4 gy-3 align-items-end" style="padding-bottom: 10px;">
+
+                        <!-- Field 1 -->
+                        <!-- Field 1 -->
+                        <div class="col-md-3 col-12">
+                            <label for="searchBoxCustomer" class="form-label" style="display:inline;">
+                                <strong>Select Customer: <span class="text-danger">*</span></strong>
+                            </label>
+                            <div class="position-relative">
+                                <div class="input-group">
+                                    <input type="text" id="searchBoxCustomer" class="form-control" placeholder="Type to search customer...">
+                                    <span class="input-group-text"><i class="fas fa-chevron-down dropdown-arrow"></i></span>
+                                </div>
+                                <div id="autoCompleteListCustomer" class="dropdown-results"></div>
+                            </div>
+                        </div>
+
+                        <!-- Field 2 -->
+                        <div class="col-md-3 col-12">
+                            <label for="searchBoxTxnType" class="form-label" style="display:inline;">
+                                <strong>Select Transcation Type: <span class="text-danger">*</span></strong>
+                            </label>
+                            <div class="position-relative">
+                                <div class="input-group">
+                                    <input type="text" id="searchBoxTxnType" class="form-control" placeholder="Type to search Transcation Type...">
+                                    <span class="input-group-text"><i class="fas fa-chevron-down dropdown-arrow"></i></span>
+                                </div>
+                                <div id="autoCompleteListTxnType" class="dropdown-results"></div>
+                            </div>
+                        </div>
+
+                        <!-- Field 3 -->
+                        <div class="col-md-3 col-12">
+                            <label for="searchBoxPayMode" class="form-label" style="display:inline;">
+                                <strong>Select Payment Mode:<span class="text-danger">*</span></strong>
+                            </label>
+                            <div class="position-relative">
+                                <div class="input-group">
+                                    <input type="text" id="searchBoxPayMode" class="form-control" placeholder="Type to search Mode Type...">
+                                    <span class="input-group-text"><i class="fas fa-chevron-down dropdown-arrow"></i></span>
+                                </div>
+                                <div id="autoCompleteListPayMode" class="dropdown-results"></div>
+                            </div>
+                        </div>
+
+                        <!-- Field 4 -->
+                        <div class="col-md-3 col-12">
+                            <div class="row gx-2">
+                                <label for="referenceNumber" class="form-label">
+                                    <strong>Reference Number: <span class="text-danger">*</span></strong>
+                                </label>
+                                <input type="text" class="form-control" id="referenceNumber" name="referenceNumber" placeholder="Enter Reference Number">
+                            </div>
+                        </div>
+
+                        <!-- Field 5 -->
+                        <div class="col-md-3 col-12">
+                            <div class="row gx-2">
+                                <label for="receiptDate" class="form-label">
+                                    <strong>Receipt Date: <span class="text-danger">*</span></strong>
+                                </label>
+                                <div class="input-group">
+                                    <input type="text" id="receiptDate" class="form-control datepicker" placeholder="Select Date" readonly>
+                                    <span class="input-group-text"><i class="fas fa-calendar-alt"></i></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Field 6 -->
+                        <div class="col-md-3 col-12">
+                            <div class="row gx-2">
+                                <label for="amount" class="form-label">
+                                    <strong>Enter Amount: <span class="text-danger">*</span></strong>
+                                </label>
+                                <input type="text" class="form-control" id="amount" name="amount" placeholder="Enter Amount">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button type="button" id="searchSubmitBtn" class="final1btn-add">
+                    Submit
+                </button>
+            </div>
+        </div>
+
+
+        <div id="tblclientdetails" class="row">
+            <div class="col-12">
+                <div class="table-responsive">
+                    <div class="table-container">
+
+
+                        <table id="tbleffect">
+                            <thead>
+                                <tr>
+                                    <th>S.No</th>
+                                    <th>Employee Name</th>
+                                    <th>Mobile No</th>
+                                    <th>Email</th>
+                                    <th>Department</th>
+                                    <th>PAN Card</th>
+                                    <th>User Name</th>
+                                    <th>Password</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+
+                                <tr style="">
+                                    <td>1</td>
+                                    <td>AJITH KUMAR S</td>
+                                    <td>7339352109</td>
+                                    <td>yesen.sm@gmail.com</td>
+                                    <td>CENTRAL QC</td>
+                                    <td>0</td>
+                                    <td>7339352109</td>
+                                    <td>7339352109</td>
+                                    <td>
+                                        <div class="icon-container">
+                                            <a href="#" id="InvoiceopenModal-1031343" class="InvoiceopenModal"><i class="fa fa-book" title="Ledger Book"></i></a>
+                                            <a href="editclients.html?username=103343" class="Ladgeredit"><i class="fa fa-edit" title="Edit"></i></a>
+                                            <a href="javascript:void(0);" class="deleteClient" onclick="confirmDelete();" style="color:red;" ">
+                                                <i class="fa fa-trash" title="Delete"></i>
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+
+                            <td>2</td>
+                            <td>AJITH MANIKANDAN P</td>
+                            <td>9994637446</td>
+                            <td>ajithaishu1997@gmail.com</td>
+                            <td>BLAST FURNACE 1</td>
+                            <td>ECCPP0415L</td>
+                            <td>9994637446</td>
+                            <td>AJIT1997</td>
+                            <td>
+                                <div class="icon-container">
+                                    <a href="#" id="InvoiceopenModal-10311" class="InvoiceopenModal"><i class="fa fa-book" title="Ledger Book"></i></a>
+                                    <a href="editclients.html?username=10311" class="Ladgeredit"><i class="fa fa-edit" title="Edit"></i></a>
+                                    <a href="javascript:void(0);" class="deleteClient" onclick="confirmDelete();" style="color:red;" ">
+                                        <i class="fa fa-trash" title="Delete"></i>
+                                    </a>
+                                </div>
+                            </td>
+                            </tr>
+
+                            <tr style="">
+                                <td>3</td>
+                                <td>AJITHKUMAR K</td>
+                                <td>9025511767</td>
+                                <td>ajithkumarkbahis@gmail.com</td>
+                                <td>BLAST FURNACE 1</td>
+                                <td>COHPA8449G</td>
+                                <td>9025511767</td>
+                                <td>9025511767</td>
+                                <td>
+                                    <div class="icon-container">
+                                        <a href="#" id="InvoiceopenModal-10358" class="InvoiceopenModal"><i class="fa fa-book" title="Ledger Book"></i></a>
+                                        <a href="editclients.html?username=10358" class="Ladgeredit"><i class="fa fa-edit" title="Edit"></i></a>
+                                        <a href="javascript:void(0);" class="deleteClient" onclick="confirmDelete();" style="color:red;" ">
+                                            <i class="fa fa-trash" title="Delete"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <tr style="">
+                                <td>4</td>
+                                <td>ALAGESAN V</td>
+                                <td>9976602091</td>
+                                <td>NIL</td>
+                                <td>ASP</td>
+                                <td>AXZPA8988K</td>
+                                <td>9976602091</td>
+                                <td>ALAG1978</td>
+                                <td>
+                                    <div class="icon-container">
+                                        <a href="#" id="InvoiceopenModal-10193" class="InvoiceopenModal"><i class="fa fa-book" title="Ledger Book"></i></a>
+                                        <a href="editclients.html?username=10193" class="Ladgeredit"><i class="fa fa-edit" title="Edit"></i></a>
+                                        <a href="javascript:void(0);" class="deleteClient" onclick="confirmDelete();" style="color:red;" ">
+                                            <i class="fa fa-trash" title="Delete"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <tr style="">
+                                <td>5</td>
+                                <td>AMSAKUMAR A</td>
+                                <td>9842568710</td>
+                                <td>amsakumar5@gmail.com</td>
+                                <td>ASP</td>
+                                <td>ALXPA6541L</td>
+                                <td>9842568710</td>
+                                <td>AMSA1986</td>
+                                <td>
+                                    <div class="icon-container">
+                                        <a href="#" id="InvoiceopenModal-10248" class="InvoiceopenModal"><i class="fa fa-book" title="Ledger Book"></i></a>
+                                        <a href="editclients.html?username=10248" class="Ladgeredit"><i class="fa fa-edit" title="Edit"></i></a>
+                                        <a href="javascript:void(0);" class="deleteClient" onclick="confirmDelete();" style="color:red;" ">
+                                            <i class="fa fa-trash" title="Delete"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <tr style="">
+                                <td>6</td>
+                                <td>ANANDAN A</td>
+                                <td>9944826373</td>
+                                <td></td>
+                                <td>QAD</td>
+                                <td>BWYPA8892F</td>
+                                <td>9944826373</td>
+                                <td>ANAN1985</td>
+                                <td>
+                                    <div class="icon-container">
+                                        <a href="#" id="InvoiceopenModal-10171" class="InvoiceopenModal"><i class="fa fa-book" title="Ledger Book"></i></a>
+                                        <a href="editclients.html?username=10171" class="Ladgeredit"><i class="fa fa-edit" title="Edit"></i></a>
+                                        <a href="javascript:void(0);" class="deleteClient" onclick="confirmDelete();" style="color:red;" ">
+                                            <i class="fa fa-trash" title="Delete"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <tr style="">
+                                <td>7</td>
+                                <td>ANANTHA KUMAR A</td>
+                                <td>9789763265</td>
+                                <td>NIL</td>
+                                <td>BLAST FURNACE</td>
+                                <td>BHTPA5860M</td>
+                                <td>9789763265</td>
+                                <td>ANAN1992</td>
+                                <td>
+                                    <div class="icon-container">
+                                        <a href="#" id="InvoiceopenModal-10222" class="InvoiceopenModal"><i class="fa fa-book" title="Ledger Book"></i></a>
+                                        <a href="editclients.html?username=10222" class="Ladgeredit"><i class="fa fa-edit" title="Edit"></i></a>
+                                        <a href="javascript:void(0);" class="deleteClient" onclick="confirmDelete();" style="color:red;" ">
+                                            <i class="fa fa-trash" title="Delete"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <tr style="">
+                                <td>8</td>
+                                <td>ANBALAGAN K</td>
+                                <td>8940752290</td>
+                                <td>anbalagan@gmail.com</td>
+                                <td>BLAST FURNACE</td>
+                                <td>BBQPA6566H</td>
+                                <td>8940752290</td>
+                                <td>ANBA1978</td>
+                                <td>
+                                    <div class="icon-container">
+                                        <a href="#" id="InvoiceopenModal-10129" class="InvoiceopenModal"><i class="fa fa-book" title="Ledger Book"></i></a>
+                                        <a href="editclients.html?username=10129" class="Ladgeredit"><i class="fa fa-edit" title="Edit"></i></a>
+                                        <a href="javascript:void(0);" class="deleteClient" onclick="confirmDelete();" style="color:red;" ">
+                                            <i class="fa fa-trash" title="Delete"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <tr style="">
+                                <td>9</td>
+                                <td>ANBARASAN G</td>
+                                <td>9944295451</td>
+                                <td></td>
+                                <td>SMS CRANE ELE</td>
+                                <td>CIMPA9392P</td>
+                                <td>9944295451</td>
+                                <td>ANBA1989</td>
+                                <td>
+                                    <div class="icon-container">
+                                        <a href="#" id="InvoiceopenModal-10207" class="InvoiceopenModal"><i class="fa fa-book" title="Ledger Book"></i></a>
+                                        <a href="editclients.html?username=10207" class="Ladgeredit"><i class="fa fa-edit" title="Edit"></i></a>
+                                        <a href="javascript:void(0);" class="deleteClient" onclick="confirmDelete();" style="color:red;" ">
+                                            <i class="fa fa-trash" title="Delete"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <tr style="">
+                                <td>10</td>
+                                <td>ANBU SELVA KUMAR P</td>
+                                <td>8489722027</td>
+                                <td>RSPANBU79@GMAIL.COM</td>
+                                <td>UTILITY</td>
+                                <td>BNOPA1008C</td>
+                                <td>8489722027</td>
+                                <td>ANBU1979</td>
+                                <td>
+                                    <div class="icon-container">
+                                        <a href="#" id="InvoiceopenModal-10162" class="InvoiceopenModal"><i class="fa fa-book" title="Ledger Book"></i></a>
+                                        <a href="editclients.html?username=10162" class="Ladgeredit"><i class="fa fa-edit" title="Edit"></i></a>
+                                        <a href="javascript:void(0);" class="deleteClient" onclick="confirmDelete();" style="color:red;" ">
+                                            <i class="fa fa-trash" title="Delete"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <tr style="">
+                                <td>11</td>
+                                <td>ARAVIND G</td>
+                                <td>9489429114</td>
+                                <td>garavind2511@gmail.com</td>
+                                <td>BLAST FURNACE 2</td>
+                                <td>EUAPA8411D</td>
+                                <td>9489429114</td>
+                                <td>9489429114</td>
+                                <td>
+                                    <div class="icon-container">
+                                        <a href="#" id="InvoiceopenModal-10364" class="InvoiceopenModal"><i class="fa fa-book" title="Ledger Book"></i></a>
+                                        <a href="editclients.html?username=10364" class="Ladgeredit"><i class="fa fa-edit" title="Edit"></i></a>
+                                        <a href="javascript:void(0);" class="deleteClient" onclick="confirmDelete();" style="color:red;" ">
+                                            <i class="fa fa-trash" title="Delete"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <tr style="">
+                                <td>12</td>
+                                <td>ARIRAMAN P</td>
+                                <td>9789116710</td>
+                                <td>pharipriya1984@gmail.com</td>
+                                <td>QAD</td>
+                                <td>ALHPA2302H</td>
+                                <td>9789116710</td>
+                                <td>ARIR1984</td>
+                                <td>
+                                    <div class="icon-container">
+                                        <a href="#" id="InvoiceopenModal-10182" class="InvoiceopenModal"><i class="fa fa-book" title="Ledger Book"></i></a>
+                                        <a href="editclients.html?username=10182" class="Ladgeredit"><i class="fa fa-edit" title="Edit"></i></a>
+                                        <a href="javascript:void(0);" class="deleteClient" onclick="confirmDelete();" style="color:red;" ">
+                                            <i class="fa fa-trash" title="Delete"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <tr style="">
+                                <td>13</td>
+                                <td>ARIVALAGAN A</td>
+                                <td>9965227479</td>
+                                <td>arivukayal9277@gmail.com</td>
+                                <td>BLAST FURNACE</td>
+                                <td>BIUPA4137M</td>
+                                <td>9965227479</td>
+                                <td>ARIV1986</td>
+                                <td>
+                                    <div class="icon-container">
+                                        <a href="#" id="InvoiceopenModal-10090" class="InvoiceopenModal"><i class="fa fa-book" title="Ledger Book"></i></a>
+                                        <a href="editclients.html?username=10090" class="Ladgeredit"><i class="fa fa-edit" title="Edit"></i></a>
+                                        <a href="javascript:void(0);" class="deleteClient" onclick="confirmDelete();" style="color:red;" ">
+                                            <i class="fa fa-trash" title="Delete"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <tr style="">
+                                <td>14</td>
+                                <td>ARIVALAGAN K</td>
+                                <td>9578598339</td>
+                                <td>ARIVALAGAN0999@gmail.com</td>
+                                <td>BLAST FURNACE</td>
+                                <td>CFDPA7938B</td>
+                                <td>9578598339</td>
+                                <td>ARIV1980</td>
+                                <td>
+                                    <div class="icon-container">
+                                        <a href="#" id="InvoiceopenModal-10183" class="InvoiceopenModal"><i class="fa fa-book" title="Ledger Book"></i></a>
+                                        <a href="editclients.html?username=10183" class="Ladgeredit"><i class="fa fa-edit" title="Edit"></i></a>
+                                        <a href="javascript:void(0);" class="deleteClient" onclick="confirmDelete();" style="color:red;" ">
+                                            <i class="fa fa-trash" title="Delete"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <tr style="">
+                                <td>15</td>
+                                <td>ARUL MURUGAN G</td>
+                                <td>8122950150</td>
+                                <td>Garulmurugan2@gmail.com</td>
+                                <td>QAD</td>
+                                <td>BXHPA0062R</td>
+                                <td>8122950150</td>
+                                <td>ARUL1987</td>
+                                <td>
+                                    <div class="icon-container">
+                                        <a href="#" id="InvoiceopenModal-10251" class="InvoiceopenModal"><i class="fa fa-book" title="Ledger Book"></i></a>
+                                        <a href="editclients.html?username=10251" class="Ladgeredit"><i class="fa fa-edit" title="Edit"></i></a>
+                                        <a href="javascript:void(0);" class="deleteClient" onclick="confirmDelete();" style="color:red;" ">
+                                            <i class="fa fa-trash" title="Delete"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <tr style="">
+                                <td>16</td>
+                                <td>ARULKUMAR V</td>
+                                <td>9585592797</td>
+                                <td>arulkumarvenkatachalam@gmail.com</td>
+                                <td>BLAST FURNACE</td>
+                                <td>AZWPA6767H</td>
+                                <td>9585592797</td>
+                                <td>ARUL1983</td>
+                                <td>
+                                    <div class="icon-container">
+                                        <a href="#" id="InvoiceopenModal-10302" class="InvoiceopenModal"><i class="fa fa-book" title="Ledger Book"></i></a>
+                                        <a href="editclients.html?username=10302" class="Ladgeredit"><i class="fa fa-edit" title="Edit"></i></a>
+                                        <a href="javascript:void(0);" class="deleteClient" onclick="confirmDelete();" style="color:red;" ">
+                                            <i class="fa fa-trash" title="Delete"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <tr style="">
+                                <td>17</td>
+                                <td>ARUMUGAM G</td>
+                                <td>9080452640</td>
+                                <td>vijayaimuthu@gmail.com</td>
+                                <td>BLAST FURNACE 2</td>
+                                <td>CDVPA6289B</td>
+                                <td>9080452640</td>
+                                <td>9080452640</td>
+                                <td>
+                                    <div class="icon-container">
+                                        <a href="#" id="InvoiceopenModal-10132" class="InvoiceopenModal"><i class="fa fa-book" title="Ledger Book"></i></a>
+                                        <a href="editclients.html?username=10132" class="Ladgeredit"><i class="fa fa-edit" title="Edit"></i></a>
+                                        <a href="javascript:void(0);" class="deleteClient" onclick="confirmDelete();" style="color:red;" ">
+                                            <i class="fa fa-trash" title="Delete"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <tr style="">
+                                <td>18</td>
+                                <td>ARUMUGAM P</td>
+                                <td>9944680749</td>
+                                <td>arumugam.svs73@gmail.com</td>
+                                <td>ASP</td>
+                                <td>BGRPA8439B</td>
+                                <td>9944680749</td>
+                                <td>ARUM1973</td>
+                                <td>
+                                    <div class="icon-container">
+                                        <a href="#" id="InvoiceopenModal-10121" class="InvoiceopenModal"><i class="fa fa-book" title="Ledger Book"></i></a>
+                                        <a href="editclients.html?username=10121" class="Ladgeredit"><i class="fa fa-edit" title="Edit"></i></a>
+                                        <a href="javascript:void(0);" class="deleteClient" onclick="confirmDelete();" style="color:red;" ">
+                                            <i class="fa fa-trash" title="Delete"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <tr style="">
+                                <td>19</td>
+                                <td>ARUNACHALAM R</td>
+                                <td>8760397288</td>
+                                <td>arunachalamranjitham123@gmail.com</td>
+                                <td>QAD</td>
+                                <td>BGAPA4446H</td>
+                                <td>8760397288</td>
+                                <td>ARUN1986</td>
+                                <td>
+                                    <div class="icon-container">
+                                        <a href="#" id="InvoiceopenModal-10174" class="InvoiceopenModal"><i class="fa fa-book" title="Ledger Book"></i></a>
+                                        <a href="editclients.html?username=10174" class="Ladgeredit"><i class="fa fa-edit" title="Edit"></i></a>
+                                        <a href="javascript:void(0);" class="deleteClient" onclick="confirmDelete();" style="color:red;" ">
+                                            <i class="fa fa-trash" title="Delete"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <tr style="">
+                                <td>20</td>
+                                <td>AYYAPPAN C</td>
+                                <td>9750076570</td>
+                                <td>NIL</td>
+                                <td>BLAST FURNACE</td>
+                                <td>CFHPA2157L</td>
+                                <td>9750076570</td>
+                                <td>AYYA1969</td>
+                                <td>
+                                    <div class="icon-container">
+                                        <a href="#" id="InvoiceopenModal-10109" class="InvoiceopenModal"><i class="fa fa-book" title="Ledger Book"></i></a>
+                                        <a href="editclients.html?username=10109" class="Ladgeredit"><i class="fa fa-edit" title="Edit"></i></a>
+                                        <a href="javascript:void(0);" class="deleteClient" onclick="confirmDelete();" style="color:red;" ">
+                                            <i class="fa fa-trash" title="Delete"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <tr style="display: none;">
+                                <td>21</td>
+                                <td>BALACHANDER R</td>
+                                <td>7373682068</td>
+                                <td>bala123@gmail.com</td>
+                                <td>BLAST FURNACE</td>
+                                <td>ETDPR8354E</td>
+                                <td>7373682068</td>
+                                <td>BALA1978</td>
+                                <td>
+                                    <div class="icon-container">
+                                        <a href="#" id="InvoiceopenModal-10295" class="InvoiceopenModal"><i class="fa fa-book" title="Ledger Book"></i></a>
+                                        <a href="editclients.html?username=10295" class="Ladgeredit"><i class="fa fa-edit" title="Edit"></i></a>
+                                        <a href="javascript:void(0);" class="deleteClient" onclick="confirmDelete();" style="color:red;" ">
+                                            <i class="fa fa-trash" title="Delete"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <tr style="display: none;">
+                                <td>22</td>
+                                <td>BALAKRISHNAN S</td>
+                                <td>8220579609</td>
+                                <td>balakrishnans038@gmail.com</td>
+                                <td>BF II LOCO</td>
+                                <td></td>
+                                <td>8220579609</td>
+                                <td>BALA2000</td>
+                                <td>
+                                    <div class="icon-container">
+                                        <a href="#" id="InvoiceopenModal-10314" class="InvoiceopenModal"><i class="fa fa-book" title="Ledger Book"></i></a>
+                                        <a href="editclients.html?username=10314" class="Ladgeredit"><i class="fa fa-edit" title="Edit"></i></a>
+                                        <a href="javascript:void(0);" class="deleteClient" onclick="confirmDelete();" style="color:red;" ">
+                                            <i class="fa fa-trash" title="Delete"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <tr style="display: none;">
+                                <td>23</td>
+                                <td>BALAKUMAR K</td>
+                                <td>9865183083</td>
+                                <td>NIL</td>
+                                <td>BLAST FURNACE</td>
+                                <td>AQJPB2536P</td>
+                                <td>9865183083</td>
+                                <td>BALA1980</td>
+                                <td>
+                                    <div class="icon-container">
+                                        <a href="#" id="InvoiceopenModal-10112" class="InvoiceopenModal"><i class="fa fa-book" title="Ledger Book"></i></a>
+                                        <a href="editclients.html?username=10112" class="Ladgeredit"><i class="fa fa-edit" title="Edit"></i></a>
+                                        <a href="javascript:void(0);" class="deleteClient" onclick="confirmDelete();" style="color:red;" ">
+                                            <i class="fa fa-trash" title="Delete"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+
+
+
+                            </tbody>
+                        </table>
+
+
+
+                        <div class="pagination-container">
+                            <div id="pagination" class="light-theme simple-pagination"><ul><li class="active"><span class="current prev">Prev</span></li><li class="active"><span class="current">1</span></li><li><a href="#page-2" class="page-link">2</a></li><li><a href="#page-3" class="page-link">3</a></li><li><a href="#page-4" class="page-link">4</a></li><li><a href="#page-5" class="page-link">5</a></li><li class="disabled"><span class="ellipse">…</span></li><li><a href="#page-13" class="page-link">13</a></li><li><a href="#page-14" class="page-link">14</a></li><li><a href="#page-2" class="page-link next">Next</a></li></ul></div>
+                        </div>
+
+
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+
+    <footer class="footer">
+        <div class="footer-left">
+            <p>Powered By inRGB Solutions Pvt Ltd.,</p>
+        </div>
+        <div class="footer-right">
+            <div class="social-icons">
+                <span class="social-icons-label">Follow Us</span>
+                <i class="fab fa-facebook"></i>
+                <i class="fab fa-youtube"></i>
+                <i class="fab fa-instagram"></i>
+            </div>
+        </div>
+    </footer>
+
+    <nav class="mobile-bottom-nav" id="mobileBottomNav">
+        <a href="../index.html" class="mnav-item active">
+            <i class="fa-solid fa-house"></i>
+            <span>Dashboard</span>
+        </a>
+        <a href="../addclient.html" class="mnav-item">
+            <i class="fa-solid fa-user-plus"></i>
+            <span>Customer</span>
+        </a>
+        <a href="../addinvoicing.html" class="mnav-fab" aria-label="Add Invoice">
+            <i class="fa-solid fa-plus"></i>
+        </a>
+        <a href="../addproduct.html" class="mnav-item">
+            <i class="fa-solid fa-box"></i>
+            <span>Add Product</span>
+        </a>
+        <a href="login.html?loggedout=1" class="mnav-item">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>Logout</span>
+        </a>
+    </nav>
+    <script src="js/dashboard.js"></script>
+    <script src="js/loader.js"></script>
+ <script>
+     // ---------------------------------------------------------------
+     // 7) Product table pagination + per-column filter/sort
+     //    (#tbleffect / #pagination on the Product Summary page)
+     // ---------------------------------------------------------------
+     $(document).ready(function () {
+
+         const $table = $("#tbleffect");
+         const $pagination = $("#pagination");
+         if (!$table.length || !$pagination.length || !$.fn.pagination) return;
+
+         const itemsPerPage = 15;
+         const $tableRows = $table.find("tbody tr");
+
+         function showPage(page) {
+             const start = (page - 1) * itemsPerPage;
+             const end = start + itemsPerPage;
+             $tableRows.hide().slice(start, end).show();
+         }
+
+         $pagination.pagination({
+             items: $tableRows.length,
+             itemsOnPage: itemsPerPage,
+             cssStyle: "light-theme",
+             onPageClick: function (pageNumber) {
+                 showPage(pageNumber);
+             }
+         });
+
+         showPage(1);
+
+         $(".filter-input").on("keyup", function () {
+             const columnIndex = $(this).data("column");
+             const filterValue = $(this).val().toLowerCase();
+
+             $tableRows.each(function () {
+                 const cellText = $(this).find("td").eq(columnIndex).text().toLowerCase();
+                 $(this).toggle(cellText.includes(filterValue));
+             });
+
+             $pagination.pagination("updateItems", $table.find("tbody tr:visible").length);
+             showPage(1);
+         });
+
+         $("th").on("click", function () {
+             const columnIndex = $(this).data("column");
+             const rows = $tableRows.get();
+             const isAscending = $(this).hasClass("sorted-asc");
+
+             rows.sort(function (a, b) {
+                 const valA = $(a).find("td").eq(columnIndex).text().toLowerCase();
+                 const valB = $(b).find("td").eq(columnIndex).text().toLowerCase();
+                 return isAscending
+                     ? valA.localeCompare(valB, undefined, { numeric: true })
+                     : valB.localeCompare(valA, undefined, { numeric: true });
+             });
+
+             $(this).toggleClass("sorted-asc", !isAscending).toggleClass("sorted-desc", isAscending);
+             $(this).siblings().removeClass("sorted-asc sorted-desc");
+
+             $.each(rows, function (i, row) { $table.find("tbody").append(row); });
+             showPage(1);
+         });
+     });
+ </script>
+</body>
+
+</html>

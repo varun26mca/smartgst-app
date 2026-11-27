@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartGST® - Accounting Software | Powered by inRGB® Solutions </title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap JS, Popper.js   -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/smoothness/jquery-ui.css">
+
+    <link href="css/styles.css" rel="stylesheet" />
+    <link href="css/responsive.css" rel="stylesheet" />
+    <link href="css/sidebar.css" rel="stylesheet" />
+    <link href="css/loader.css" rel="stylesheet" />
+
+    <style>
+        /* ===================================================================
+            CONTACT PAGE — scoped styles. CORPORATE / PROFESSIONAL theme.
+            Reuses the site's existing card / btn-add / form-control language
+            and layers a small set of contact-page-only classes on top so it
+            drops in next to styles.css / responsive.css / sidebar.css without
+            collisions. Palette is a formal, muted slate-grey + steel-blue
+            system — no gradients, no rounded pills, square-ish corners,
+            hairline borders, restrained accent colour used only for
+            emphasis (links, active states, the single CTA banner).
+            =================================================================== */
+
+        :root {
+            --c-ink: #1f2733; /* primary text / headings   */
+            --c-slate: #3b4658; /* secondary text            */
+            --c-muted: #6b7280; /* tertiary / labels         */
+            --c-line: #d7dbe2; /* hairline borders          */
+            --c-panel: #ffffff; /* card background           */
+            --c-surface: #ffffff; /* page background           */
+            --c-header: #22303f; /* formal steel-navy header  */
+            --c-header-2: #2c3e50; /* header secondary tone     */
+            --c-accent: #5b7083; /* muted steel-blue accent   */
+            --c-accent-dark: #43566a; /* accent hover/emphasis     */
+            --c-whatsapp: #2e7d32; /* desaturated, formal green */
+            --c-fy-blue: #2f7dd1; /* Financial Year bar blue   */
+            --contact-radius: 6px;
+        }
+
+        .contact-wrap {
+            background: var(--c-surface);
+            font-family: "Segoe UI",Arial,sans-serif;
+        }
+
+            .contact-wrap, .contact-wrap * {
+                letter-spacing: .1px;
+            }
+
+        /* ---------- Hero ---------- */
+        .contact-hero {
+            background: var(--c-header);
+            border: 1px solid var(--c-header);
+            border-radius: var(--contact-radius);
+            color: #eef1f4;
+            padding: 34px 36px;
+            margin-bottom: 22px;
+            border-left: 4px solid var(--c-accent);
+        }
+
+            .contact-hero h1 {
+                font-size: 1.65rem;
+                font-weight: 600;
+                margin-bottom: 8px;
+                letter-spacing: .2px;
+            }
+
+            .contact-hero p {
+                max-width: 600px;
+                color: #c4ccd6;
+                margin-bottom: 18px;
+                font-size: .95rem;
+            }
+
+        .contact-hero-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .contact-hero-badge {
+            background: transparent;
+            border: 1px solid #4c5c6d;
+            border-radius: 3px;
+            padding: 5px 12px;
+            font-size: .8rem;
+            color: #d5dbe2;
+        }
+
+            .contact-hero-badge i {
+                color: var(--c-accent);
+                margin-right: 4px;
+            }
+
+        /* ---------- Quick contact buttons ---------- */
+        /* ---------- Quick contact buttons — v3 (outline sweep style) ---------- */
+        .quick-contact-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 22px;
+            background: transparent;
+            border: none;
+            overflow: visible;
+        }
+
+        @media (max-width: 767px) {
+            .quick-contact-row {
+                flex-direction: column;
+            }
+        }
+
+        .quick-contact-btn {
+            position: relative;
+            flex: 1 1 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 13px 20px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: .88rem;
+            letter-spacing: .02em;
+            color: var(--c-ink);
+            background: var(--c-panel);
+            border: 1.5px solid var(--c-line);
+            border-radius: 30px;
+            overflow: hidden;
+            z-index: 0;
+            transition: color .3s ease, border-color .3s ease;
+        }
+
+            .quick-contact-btn::after {
+                content: "";
+                position: absolute;
+                top: 0;
+                bottom: 0;
+                left: -10%;
+                width: 0;
+                background: var(--c-fill, var(--c-header-2));
+                z-index: -1;
+                transition: width .35s ease;
+            }
+
+            .quick-contact-btn:hover {
+                color: #fff;
+                border-color: var(--c-fill, var(--c-header-2));
+            }
+
+                .quick-contact-btn:hover::after {
+                    width: 120%;
+                }
+
+            .quick-contact-btn i {
+                font-size: 1rem;
+                flex: 0 0 auto;
+            }
+
+        .qc-call {
+            --c-fill: var(--c-header-2);
+        }
+
+        .qc-whatsapp {
+            --c-fill: var(--c-whatsapp);
+        }
+
+        .qc-email {
+            --c-fill: var(--c-accent-dark);
+        }
+
+        /* ---------- Section card ---------- */
+        .contact-card {
+            background: var(--c-panel);
+            border-radius: var(--contact-radius);
+            border: 1px solid var(--c-line);
+            padding: 22px 24px;
+            margin-bottom: 22px;
+        }
+
+        .contact-card-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--c-ink);
+            margin-bottom: 3px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            border-bottom: 2px solid var(--c-accent);
+            padding-bottom: 10px;
+        }
+
+            .contact-card-title i {
+                color: var(--c-accent);
+                font-size: .95rem;
+            }
+
+        .contact-card-subtitle {
+            color: var(--c-muted);
+            font-size: .85rem;
+            margin: 12px 0 16px;
+        }
+
+        /* ---------- Contact info list ---------- */
+        .info-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+            .info-list li {
+                display: flex;
+                gap: 14px;
+                padding: 12px 0;
+                border-bottom: 1px solid var(--c-line);
+            }
+
+                .info-list li:last-child {
+                    border-bottom: none;
+                }
+
+        .info-icon {
+            flex: 0 0 36px;
+            height: 36px;
+            width: 36px;
+            border-radius: 3px;
+            background: var(--c-surface);
+            border: 1px solid var(--c-line);
+            color: var(--c-accent-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: .9rem;
+        }
+
+        .info-label {
+            font-size: .72rem;
+            text-transform: uppercase;
+            letter-spacing: .06em;
+            color: var(--c-muted);
+            margin-bottom: 2px;
+        }
+
+        .info-value {
+            font-weight: 600;
+            color: var(--c-ink);
+            font-size: .92rem;
+        }
+
+            .info-value a {
+                color: var(--c-ink);
+                text-decoration: none;
+            }
+
+                .info-value a:hover {
+                    color: var(--c-accent-dark);
+                    text-decoration: underline;
+                }
+
+        /* ---------- Services grid ---------- */
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(4,1fr);
+            gap: 1px;
+            background: var(--c-line);
+            border: 1px solid var(--c-line);
+        }
+
+        @media (max-width:991px) {
+            .service-grid {
+                grid-template-columns: repeat(2,1fr);
+            }
+        }
+
+        @media (max-width:575px) {
+            .service-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .service-item {
+            background: var(--c-panel);
+            padding: 18px 12px;
+            text-align: center;
+            transition: .15s;
+        }
+
+            .service-item:hover {
+                background: var(--c-surface);
+            }
+
+            .service-item i {
+                font-size: 1.2rem;
+                color: var(--c-accent-dark);
+                margin-bottom: 8px;
+                display: block;
+            }
+
+            .service-item span {
+                font-size: .82rem;
+                font-weight: 600;
+                color: var(--c-ink);
+            }
+
+        /* ---------- Demo banner ---------- */
+        .demo-banner {
+            background: var(--c-header-2);
+            border-radius: var(--contact-radius);
+            border-left: 4px solid var(--c-accent);
+            padding: 26px 30px;
+            color: #fff;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 22px;
+        }
+
+            .demo-banner h4 {
+                font-weight: 700;
+                margin-bottom: 4px;
+                font-size: 1.05rem;
+                text-transform: uppercase;
+                letter-spacing: .4px;
+            }
+
+            .demo-banner p {
+                margin: 0;
+                color: #c9d1da;
+                font-size: .88rem;
+            }
+
+            .demo-banner .btn-add {
+                background: var(--c-accent);
+                border: 1px solid var(--c-accent);
+                border-radius: 3px;
+                white-space: nowrap;
+            }
+
+                .demo-banner .btn-add:hover {
+                    background: var(--c-accent-dark);
+                }
+
+        /* ---------- Map ---------- */
+        .map-frame {
+            width: 100%;
+            height: 300px;
+            border: 1px solid var(--c-line);
+            border-radius: 3px;
+            filter: grayscale(.15);
+        }
+
+        /* ---------- FAQ accordion — v2 (numbered, accent-bar style) ---------- */
+        .contact-accordion {
+            counter-reset: faq-counter;
+        }
+
+            .contact-accordion .accordion-item {
+                counter-increment: faq-counter;
+                position: relative;
+                background: var(--c-panel);
+                border: 1px solid var(--c-line);
+                border-left: 3px solid var(--c-line);
+                border-radius: 4px;
+                margin-bottom: 8px;
+                overflow: hidden;
+                transition: border-left-color .2s ease;
+            }
+
+                .contact-accordion .accordion-item:has(.accordion-button:not(.collapsed)) {
+                    border-left-color: var(--c-accent);
+                }
+
+            .contact-accordion .accordion-header {
+                margin: 0;
+            }
+
+            .contact-accordion .accordion-button {
+                display: flex;
+                align-items: center;
+                gap: 14px;
+                font-weight: 600;
+                font-size: .88rem;
+                line-height: 1.25;
+                color: var(--c-ink);
+                background: var(--c-panel);
+                border-radius: 0;
+                padding: 0px 0px;
+                min-height: 0;
+                box-shadow: none !important;
+            }
+
+                /* Number badge, replaces default chevron position */
+                .contact-accordion .accordion-button::before {
+                    content: counter(faq-counter, decimal-leading-zero);
+                    flex: 0 0 auto;
+                    font-size: .72rem;
+                    font-weight: 700;
+                    letter-spacing: .03em;
+                    color: var(--c-muted);
+                    background: var(--c-surface);
+                    border: 1px solid var(--c-line);
+                    border-radius: 4px;
+                    padding: 3px 7px;
+                    transition: color .2s ease, border-color .2s ease;
+                }
+
+                .contact-accordion .accordion-button:not(.collapsed)::before {
+                    color: var(--c-accent-dark);
+                    border-color: var(--c-accent);
+                }
+
+                /* Custom plus/minus icon instead of Bootstrap's chevron image */
+                .contact-accordion .accordion-button::after {
+                    content: "";
+                    margin-left: auto;
+                    flex: 0 0 auto;
+                    width: 18px;
+                    height: 18px;
+                    background-image: none;
+                    position: relative;
+                }
+
+                .contact-accordion .accordion-button::after,
+                .contact-accordion .accordion-button::after {
+                    background: none;
+                }
+
+                .contact-accordion .accordion-button .faq-toggle-icon {
+                    margin-left: auto;
+                    flex: 0 0 auto;
+                    width: 20px;
+                    height: 20px;
+                    border-radius: 50%;
+                    border: 1px solid var(--c-line);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    color: var(--c-muted);
+                    font-size: .7rem;
+                    transition: transform .25s ease, background .2s ease, color .2s ease, border-color .2s ease;
+                }
+
+                .contact-accordion .accordion-button:not(.collapsed) .faq-toggle-icon {
+                    background: var(--c-accent);
+                    border-color: var(--c-accent);
+                    color: #fff;
+                    transform: rotate(180deg);
+                }
+
+                .contact-accordion .accordion-button:not(.collapsed) {
+                    background: var(--c-surface);
+                    color: var(--c-ink);
+                }
+
+            .contact-accordion .accordion-body {
+                font-size: .85rem;
+                line-height: 1.55;
+                color: var(--c-slate);
+                padding: 4px 18px 16px 54px; /* left-align with question text, not the number badge */
+                background: var(--c-surface);
+            }
+
+        /* ---------- Support card ---------- */
+        .support-card {
+            background: var(--c-header);
+            border-radius: var(--contact-radius);
+            border-left: 4px solid var(--c-accent);
+            padding: 24px;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+            .support-card i {
+                font-size: 1.7rem;
+                color: var(--c-accent);
+            }
+
+            .support-card h5 {
+                margin-bottom: 4px;
+                font-weight: 700;
+                font-size: .95rem;
+                text-transform: uppercase;
+                letter-spacing: .4px;
+            }
+
+            .support-card p {
+                margin: 0;
+                color: #c4ccd6;
+                font-size: .85rem;
+            }
+
+        /* ---------- Social row ---------- */
+        .social-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+            .social-row a {
+                height: 38px;
+                width: 38px;
+                border-radius: 3px;
+                background: var(--c-surface);
+                border: 1px solid var(--c-line);
+                color: var(--c-accent-dark);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                text-decoration: none;
+                font-size: .95rem;
+                transition: .15s;
+            }
+
+                .social-row a:hover {
+                    background: var(--c-header-2);
+                    border-color: var(--c-header-2);
+                    color: #fff;
+                }
+
+        /* ---------- Business Type select ---------- */
+        .contact-card select.form-control {
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%236b7280' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+            background-size: 11px 7px;
+            padding-right: 36px;
+            cursor: pointer;
+        }
+
+        /* ===================================================================
+            MOBILE BOTTOM NAV — flat white bar with 4 icon+label items and a
+            raised circular centre action button floating above the bar line.
+            Centre button links straight to Call (see HTML).
+            =================================================================== */
+        .mobile-bottom-nav {
+            display: none;
+        }
+
+        @media (max-width: 767px) {
+            .contact-wrap {
+                padding-bottom: 84px;
+            }
+
+            /* Quick contact buttons (Call/WhatsApp/Email/Demo) duplicate the
+            mobile bottom nav actions, so hide them on small screens. */
+            .quick-contact-row {
+                display: none;
+            }
+
+            .mobile-bottom-nav {
+                display: flex;
+                position: fixed;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                z-index: 1060;
+                background: var(--c-panel);
+                border-top: 1px solid var(--c-line);
+                box-shadow: 0 -4px 14px rgba(31,39,51,.12);
+                align-items: flex-end;
+                justify-content: space-around;
+                padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+            }
+
+            .mbn-item {
+                flex: 1 1 0;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 3px;
+                padding: 4px 2px 2px;
+                color: var(--c-muted);
+                text-decoration: none;
+                font-size: .66rem;
+                font-weight: 600;
+                letter-spacing: .01em;
+            }
+
+                .mbn-item i {
+                    font-size: 1.2rem;
+                    line-height: 1;
+                }
+
+                .mbn-item:hover, .mbn-item.active {
+                    color: var(--c-header-2);
+                }
+
+            .mbn-center-wrap {
+                flex: 0 0 auto;
+                position: relative;
+                display: flex;
+                justify-content: center;
+            }
+
+            .mbn-center-btn {
+                width: 52px;
+                height: 52px;
+                border-radius: 50%;
+                margin-top: -28px;
+                background: var(--c-header-2);
+                border: 3px solid var(--c-panel);
+                color: #fff;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.3rem;
+                box-shadow: 0 6px 14px rgba(34,48,63,.35);
+                transition: transform .15s ease, background .15s ease;
+                text-decoration: none;
+            }
+
+                .mbn-center-btn:hover {
+                    background: var(--c-accent-dark);
+                    color: #fff;
+                }
+        }
+    </style>
+</head>
+<body class="dashboard-page">
+
+    <!-- Full-page loading overlay (populated/controlled by js/loader.js) -->
+    <div id="pageLoader" class="page-loader hidden" aria-hidden="true">
+        <img src="images/loading.gif" alt="Loading...">
+    </div>
+
+    <header>
+        <div class="menu-toggle" aria-label="Toggle navigation">
+            <span class="hamburger">?</span>
+        </div>
+        <div class="header-left">
+            <img src="images/logo.png" alt="Logo" width="200">
+        </div>
+        <div class="header-right">
+            <div class="header-fy-inline">
+                <label for="headerFinancialYear">Financial Year</label>
+                <select id="headerFinancialYear" name="headerFinancialYear">
+                    <option value="25-26" selected="">25-26</option>
+                    <option value="24-25">24-25</option>
+                    <option value="23-24">23-24</option>
+                </select>
+            </div>
+            <div class="header-profile-wrap">
+                <button type="button" class="header-icon-btn" id="headerProfileBtn" aria-label="Account menu" aria-expanded="false">
+                    <i class="fa-solid fa-circle-user"></i>
+                </button>
+                <ul class="header-profile-menu" id="headerProfileMenu">
+                    <li><a href="companyprofile.html"><i class="fa-solid fa-building"></i> Company Profile</a></li>
+                    <li><a href="#" id="change-password-link1"><i class="fa-solid fa-key"></i> Change Password</a></li>
+                    <li><a href="templete.html"><i class="fa-solid fa-cogs"></i> Template Setting</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <!-- Bootstrap Modal Structure -->
+    <div class="modal fade" id="myModal" tabindex="-1" aria-labelledby="modalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content modal-invoice">
+                <div class="modal-header">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" id="modalBody">
+                    <!-- External HTML content will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="overlay"></div>
+
+    <div class="top-menu">
+        <h2 class="top-menu-page-title">Contact Us</h2>
+        <div class="top-menu-right">
+            <div class="top-menu-fy">
+                <label for="topFinancialYear">Financial Year</label>
+                <select id="topFinancialYear" name="topFinancialYear">
+                    <option value="25-26" selected>25-26</option>
+                    <option value="24-25">24-25 </option>
+                    <option value="23-24">23-24</option>
+                </select>
+            </div>
+            <!-- Desktop logout link. Hidden on mobile via CSS (#logoutBtn) —
+            mobile shows the Logout item in the fixed bottom nav instead
+            (see .mobile-bottom-nav after the footer below). -->
+            <a href="login.html?loggedout=1" id="logoutBtn">Logout » </a>
+            <div class="top-menu-item">
+                <a href=""> My Account <i class="fa-solid fa-caret-down"></i>  </a>
+                <ul class="top-submenu">
+                    <li><a href="companyprofile.html"><i class="fa-solid fa-building"></i>Company Profile</a></li>
+                    <li><a href="#" id="change-password-link"><i class="fa-solid fa-key"></i> Change Password</a></li>
+                    <li><a href="templete.html"><i class="fa-solid fa-cogs"></i>Template Setting</a></li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="profileModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Your Profile</h2>
+
+            <!-- Form for User Inputs -->
+            <form id="profileForm">
+                <div class="mb-3">
+                    <label for="userName" class="form-label">
+                        Full Name <span class="text-danger">*</span>
+                    </label>
+                    <input type="text" class="form-control" id="userName" placeholder="Enter your full name">
+                </div>
+                <div class="mb-3">
+                    <label for="userEmail" class="form-label">Email address <span class="text-danger">*</span></label>
+                    <input type="email" class="form-control" id="userEmail" placeholder="Enter your email" required>
+                </div>
+                <div class="mb-3">
+                    <label for="userMobile" class="form-label">Mobile Number<span class="text-danger">*</span></label>
+                    <input type="tel" class="form-control" id="userMobile" placeholder="Enter your mobile number" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Submit</button>
+            </form>
+
+            <!-- Success Alert (Hidden by default) -->
+            <div id="successAlert" class="alert alert-success mt-3" role="alert" style="display: none;">
+                Profile updated successfully!
+            </div>
+        </div>
+    </div>
+
+
+    <div id="changePasswordModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Change Password</h2>
+
+            <form id="changePasswordForm" novalidate>
+                <div class="mb-3 password-wrapper" id="oldPasswordWrapper">
+                    <label for="oldPassword" class="form-label">Old Password</label>
+                    <input type="password" class="form-control" id="oldPassword" required>
+                    <i class="fa-solid fa-eye-slash toggle-password" data-target="oldPassword"></i>
+                    <small class="pw-hint" id="oldPasswordHint"></small>
+                </div>
+                <div class="mb-3 password-wrapper" id="newPasswordWrapper">
+                    <label for="newPassword" class="form-label">New Password</label>
+                    <input type="password" class="form-control" id="newPassword" required minlength="6">
+                    <i class="fa-solid fa-eye-slash toggle-password" data-target="newPassword"></i>
+                    <small class="pw-hint" id="newPasswordHint"></small>
+                </div>
+                <div class="mb-3 password-wrapper" id="confirmPasswordWrapper">
+                    <label for="confirmPassword" class="form-label">Confirm Password</label>
+                    <input type="password" class="form-control" id="confirmPassword" required>
+                    <i class="fa-solid fa-eye-slash toggle-password" data-target="confirmPassword"></i>
+                    <small class="pw-hint" id="confirmPasswordHint"></small>
+                </div>
+                <button type="submit" class="btn btn-primary">Change Password</button>
+            </form>
+
+            <div id="passwordSuccessAlert" class="alert alert-success mt-3">Password changed successfully!</div>
+            <div id="passwordErrorAlert" class="alert alert-danger mt-3">New and Confirm Passwords do not match!</div>
+        </div>
+    </div>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <nav class="mainnav">
+        <div class="sidebar-head">
+            <span class="sidebar-title">SmartGST™ Software</span>
+            <button class="sidebar-collapse-btn" id="sidebarCollapseBtn" aria-label="Collapse menu">
+                <i class="fa-solid fa-angles-left"></i>
+            </button>
+        </div>
+        <div class="company-profile">
+            <div class="company-logo">
+                <!--<a href="profile.html" class="profile-icon" title="Profile">
+                <i class="fa fa-user"></i>
+                        </a>-->
+                <img src="images/profile.gif" alt="" id="companyLogo">
+            </div>
+            <div class="company-name" id="companyName">inRGB Solution</div>
+        </div>
+        <ul>
+            <li><a href="../index.html"><i class="fa-solid fa-gauge"></i><span class="label">Dashboard</span></a></li>
+            <li>
+                <a href="#" class="has-submenu"><i class="fa-solid fa-users"></i><span class="label">Clients</span> <i class="fa-solid fa-caret-down"></i></a>
+                <ul class="submenu">
+                    <li><a href="../addclient.html">Add Client</a></li>
+                    <li><a href="viewclient.html">Clients Summary</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="#" class="has-submenu"><i class="fa-solid fa-truck"></i><span class="label">Vendors</span> <i class="fa-solid fa-caret-down"></i></a>
+                <ul class="submenu">
+                    <li><a href="../addvendor.html">Add Vendor</a></li>
+                    <li><a href="viewvendor.html">Venor Summary</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="#" class="has-submenu"><i class="fa-solid fa-box"></i><span class="label">Products</span> <i class="fa-solid fa-caret-down"></i></a>
+                <ul class="submenu">
+                    <li><a href="../addproduct.html">Add Product</a></li>
+                    <li><a href="viewproducts.html">Product Summary</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="#" class="has-submenu"><i class="fa-solid fa-cart-shopping"></i><span class="label">Sales</span> <i class="fa-solid fa-caret-down"></i></a>
+                <ul class="submenu">
+                    <li><a href="pos-billing.html">POS Billing</a></li>
+                    <li><a href="../addinvoicing.html">Add Invoice</a></li><li><a href="../addproinvoice.html">Add Proforma Invoice</a></li>
+                    <li><a href="../creditnote.html">Credit Note</a></li>
+                    <li><a href="receivablerpt.html">Receivables/Receipts</a></li>
+                    <li><a href="viewreceipts.html">Receipt Summary</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="#" class="has-submenu"><i class="fa-solid fa-basket-shopping"></i><span class="label">Purchase</span> <i class="fa-solid fa-caret-down"></i></a>
+                <ul class="submenu">
+                    <li><a href="../addpurchase.html">Add Purchase</a></li>
+                    <li><a href="../debitnote.html">Debit Note</a></li>
+                    <li><a href="../payableresipt.html">Payable/Receipts</a></li>
+                    <li><a href="../viewpayments.html">Receipt Summary</a></li>
+
+
+                </ul>
+            </li>
+            <li>
+                <a href="#" class="has-submenu"><i class="fa-solid fa-file-signature"></i><span class="label">Quotation</span> <i class="fa-solid fa-caret-down"></i></a>
+                <ul class="submenu">
+                    <li><a href="../addquote.html">Add Quotation</a></li>
+                    <li><a href="viewquote.html">Quotation Summary</a></li>
+                </ul>
+            </li>
+            <li><a href="viewinventory.html"><i class="fa-solid fa-warehouse"></i><span class="label">Inventory</span></a></li>
+            <li>
+                <a href="#" class="has-submenu">
+                    <i class="fa-solid fa-coins"></i>
+                    <span class="label">Expenses</span>
+                    <i class="fa-solid fa-caret-down"></i>
+                </a>
+                <ul class="submenu">
+                    <li>
+                        <a href="addexpenses.html" class="has-submenu"> Add Expenses  </a>
+
+                    </li>
+                    <li>
+                        <a href="viewexpenses.html" class="has-submenu">Expenses Summary  </a>
+
+                    </li>
+                </ul>
+            </li>
+            <li>
+                <a href="reports.html" class="has-submenu"><i class="fa-solid fa-chart-line"></i><span class="label">Reports</span> </a>
+
+            <li><a href="contact.html"><i class="fa-solid fa-envelope"></i><span class="label">Contact</span></a></li>
+            <li class="mobile-logout-item"><a href="login.html?loggedout=1"><i class="fa-solid fa-right-from-bracket"></i><span class="label">Logout</span></a></li>
+        </ul>
+    </nav>
+
+    <div class="container contact-wrap">
+        <div>&emsp;</div>
+        <div class="row mt-4">
+            <div class="col-12">
+
+                <!-- ============ HERO ============ -->
+                <div class="contact-hero">
+                    <h1>Let's Talk About Your Business</h1>
+                    <p>Have a question about GST billing, need help with setup, or want to see SmartGST in action? Our team is one call, WhatsApp message, or form away.</p>
+                    <div class="contact-hero-badges">
+                        <span class="contact-hero-badge"><i class="fa-solid fa-check"></i> GST Compliant Billing</span>
+                        <span class="contact-hero-badge"><i class="fa-solid fa-check"></i> Free Demo Available</span>
+                        <span class="contact-hero-badge"><i class="fa-solid fa-check"></i> Dedicated Support Team</span>
+                    </div>
+                </div>
+
+                <!-- ============ QUICK CONTACT BUTTONS ============ -->
+                <div class="quick-contact-row">
+                    <a href="tel:919843555759" class="quick-contact-btn qc-call">
+                        <i class="fa-solid fa-phone"></i> Call Now
+                    </a>
+                    <a href="https://wa.me/919843555759" target="_blank" class="quick-contact-btn qc-whatsapp">
+                        <i class="fa-brands fa-whatsapp"></i> WhatsApp Us
+                    </a>
+                    <a href="mailto:info@inrgb.solutions" class="quick-contact-btn qc-email">
+                        <i class="fa-solid fa-envelope"></i> Email Us
+                    </a>
+                </div>
+
+                <!-- ============ CONTACT INFO + FORM ============ -->
+                <div class="row">
+                    <!-- Contact Information -->
+                    <div class="col-lg-5 col-12">
+                        <div class="contact-card h-100">
+                            <div class="contact-card-title"><i class="fa-solid fa-address-card"></i> Contact Information</div>
+                            <div class="contact-card-subtitle">Reach us directly using any of the details below.</div>
+                            <ul class="info-list">
+                                <li>
+                                    <div class="info-icon"><i class="fa-solid fa-building"></i></div>
+                                    <div>
+                                        <div class="info-label">Company Name</div>
+                                        <div class="info-value">inRGB Solutions Pvt Ltd.</div>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
+                                    <div>
+                                        <div class="info-label">Office Address</div>
+                                        <div class="info-value">Salem, Tamil Nadu 636005, India</div>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="info-icon"><i class="fa-solid fa-phone"></i></div>
+                                    <div>
+                                        <div class="info-label">Mobile Number</div>
+                                        <div class="info-value"><a href="tel:919843555759">+91 98435 55759</a></div>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="info-icon"><i class="fa-brands fa-whatsapp"></i></div>
+                                    <div>
+                                        <div class="info-label">WhatsApp Number</div>
+                                        <div class="info-value"><a href="https://wa.me/919843555759" target="_blank">+91 98435 55759</a></div>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="info-icon"><i class="fa-solid fa-envelope"></i></div>
+                                    <div>
+                                        <div class="info-label">Email Address</div>
+                                        <div class="info-value"><a href="mailto:info@inrgb.solutions">info@inrgb.solutions</a></div>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="info-icon"><i class="fa-solid fa-globe"></i></div>
+                                    <div>
+                                        <div class="info-label">Website</div>
+                                        <div class="info-value"><a href="https://inrgb.solutions/" target="_blank">inrgb.solutions</a></div>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="info-icon"><i class="fa-solid fa-clock"></i></div>
+                                    <div>
+                                        <div class="info-label">Business Hours</div>
+                                        <div class="info-value">Mon - Fri, 10:00 AM - 6:30 PM</div>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form -->
+                    <div class="col-lg-7 col-12">
+                        <div class="contact-card h-100">
+                            <div class="contact-card-title"><i class="fa-solid fa-paper-plane"></i> Send an Enquiry</div>
+                            <div class="contact-card-subtitle">Tell us about your business and we'll get back to you shortly.</div>
+
+                            <form id="contactEnquiryForm" novalidate>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="enqName" class="form-label">Name <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" id="enqName" placeholder="Enter your name" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="enqBusinessName" class="form-label">Business / Shop Name</label>
+                                        <input type="text" class="form-control" id="enqBusinessName" placeholder="Enter business or shop name">
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="enqMobile" class="form-label">Mobile Number <span class="text-danger">*</span></label>
+                                        <input type="tel" class="form-control" id="enqMobile" maxlength="10" placeholder="Enter 10-digit mobile number" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="enqEmail" class="form-label">Email</label>
+                                        <input type="email" class="form-control" id="enqEmail" placeholder="Enter your email">
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="enqCity" class="form-label">City / District</label>
+                                        <input type="text" class="form-control" id="enqCity" placeholder="Enter city or district">
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="enqBusinessType" class="form-label">Business Type</label>
+                                        <select class="form-control" id="enqBusinessType" name="bizType">
+                                            <option value="Retail Shop" selected>Retail Shop</option>
+                                            <option value="Supermarket">Supermarket</option>
+                                            <option value="Pharmacy">Pharmacy</option>
+                                            <option value="Restaurant">Restaurant</option>
+                                            <option value="Wholesale">Wholesale</option>
+                                            <option value="Service Business">Service Business</option>
+                                            <option value="Other">Other</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-12 mb-3">
+                                        <label for="enqMessage" class="form-label">Requirement / Message <span class="text-danger">*</span></label>
+                                        <textarea class="form-control" id="enqMessage" rows="4" placeholder="Tell us what you're looking for..." required></textarea>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn-add">
+                                    <i class="fa-solid fa-paper-plane"></i> Send Enquiry
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ============ SERVICES ============ -->
+                <div class="contact-card">
+                    <div class="contact-card-title"><i class="fa-solid fa-layer-group"></i> GST Billing Software Services</div>
+                    <div class="contact-card-subtitle">Everything your business needs to bill, track and stay GST compliant.</div>
+                    <div class="service-grid">
+                        <div class="service-item"><i class="fa-solid fa-file-invoice-dollar"></i><span>GST Billing &amp; Invoicing</span></div>
+                        <div class="service-item"><i class="fa-solid fa-cash-register"></i><span>POS Billing</span></div>
+                        <div class="service-item"><i class="fa-solid fa-warehouse"></i><span>Inventory Management</span></div>
+                        <div class="service-item"><i class="fa-solid fa-cart-shopping"></i><span>Purchase &amp; Sales Management</span></div>
+                        <div class="service-item"><i class="fa-solid fa-users"></i><span>Customer &amp; Supplier Management</span></div>
+                        <div class="service-item"><i class="fa-solid fa-chart-line"></i><span>GST Reports</span></div>
+                        <div class="service-item"><i class="fa-solid fa-barcode"></i><span>Barcode Billing</span></div>
+                        <div class="service-item"><i class="fa-solid fa-print"></i><span>Thermal Printer Support</span></div>
+                        <div class="service-item"><i class="fa-brands fa-whatsapp"></i><span>WhatsApp Invoice</span></div>
+                        <div class="service-item"><i class="fa-solid fa-chart-pie"></i><span>Business Reports</span></div>
+                        <div class="service-item"><i class="fa-solid fa-user-group"></i><span>Multi-user Billing</span></div>
+                        <div class="service-item"><i class="fa-solid fa-cloud-arrow-up"></i><span>Cloud / Backup Support</span></div>
+                    </div>
+                </div>
+
+                <!-- ============ FREE DEMO ============ -->
+                <div id="demoSection" class="demo-banner">
+                    <div>
+                        <h4>Try Our GST Billing Software</h4>
+                        <p>Discover the right billing solution for your business through a free demo.</p>
+                    </div>
+                    <button type="button" class="btn-add" id="btnRequestDemo">
+                        <i class="fa-solid fa-play"></i> Request Free Demo
+                    </button>
+                </div>
+
+                <!-- ============ MAP ============ -->
+                <div class="contact-card">
+                    <div class="contact-card-title"><i class="fa-solid fa-map-location-dot"></i> Our Location</div>
+                    <div class="contact-card-subtitle">Salem, Tamil Nadu 636005, India</div>
+                    <iframe class="map-frame"
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4370.425051710333!2d78.1319017!3d11.6635712!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3babf1fc40d8e8ab%3A0x20079f385356b3a8!2sinRGB%20Solutions%20Pvt%20Ltd!5e1!3m2!1sen!2sin!4v1787047237433!5m2!1sen!2sin"
+                            width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                </div>
+
+                <!-- ============ FAQ ============ -->
+                <div class="contact-card">
+                    <div class="contact-card-title"><i class="fa-solid fa-circle-question"></i> Frequently Asked Questions</div>
+                    <div class="contact-card-subtitle">Quick answers to common questions before you reach out.</div>
+                    <div class="accordion contact-accordion" id="faqAccordion">
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                    How does the GST Billing Software work?
+                                </button>
+                            </h2>
+                            <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">SmartGST lets you add your products/services, automatically calculates the GST rate, and helps you manage invoices, purchases, inventory, and reports all in one software.</div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                    Is a free demo available?
+                                </button>
+                            </h2>
+                            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">Yes, click the "Request Free Demo" button above and submit your details, and our team will contact you to arrange a demo.</div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                    How is the software installed?
+                                </button>
+                            </h2>
+                            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">Since SmartGST is a cloud-based software, no installation is required. Once login credentials are provided, you can use it directly through your browser.</div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                                    Is barcode printer support available?
+                                </button>
+                            </h2>
+                            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">Yes, SmartGST supports most barcode printers. You can scan a product barcode and add it directly to billing.</div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">
+                                    Is thermal printer support available?
+                                </button>
+                            </h2>
+                            <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">Yes, we support both 2-inch and 3-inch thermal printers. Suitable for retail shops and supermarkets.</div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq6">
+                                    Are GST reports available?
+                                </button>
+                            </h2>
+                            <div id="faq6" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">Yes, reports such as GSTR-1 and GSTR-3B can be generated in the required format and exported.</div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq7">
+                                    How does data backup work?
+                                </button>
+                            </h2>
+                            <div id="faq7" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">Your data is automatically and securely backed up on the cloud. A manual export option is also available if needed.</div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq8">
+                                    How can I get customer support?
+                                </button>
+                            </h2>
+                            <div id="faq8" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">You can contact our support team via Call, WhatsApp, or Email. You'll get a quick response during business hours.</div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- ============ SUPPORT + SOCIAL ============ -->
+                <div class="row">
+                    <div class="col-lg-7 col-12 mb-3">
+                        <div class="support-card h-100">
+                            <i class="fa-solid fa-headset"></i>
+                            <div>
+                                <h5>Need Help?</h5>
+                                <p>Our support team is ready to help you with billing, GST, installation and technical support.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-5 col-12 mb-3">
+                        <div class="contact-card h-100 mb-0">
+                            <div class="contact-card-title"><i class="fa-solid fa-share-nodes"></i> Follow Us</div>
+                            <div class="social-row">
+                                <a href="#" target="_blank" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                                <a href="#" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                                <a href="#" target="_blank" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                                <a href="#" target="_blank" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                                <a href="#" target="_blank" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <div>&emsp;</div>
+
+    <!-- ======================================================= MOBILE BOTTOM NAV -->
+    <!-- 1. Home (was Dashboard icon/label) | 2. WhatsApp | 3. Center = Call Now | 4. Email | 5. Logout (unchanged) -->
+    <nav class="mobile-bottom-nav">
+        <a href="../index.html" class="mbn-item">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+        </a>
+        <a href="https://wa.me/919843555759" target="_blank" class="mbn-item">
+            <i class="fa-brands fa-whatsapp"></i>
+            <span>WhatsApp</span>
+        </a>
+
+        <div class="mbn-center-wrap">
+            <a href="tel:919843555759" class="mbn-center-btn" aria-label="Call us">
+                <i class="fa-solid fa-phone"></i>
+            </a>
+        </div>
+
+        <a href="mailto:info@inrgb.solutions" class="mbn-item">
+            <i class="fa-solid fa-envelope"></i>
+            <span>Email</span>
+        </a>
+        <a href="login.html?loggedout=1" class="mbn-item">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>Logout</span>
+        </a>
+    </nav>
+
+
+    <!-- ======================================================= PAGE SCRIPT -->
+    <script>
+        $(function () {
+            // Mobile number: digits only
+            $('#enqMobile').on('input', function () {
+                this.value = this.value.replace(/\D/g, '').slice(0, 10);
+            });
+
+            // Enquiry form submit
+            $('#contactEnquiryForm').on('submit', function (e) {
+                e.preventDefault();
+
+                var name = $('#enqName').val().trim();
+                var mobile = $('#enqMobile').val().trim();
+                var message = $('#enqMessage').val().trim();
+                var bizType = $('#enqBusinessType').val();
+
+                if (!name || !mobile || !message) {
+                    Swal.fire({
+                        icon: 'warning',
+                        title: 'Missing details',
+                        text: 'Please fill Name, Mobile Number and Requirement / Message before sending your enquiry.'
+                    });
+                    return;
+                }
+                if (mobile.length !== 10) {
+                    Swal.fire({
+                        icon: 'warning',
+                        title: 'Invalid mobile number',
+                        text: 'Please enter a valid 10-digit mobile number.'
+                    });
+                    return;
+                }
+
+                // TODO: wire this up to the actual enquiry-save endpoint.
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Enquiry Sent!',
+                    text: 'Thank you, ' + name + '. Our team will contact you shortly.'
+                });
+
+                this.reset();
+            });
+
+            // Request Free Demo button -> scroll to form and prefill message
+            $('#btnRequestDemo').on('click', function () {
+                $('html, body').animate({ scrollTop: $('#contactEnquiryForm').offset().top - 90 }, 400);
+                if (!$('#enqMessage').val()) {
+                    $('#enqMessage').val('I would like to request a free demo of SmartGST billing software.');
+                }
+                $('#enqName').trigger('focus');
+            });
+
+            // Header profile dropdown: tap-to-toggle. Needed because iOS
+            // Safari does not reliably move focus to a tapped <button>, so
+            // the CSS :focus-within fallback alone can't be trusted on
+            // mobile. Closes on outside tap and on Escape.
+            $('#headerProfileBtn').on('click', function (e) {
+                e.stopPropagation();
+                var $btn = $(this);
+                var $menu = $('#headerProfileMenu');
+                var isOpen = $menu.hasClass('show');
+                $menu.toggleClass('show', !isOpen);
+                $btn.attr('aria-expanded', String(!isOpen));
+            });
+
+            $(document).on('click', function (e) {
+                if (!$(e.target).closest('.header-profile-wrap').length) {
+                    $('#headerProfileMenu').removeClass('show');
+                    $('#headerProfileBtn').attr('aria-expanded', 'false');
+                }
+            });
+
+            $(document).on('keydown', function (e) {
+                if (e.key === 'Escape') {
+                    $('#headerProfileMenu').removeClass('show');
+                    $('#headerProfileBtn').attr('aria-expanded', 'false');
+                }
+            });
+
+            // Keep the mobile header's Financial Year selector and the
+            // desktop top-menu one in sync — moved to js/header.js.
+        });
+    </script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/loader.js"></script>
+    <script src="js/header.js"></script>
+
+
+</body>
+</html>

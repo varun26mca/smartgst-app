@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartGST® - POS Billing | Powered by inRGB® Solutions </title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- SweetAlert2: REQUIRED — Swal.fire(...) is called by Save, Save &
+         Print, Cancel, Save Draft, Add Product, and Edit Cart Item. Without
+         this script, every one of those buttons throws "Swal is not
+         defined" in the console the moment it's clicked, so nothing
+         visibly happens even though the click itself is registering. -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+
+    <!-- Bootstrap JS, Popper.js   -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/smoothness/jquery-ui.css">
+
+    <link href="css/styles.css" rel="stylesheet" />
+    <link href="css/responsive.css" rel="stylesheet" />
+    <link href="css/sidebar.css" rel="stylesheet" />
+    <!-- Loading overlay styles (used by dashboard.js on sidebar nav clicks) -->
+    <link href="css/loader.css" rel="stylesheet" />
+
+    <link href="css/pos.css" rel="stylesheet" />
+    <link href="css/barcode-scanner.css" rel="stylesheet" />
+
+</head>
+<body class="dashboard-page">
+
+ 
+    <div id="pageLoader" class="page-loader hidden" aria-hidden="true">
+        <img src="images/loading.gif" alt="Loading...">
+    </div>
+
+ 
+    <div class="modal fade" id="myModal" tabindex="-1" aria-labelledby="modalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content modal-invoice">
+                <div class="modal-header">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" id="modalBody">
+                 
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="overlay"></div>
+
+    <div class="top-menu">
+        <h2 class="top-menu-page-title">POS Billing</h2>
+        <div class="top-menu-right">
+
+            <a href="login.html?loggedout=1" id="logoutBtn">Logout » </a>
+            <div class="top-menu-item">
+                <a href=""> My Account <i class="fa-solid fa-caret-down"></i>  </a>
+                <ul class="top-submenu">
+                    <li><a href="companyprofile.html"><i class="fa-solid fa-building"></i>Company Profile</a></li>
+                    <li><a href="#" id="change-password-link"><i class="fa-solid fa-key"></i> Change Password</a></li>
+                    <li><a href="templete.html"><i class="fa-solid fa-cogs"></i>Template Setting</a></li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="profileModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Your Profile</h2>
+
+   
+            <form id="profileForm">
+                <div class="mb-3">
+                    <label for="userName" class="form-label">
+                        Full Name <span class="text-danger">*</span>
+                    </label>
+                    <input type="text" class="form-control" id="userName" placeholder="Enter your full name">
+                </div>
+                <div class="mb-3">
+                    <label for="userEmail" class="form-label">Email address <span class="text-danger">*</span></label>
+                    <input type="email" class="form-control" id="userEmail" placeholder="Enter your email" required>
+                </div>
+                <div class="mb-3">
+                    <label for="userMobile" class="form-label">Mobile Number<span class="text-danger">*</span></label>
+                    <input type="tel" class="form-control" id="userMobile" placeholder="Enter your mobile number" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Submit</button>
+            </form>
+
+     
+            <div id="successAlert" class="alert alert-success mt-3" role="alert" style="display: none;">
+                Profile updated successfully!
+            </div>
+        </div>
+    </div>
+
+
+    <div id="changePasswordModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Change Password</h2>
+
+            <form id="changePasswordForm" novalidate>
+                <div class="mb-3 password-wrapper" id="oldPasswordWrapper">
+                    <label for="oldPassword" class="form-label">Old Password</label>
+                    <input type="password" class="form-control" id="oldPassword" required>
+                    <i class="fa-solid fa-eye-slash toggle-password" data-target="oldPassword"></i>
+                    <small class="pw-hint" id="oldPasswordHint"></small>
+                </div>
+                <div class="mb-3 password-wrapper" id="newPasswordWrapper">
+                    <label for="newPassword" class="form-label">New Password</label>
+                    <input type="password" class="form-control" id="newPassword" required minlength="6">
+                    <i class="fa-solid fa-eye-slash toggle-password" data-target="newPassword"></i>
+                    <small class="pw-hint" id="newPasswordHint"></small>
+                </div>
+                <div class="mb-3 password-wrapper" id="confirmPasswordWrapper">
+                    <label for="confirmPassword" class="form-label">Confirm Password</label>
+                    <input type="password" class="form-control" id="confirmPassword" required>
+                    <i class="fa-solid fa-eye-slash toggle-password" data-target="confirmPassword"></i>
+                    <small class="pw-hint" id="confirmPasswordHint"></small>
+                </div>
+                <button type="submit" class="btn btn-primary">Change Password</button>
+            </form>
+
+            <div id="passwordSuccessAlert" class="alert alert-success mt-3">Password changed successfully!</div>
+            <div id="passwordErrorAlert" class="alert alert-danger mt-3">New and Confirm Passwords do not match!</div>
+        </div>
+    </div>
+
+
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <nav class="mainnav">
+        <div class="sidebar-head">
+            <span class="sidebar-title">SmartGST™ Software</span>
+            <button class="sidebar-collapse-btn" id="sidebarCollapseBtn" aria-label="Collapse menu">
+                <i class="fa-solid fa-angles-left"></i>
+            </button>
+        </div>
+        <div class="company-profile">
+            <div class="company-logo"> 
+                <img src="images/profile.gif" alt="" id="companyLogo">
+            </div>
+            <div class="company-name" id="companyName">inRGB Solution</div>
+        </div>
+        <ul>
+            <li><a href="../index.html"><i class="fa-solid fa-gauge"></i><span class="label">Dashboard</span></a></li>
+            <li>
+                <a href="#" class="has-submenu"><i class="fa-solid fa-users"></i><span class="label">Clients</span> <i class="fa-solid fa-caret-down"></i></a>
+                <ul class="submenu">
+                    <li><a href="../addclient.html">Add Client</a></li>
+                    <li><a href="viewclient.html">Clients Summary</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="#" class="has-submenu"><i class="fa-solid fa-truck"></i><span class="label">Vendors</span> <i class="fa-solid fa-caret-down"></i></a>
+                <ul class="submenu">
+                    <li><a href="../addvendor.html">Add Vendor</a></li>
+                    <li><a href="viewvendor.html">Venor Summary</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="#" class="has-submenu"><i class="fa-solid fa-box"></i><span class="label">Products</span> <i class="fa-solid fa-caret-down"></i></a>
+                <ul class="submenu">
+                    <li><a href="../addproduct.html">Add Product</a></li>
+                    <li><a href="viewproducts.html">Product Summary</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="#" class="has-submenu"><i class="fa-solid fa-cart-shopping"></i><span class="label">Sales</span> <i class="fa-solid fa-caret-down"></i></a>
+                <ul class="submenu">
+                    <li><a href="pos-billing.html">POS Billing</a></li>
+                    <li><a href="../addinvoicing.html">Add Invoice</a></li><li><a href="../addproinvoice.html">Add Proforma Invoice</a></li>
+                    <li><a href="../creditnote.html">Credit Note</a></li>
+                    <li><a href="receivablerpt.html">Receivables/Receipts</a></li>
+                    <li><a href="viewreceipts.html">Receipt Summary</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="#" class="has-submenu"><i class="fa-solid fa-basket-shopping"></i><span class="label">Purchase</span> <i class="fa-solid fa-caret-down"></i></a>
+                <ul class="submenu">
+                    <li><a href="../addpurchase.html">Add Purchase</a></li>
+                    <li><a href="../debitnote.html">Debit Note</a></li>
+                    <li><a href="../payableresipt.html">Payable/Receipts</a></li>
+                    <li><a href="../viewpayments.html">Receipt Summary</a></li>
+
+
+                </ul>
+            </li>
+            <li>
+                <a href="#" class="has-submenu"><i class="fa-solid fa-file-signature"></i><span class="label">Quotation</span> <i class="fa-solid fa-caret-down"></i></a>
+                <ul class="submenu">
+                    <li><a href="../addquote.html">Add Quotation</a></li>
+                    <li><a href="viewquote.html">Quotation Summary</a></li>
+                </ul>
+            </li>
+            <li><a href="viewinventory.html"><i class="fa-solid fa-warehouse"></i><span class="label">Inventory</span></a></li>
+            <li>
+                <a href="#" class="has-submenu">
+                    <i class="fa-solid fa-coins"></i>
+                    <span class="label">Expenses</span>
+                    <i class="fa-solid fa-caret-down"></i>
+                </a>
+                <ul class="submenu">
+                    <li>
+                        <a href="addexpenses.html" class="has-submenu"> Add Expenses  </a>
+
+                    </li>
+                    <li>
+                        <a href="viewexpenses.html" class="has-submenu">Expenses Summary  </a>
+
+                    </li>
+                </ul>
+            </li>
+            <li>
+                <a href="reports.html" class="has-submenu"><i class="fa-solid fa-chart-line"></i><span class="label">Reports</span> </a>
+
+            <li><a href="contact.html"><i class="fa-solid fa-envelope"></i><span class="label">Contact</span></a></li>
+            <li class="mobile-logout-item"><a href="login.html?loggedout=1"><i class="fa-solid fa-right-from-bracket"></i><span class="label">Logout</span></a></li>
+        </ul>
+    </nav>
+    <!-- ======================================================= ADD NEW PRODUCT MODAL -->
+    <div id="addnewproduct" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2 class="table-title" id="productModalTitle">Add New Product</h2>
+            <hr class="title-line">
+            <form id="addProductForm" novalidate>
+                <div class="row">
+                    <div class="col-md-6">
+                        <!-- Row 1: Product Name / Product Code / Discount % -->
+                        <div class="row mb-3">
+                            <div class="col-md-4">
+                                <label for="productName" class="form-label">Product Name <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="productName" name="productName" placeholder="Enter Product Name">
+                            </div>
+                            <div class="col-md-4">
+                                <label for="productCode" class="form-label">Product Code <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="productCode" name="productCode" placeholder="Enter Product Code">
+                            </div>
+                            <div class="col-md-4">
+                                <label for="discountPercent" class="form-label">Discount %</label>
+                                <input type="text" class="form-control" id="discountPercent" name="discountPercent"
+                                       placeholder="Enter Discount %" inputmode="decimal" maxlength="5"
+                                       onkeypress="return allowNumericKeypress(event, true)"
+                                       oninput="sanitizeNumericInput(this, true)">
+                            </div>
+                        </div>
+                        <!-- Barcode Row: Scan with Mobile Camera or Type -->
+                        <div class="row mb-3">
+                            <div class="col-md-12">
+                                <label for="productBarcode" class="form-label">Barcode <small class="text-muted">(Scan with camera or type)</small></label>
+                                <div class="barcode-input-group">
+                                    <input type="text" class="form-control" id="productBarcode" name="productBarcode" placeholder="Scan or enter product barcode">
+                                    <button type="button" id="btnScanModalBarcode" class="btn-scan-barcode-field" onclick="scanBarcodeForProductModal()">
+                                        <i class="fa-solid fa-camera"></i> Scan Barcode
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Row 2: HSN Code / Unit Price / GST % (Discount % sits directly above GST %) -->
+                        <div class="row mb-3">
+                            <div class="col-md-4">
+                                <label for="hsnCode" class="form-label">HSN Code <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="hsnCode" name="hsnCode" placeholder="Enter HSN Code" maxlength="8">
+                            </div>
+                            <div class="col-md-4">
+                                <label for="unitPrice" class="form-label">Unit Price (₹) <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="unitPrice" name="unitPrice"
+                                       placeholder="Enter Unit Price" inputmode="decimal"
+                                       onkeypress="return allowNumericKeypress(event, true)"
+                                       oninput="sanitizeNumericInput(this, true)">
+                            </div>
+                            <div class="col-md-4">
+                                <label for="gstPercent" class="form-label">GST % <span class="text-danger">*</span></label>
+                                <select class="form-control" id="gstPercent" name="gstPercent">
+                                    <option value="">Select GST %</option>
+                                    <option value="0">0%</option>
+                                    <option value="5">5%</option>
+                                    <option value="12">12%</option>
+                                    <option value="18">18%</option>
+                                    <option value="28">28%</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="productCategory" class="form-label">
+                                    Category <span class="text-danger">*</span>
+                                    <a href="#" id="toggleInlineCatBtn" class="inline-addcat-link" onclick="toggleInlineAddCategory(); return false;">
+                                        <i class="fa-solid fa-plus"></i> New category
+                                    </a>
+                                </label>
+                                <select class="form-control" id="productCategory" name="productCategory">
+                                    <option value="">Select Category</option>
+                                    <optgroup label="Men's Wear">
+                                        <option value="Men's Top">Men's Top</option>
+                                        <option value="Men's Bottom">Men's Bottom</option>
+                                    </optgroup>
+                                    <optgroup label="Women's Wear">
+                                        <option value="Women's Top">Women's Top</option>
+                                        <option value="Women's Bottom">Women's Bottom</option>
+                                    </optgroup>
+                                    <optgroup label="Kids Wear">
+                                        <option value="Kids Wear">Kids Wear</option>
+                                    </optgroup>
+                                    <optgroup label="Other">
+                                        <option value="Others">Others</option>
+                                    </optgroup>
+                                </select>
+
+                                <!-- ================= Inline "Add Category / Sub Category"
+                                mini-form. Hidden by default; expanded either by the
+                                "+ New category" link above, or automatically when the
+                                header-level "Add Category" button (see .pos-addcat-group
+                                in the main POS layout below) opens this modal via
+                                openAddCategoryFromHeader(). Creating a category here adds
+                                it straight into the Category dropdown (as a new optgroup
+                                if needed) AND adds a matching filter tab to the product
+                                grid's category tabs, so it's usable immediately without a
+                                page reload. ================= -->
+
+                            </div>
+                            <div class="col-md-6">
+                                <label for="productImageFile" class="form-label">Product Image </label>
+                                <input type="file" class="form-control" id="productImageFile" name="productImageFile" accept="image/*" capture="environment" onchange="previewProductImage()">
+                            </div>
+                        </div>
+                        <div class="row mb-3" id="productImagePreviewRow" style="display:none;">
+                            <div class="col-md-12">
+                                <label class="form-label">Image Preview</label><br>
+                                <img id="productImagePreview" src="" alt="Preview" style="max-height:90px; border:1px solid #e5e7eb; border-radius:6px; padding:4px;">
+                            </div>
+                        </div>
+                        <div id="inlineAddCategorySection" class="inline-addcat-section" style="display: block;">
+                            <div class="row col-lg-6 gy-2">
+                                <div class="col-md-8 col-12">
+                                    <label class="form-label" style="font-size:11px;">Category Name</label>
+                                    <input type="text" id="newCategoryName" class="form-control form-control-sm" placeholder="e.g. Men's Wear">
+                                </div>
+                                <div class="col-md-4 col-12">
+                                    <button type="button" class="btn-add-category-confirm" onclick="addNewCategoryOption()">
+                                        <i class="fa-solid fa-check"></i> Add Category
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="productDescription" class="form-label">Product Description</label>
+                        <textarea class="form-control" id="productDescription" name="productDescription" rows="5" placeholder="Enter Product Description"></textarea>
+                    </div>
+                </div>
+                <button type="submit" class="btn-add" id="productModalSubmitBtn"><i class="fa-solid fa-cart-plus"></i> Add Product</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ======================================================= ADD NEW CUSTOMER MODAL -->
+    <div id="addnewcustomer" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2 class="table-title">Add New Customer</h2>
+            <hr class="title-line">
+            <form id="addCustomerForm" novalidate>
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label for="newCustomerName" class="form-label">Customer Name <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="newCustomerName" name="newCustomerName" placeholder="Enter customer name">
+                    </div>
+                    <div class="col-md-6">
+                        <label for="newCustomerMobile" class="form-label">Mobile Number <span class="text-danger">*</span></label>
+                        <input type="tel" class="form-control" id="newCustomerMobile" name="newCustomerMobile"
+                               placeholder="Enter mobile number" maxlength="10" inputmode="numeric"
+                               onkeypress="return allowNumericKeypress(event, false)"
+                               oninput="sanitizeNumericInput(this, false)">
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label for="newCustomerEmail" class="form-label">Email</label>
+                        <input type="email" class="form-control" id="newCustomerEmail" name="newCustomerEmail" placeholder="Enter email address">
+                    </div>
+                    <div class="col-md-6">
+                        <label for="newCustomerGstin" class="form-label">GSTIN</label>
+                        <input type="text" class="form-control" id="newCustomerGstin" name="newCustomerGstin" placeholder="Enter GSTIN (optional)" maxlength="15">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-add" id="customerModalSubmitBtn"><i class="fa-solid fa-plus"></i> Add Customer</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ======================================================= PRINT PREVIEW MODAL
+    Same visual language as Add New Product / Add New Customer above (white
+    card, bold title, × close — .modal / .modal-content / .close-btn from
+    css/styles.css) instead of a SweetAlert popup, so the whole app feels
+    like one consistent design. Left = read-only order summary preview.
+    Right = "Add payment" panel (Payment Type / Amount / Payment Date /
+    Reference Note / Mark as fully paid), trimmed down from the original
+    Add Payment pattern to just what's needed at the point of printing.
+    NOTE: the three action buttons below (Print / Back / Cancel Invoice)
+    all share the same .pp-modal-printbtn/.pp-modal-backbtn/.pp-modal-cancelbtn
+    sizing rules defined together in pos.css — identical padding,
+    border-radius, font-weight and icon+label layout, only the background
+    color differs per action. Print no longer needs the separate .btn-add
+    class since its full style now lives in pos.css alongside the other two.
+    Order Summary header here now also uses the "flat" blue/grey color
+    treatment (pos-ordsum-flat) to match the main billing-page card. -->
+    <div id="printPreviewModal" class="modal">
+        <div class="modal-content pp-modal-content">
+            <span class="close-btn" onclick="closePrintPreviewModal()">&times;</span>
+            <h2 class="table-title">Print Preview</h2>
+            <hr class="title-line">
+
+            <div class="pp-modal-grid">
+                <!-- LEFT: customer + order summary only — the itemized
+                list is intentionally NOT shown here per spec; the cashier
+                already reviewed items while building the cart. -->
+                <div class="pp-modal-left">
+                    <div id="ppmOrderSummaryCard" class="pos-ordsum-card pp-modal-ordsum pos-ordsum-flat">
+                        <div class="pos-ordsum-head"><i class="fa-solid fa-cash-register"></i><span>Order Summary</span></div>
+                        <div class="pos-ordsum-lines">
+                            <div class="pos-ordsum-row">
+                                <div class="pos-ordsum-label"><i class="fa-solid fa-user"></i>Customer</div>
+                                <div class="pos-ordsum-value" id="ppmCustomerName">Walk-in Customer</div>
+                            </div>
+                            <div class="pos-ordsum-row">
+                                <div class="pos-ordsum-label"><i class="fa-solid fa-mobile-screen"></i>Mobile</div>
+                                <div class="pos-ordsum-value" id="ppmCustomerMobile">-</div>
+                            </div>
+                            <div class="pos-ordsum-row">
+                                <div class="pos-ordsum-label"><i class="fa-solid fa-boxes-stacked"></i>Quantity of <span id="ppmItemCount">0</span> items</div>
+                                <div class="pos-ordsum-value" id="ppmQtyTotal">0</div>
+                            </div>
+                            <div class="pos-ordsum-row">
+                                <div class="pos-ordsum-label"><i class="fa-solid fa-receipt"></i>Total</div>
+                                <div class="pos-ordsum-value" id="ppmTotal">₹0</div>
+                            </div>
+                            <div class="pos-ordsum-row">
+                                <div class="pos-ordsum-label"><i class="fa-solid fa-percent"></i>CGST</div>
+                                <div class="pos-ordsum-value" id="ppmCgst">₹0</div>
+                            </div>
+                            <div class="pos-ordsum-row">
+                                <div class="pos-ordsum-label"><i class="fa-solid fa-percent"></i>SGST</div>
+                                <div class="pos-ordsum-value" id="ppmSgst">₹0</div>
+                            </div>
+                            <div class="pos-ordsum-row">
+                                <div class="pos-ordsum-label"><i class="fa-solid fa-tag"></i>Discount</div>
+                                <div class="pos-ordsum-value" id="ppmDiscount">₹0</div>
+                            </div>
+                        </div>
+                        <div class="pos-ordsum-tear"></div>
+                        <div class="pos-ordsum-row pos-ordsum-subtotal">
+                            <div class="pos-ordsum-label">Sub total</div>
+                            <div class="pos-ordsum-value" id="ppmSubtotal">₹0</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT: add payment (modeled on the "Add payment" panel,
+                simplified: Payment Type, Amount, Payment Date, Reference
+                Note, Mark as fully paid, then a clear Due / Change readout). -->
+                <div class="pp-modal-right">
+                    <div class="pp-modal-payhead">
+                        <h6 class="pp-modal-subhead"><i class="fa-solid fa-wallet"></i> Add Payment</h6>
+                        <label class="pp-modal-checklabel">
+                            <input type="checkbox" id="ppmFullyPaid" onchange="ppmToggleFullyPaid()">
+                            Mark as fully paid
+                        </label>
+                    </div>
+
+                    <div class="pp-modal-field">
+                        <label for="ppmPaymentType">Payment Type</label>
+                        <select id="ppmPaymentType" class="form-control form-control-sm">
+                            <option value="Cash" selected>Cash</option>
+                            <option value="Card">Card</option>
+                            <option value="UPI">UPI</option>
+                            <option value="Net Banking">Net Banking</option>
+                            <option value="Cheque">Cheque</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="pp-modal-field">
+                        <label for="ppmAmountPaid">Amount Paid (₹)</label>
+                        <input type="text" id="ppmAmountPaid" class="form-control form-control-sm"
+                               inputmode="decimal" placeholder="0"
+                               onkeypress="return (event.charCode >= 48 && event.charCode <= 57) || event.charCode === 46;"
+                               oninput="ppmRecalc()">
+                    </div>
+                    <div class="pp-modal-field">
+                        <label for="ppmPaymentDate">Payment Date (dd-mm-yyyy)</label>
+                        <input type="text" id="ppmPaymentDate" class="form-control form-control-sm"
+                               inputmode="numeric" placeholder="dd-mm-yyyy" maxlength="10"
+                               oninput="formatDateInputDDMMYYYY(this)">
+                    </div>
+                    <div class="pp-modal-field">
+                        <label for="ppmReferenceNote">Reference Note</label>
+                        <input type="text" id="ppmReferenceNote" class="form-control form-control-sm" placeholder="Optional">
+                    </div>
+
+                    <div class="pp-modal-statusstrip">
+                        <div class="pp-modal-statuscell pp-modal-due" id="ppmDueCell">
+                            <label><i class="fa-solid fa-circle-exclamation"></i> Due</label>
+                            <span id="ppmDue">₹0</span>
+                        </div>
+                        <div class="pp-modal-statuscell pp-modal-change" id="ppmChangeCell">
+                            <label><i class="fa-solid fa-circle-check"></i> Change</label>
+                            <span id="ppmChange">₹0</span>
+                        </div>
+                    </div>
+
+                    <div class="pp-modal-actions">
+                        <button type="button" class="pp-modal-printbtn" onclick="confirmPrintFromModal()">
+                            <i class="fa-solid fa-print"></i> Print
+                        </button>
+                        <button type="button" class="pp-modal-backbtn" onclick="closePrintPreviewModal()">
+                            <i class="fa-solid fa-arrow-left"></i> Back
+                        </button>
+                        <button type="button" class="pp-modal-cancelbtn" onclick="cancelInvoiceFromModal()">
+                            <i class="fa-solid fa-ban"></i> Cancel Invoice
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================================================= MAIN CONTENT: POS LAYOUT -->
+    <div class="pos-wrapper">
+
+        <!-- ================= LEFT: PRODUCT IMAGE GRID (60% width) ================= -->
+        <div class="pos-left">
+
+            <!-- Title + Barcode label + Including Tax (row 1), Search/Add +
+            Barcode box + Add Category (row 2), Category tabs (row 3) — all
+            live inside one CSS-grid wrapper (.pos-left-top) as a true 3
+            column x 2 row grid (plus the tabs row), so their order can be
+            re-arranged per breakpoint via grid-template-areas instead of
+            duplicating markup. See css/pos.css. -->
+            <div class="pos-left-top">
+
+                <!-- Row 1 / Col 1 -->
+                <div class="pos-title-group">
+                    <h5 class="pos-left-title">Products</h5>
+                </div>
+
+                <!-- Row 1 / Col 2 — "Barcode" label sits directly above its
+                own text box in Row 2 / Col 2. Clicking it focuses the box. -->
+                <label class="pos-barcode-label-row">
+                    <strong>Barcode</strong>
+                </label>
+
+                <!-- Row 1 / Col 3 -->
+                <label class="pos-incltax-label" for="barcodeIncludingTax">
+                    <input type="checkbox" id="barcodeIncludingTax">
+                    Including Tax
+                </label>
+
+                <!-- Row 2 / Col 1 — Search box + Add button -->
+                <div class="pos-search-group">
+
+                    <div class="pos-search">
+                        <input type="text" id="productSearchBox" class="form-control form-control-sm"
+                               placeholder="Search product..." oninput="filterProductGrid()">
+                    </div>
+
+                    <button id="addnewproduct-link" type="button" class="btn-add-customer"
+                            onclick="openAddProductModal()">
+                        <i class="fa-solid fa-cart-plus"></i> Add
+                    </button>
+
+                </div>
+
+                <!-- Row 2 / Col 2 — Barcode scanner text box + mobile camera scan -->
+                <div class="pos-barcode-group">
+
+                    <div class="pos-barcode">
+
+                        <i class="fa-solid fa-barcode"></i>
+                        <input type="text" id="barcodeScanInput" class="form-control form-control-sm" placeholder="Scan barcode" autocomplete="off" onkeydown="handleBarcodeKeydown(event)">
+                        <button type="button" id="btnCameraScanBarcode" class="pos-barcode-cam-btn" onclick="openPosCameraScanner()" title="Scan barcode using mobile camera">
+                            <i class="fa-solid fa-camera"></i><span>Scan</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Row 2 / Col 3 — "Add Category" button: opens the Add
+                Product modal with the inline Add Category / Sub Category
+                mini-form expanded, so a brand-new category (or sub-category)
+                can be created before a product needs it. -->
+                <div class="pos-addcat-group">
+                    <!--
+                        <button type="button" id="addcategory-link" class="btn-add-category"
+                           onclick="openAddCategoryFromHeader()">
+                           <i class="fa-solid fa-folder-plus"></i> Add Category
+                        </button>
+                    -->
+                </div>
+
+                <!-- Row 3 — Category tabs, spans all 3 columns -->
+                <div class="category-tabs" id="categoryTabs">
+                    <div class="category-tab active" data-category="All"><i class="fa-solid fa-border-all cat-tab-icon"></i><span class="cat-tab-text">All</span></div>
+                    <div class="category-tab" data-category="Men's Top"><i class="fa-solid fa-shirt cat-tab-icon"></i><span class="cat-tab-text">Men's Top</span></div>
+                    <div class="category-tab" data-category="Men's Bottom"><i class="fa-solid fa-socks cat-tab-icon"></i><span class="cat-tab-text">Men's Bottom</span></div>
+                    <div class="category-tab" data-category="Women's Top"><i class="fa-solid fa-vest cat-tab-icon"></i><span class="cat-tab-text">Women's Top</span></div>
+                    <div class="category-tab" data-category="Women's Bottom"><i class="fa-solid fa-person-dress cat-tab-icon"></i><span class="cat-tab-text">Women's Bottom</span></div>
+                    <div class="category-tab" data-category="Kids Wear"><i class="fa-solid fa-child cat-tab-icon"></i><span class="cat-tab-text">Kids Wear</span></div>
+                    <div class="category-tab" data-category="Others"><i class="fa-solid fa-ellipsis cat-tab-icon"></i><span class="cat-tab-text">Others</span></div>
+                </div>
+            </div>
+            <!-- /pos-left-top -->
+            <!-- Scrollable product-select grid (left side). Products added
+            via the "+ Add" modal are now appended here dynamically by
+            addProductForm's submit handler (see addProductToGrid()). -->
+            <div class="product-grid" id="productGrid">
+                <div class="product-card" data-code="MT01" data-name="cotton crew t-shirt" data-category="Men's Top" onclick="addProductFromGrid('MT01')">
+                    <div class="p-add-badge"><i class="fa-solid fa-plus"></i></div>
+                    <img src="images/catogory/mens-cotton-tshirt.jpg" alt="Cotton Crew T-Shirt" loading="lazy">
+                    <div class="p-name" title="Cotton Crew T-Shirt">Cotton Crew T-Shirt</div>
+                    <div class="p-hsn">HSN 6109</div>
+                    <div class="p-price">₹409.00</div>
+                    <div class="p-cat">Men's Top</div>
+                </div>
+
+                <div class="product-card" data-code="MT02" data-name="formal shirt" data-category="Men's Top" onclick="addProductFromGrid('MT02')">
+                    <div class="p-add-badge"><i class="fa-solid fa-plus"></i></div>
+                    <img src="images/catogory/mens-formal-shirt.jpg" alt="Formal Shirt" loading="lazy">
+                    <div class="p-name" title="Formal Shirt">Formal Shirt</div>
+                    <div class="p-hsn">HSN 6205</div>
+                    <div class="p-price">₹899.00</div>
+                    <div class="p-cat">Men's Top</div>
+                </div>
+
+                <div class="product-card" data-code="MT03" data-name="polo t-shirt" data-category="Men's Top" onclick="addProductFromGrid('MT03')">
+                    <div class="p-add-badge"><i class="fa-solid fa-plus"></i></div>
+                    <img src="images/catogory/mens-polo-tshirt.jpg" alt="Polo T-Shirt" loading="lazy">
+                    <div class="p-name" title="Polo T-Shirt">Polo T-Shirt</div>
+                    <div class="p-hsn">HSN 6109</div>
+                    <div class="p-price">₹649.00</div>
+                    <div class="p-cat">Men's Top</div>
+                </div>
+
+                <div class="product-card" data-code="MT04" data-name="casual check shirt" data-category="Men's Top" onclick="addProductFromGrid('MT04')">
+                    <div class="p-add-badge"><i class="fa-solid fa-plus"></i></div>
+                    <img src="images/catogory/mens-check-shirt.jpg" alt="Casual Check Shirt" loading="lazy">
+                    <div class="p-name" title="Casual Check Shirt">Casual Check Shirt</div>
+                    <div class="p-hsn">HSN 6205</div>
+                    <div class="p-price">₹749.00</div>
+                    <div class="p-cat">Men's Top</div>
+                </div>
+
+                <div class="product-card" data-code="MT05" data-name="pullover hoodie" data-category="Men's Top" onclick="addProductFromGrid('MT05')">
+                    <div class="p-add-badge"><i class="fa-solid fa-plus"></i></div>
+                    <img src="images/catogory/mens-hoodie.jpg" alt="Pullover Hoodie" loading="lazy">
+                    <div class="p-name" title="Pullover Hoodie">Pullover Hoodie</div>
+                    <div class="p-hsn">HSN 6110</div>
+                    <div class="p-price">₹1499.00</div>
+                    <div class="p-cat">Men's Top</div>
+                </div>
+
+                <div class="product-card" data-code="MT06" data-name="woolen sweater" data-category="Men's Top" onclick="addProductFromGrid('MT06')">
+                    <div class="p-add-badge"><i class="fa-solid fa-plus"></i></div>
+                    <img src="images/catogory/mens-sweater.jpg" alt="Woolen Sweater" loading="lazy">
+                    <div class="p-name" title="Woolen Sweater">Woolen Sweater</div>
+                    <div class="p-hsn">HSN 6110</div>
+                    <div class="p-price">₹1299.00</div>
+                    <div class="p-cat">Men's Top</div>
+                </div>
+
+
+                <div class="product-card" data-code="MB01" data-name="denim jeans" data-category="Men's Bottom" onclick="addProductFromGrid('MB01')">
+                    <div class="p-add-badge"><i class="fa-solid fa-plus"></i></div>
+                    <img src="images/catogory/mens-denim-jeans.jpg" alt="Denim Jeans" loading="lazy">
+                    <div class="p-name" title="Denim Jeans">Denim Jeans</div>
+                    <div class="p-hsn">HSN 6203</div>
+                    <div class="p-price">₹1299.00</div>
+                    <div class="p-cat">Men's Bottom</div>
+                </div>
+
+                <div class="product-card" data-code="MB02" data-name="chino trousers" data-category="Men's Bottom" onclick="addProductFromGrid('MB02')">
+                    <div class="p-add-badge"><i class="fa-solid fa-plus"></i></div>
+                    <img src="images/catogory/mens-chinos.jpg" alt="Chino Trousers" loading="lazy">
+                    <div class="p-name" title="Chino Trousers">Chino Trousers</div>
+                    <div class="p-hsn">HSN 6203</div>
+                    <div class="p-price">₹1099.00</div>
+                    <div class="p-cat">Men's Bottom</div>
+                </div>
+
+                <div class="product-card" data-code="MB03" data-name="formal trousers" data-category="Men's Bottom" onclick="addProductFromGrid('MB03')">
+                    <div class="p-add-badge"><i class="fa-solid fa-plus"></i></div>
+                    <img src="images/catogory/mens-formal-trousers.jpg" alt="Formal Trousers" loading="lazy">
+                    <div class="p-name" title="Formal Trousers">Formal Trousers</div>
+                    <div class="p-hsn">HSN 6203</div>
+                    <div class="p-price">₹1199.00</div>
+                    <div class="p-cat">Men's Bottom</div>
+                </div>
+
+                <div class="product-card" data-code="MB04" data-name="track pants" data-category="Men's Bottom" onclick="addProductFromGrid('MB04')">
+                    <div class="p-add-badge"><i class="fa-solid fa-plus"></i></div>
+                    <img src="images/catogory/mens-track-pants.jpg" alt="Track Pants" loading="lazy">
+                    <div class="p-name" title="Track Pants">Track Pants</div>
+                    <div class="p-hsn">HSN 6103</div>
+                    <div class="p-price">₹699.00</div>
+                    <div class="p-cat">Men's Bottom</div>
+                </div>
+
+                <div class="product-card" data-code="MB05" data-name="cargo pants" data-category="Men's Bottom" onclick="addProductFromGrid('MB05')">
+                    <div class="p-add-badge"><i class="fa-solid fa-plus"></i></div>
+                    <img src="images/catogory/mens-cargo-pants.jpg" alt="Cargo Pants" loading="lazy">
+                    <div class="p-name" title="Cargo Pants">Cargo Pants</div>
+                    <div class="p-hsn">HSN 6203</div>
+                    <div class="p-price">₹1399.00</div>
+                    <div class="p-cat">Men's Bottom</div>
+                </div>
+
+                <div class="product-card" data-code="MB06" data-name="casual shorts" data-category="Men's Bottom" onclick="addProductFromGrid('MB06')">
+                    <div class="p-add-badge"><i class="fa-solid fa-plus"></i></div>
+                    <img src="images/catogory/mens-shorts.jpg" alt="Casual Shorts" loading="lazy">
+                    <div class="p-name" title="Casual Shorts">Casual Shorts</div>
+                    <div class="p-hsn">HSN 6203</div>
+                    <div class="p-price">₹549.00</div>
+                    <div class="p-cat">Men's Bottom</div>
+                </div>
+
+
+                <div class="product-card" data-code="WT01" data-name="printed blouse" data-category="Women's Top" onclick="addProductFromGrid('WT01')">
+                    <div class="p-add-badge"><i class="fa-solid fa-plus"></i></div>
+                    <img src="images/catogory/womens-blouse.jpg" alt="Printed Blouse" loading="lazy">
+                    <div class="p-name" title="Printed Blouse">Printed Blouse</div>
+                    <div class="p-hsn">HSN 6206</div>
+                    <div class="p-price">₹699.00</div>
+                    <div class="p-cat">Women's Top</div>
+                </div>
+
+                <div class="product-card" data-code="WT02" data-name="cotton kurti" data-category="Women's Top" onclick="addProductFromGrid('WT02')">
+                    <div class="p-add-badge"><i class="fa-solid fa-plus"></i></div>
+                    <img src="images/catogory/womens-kurti.jpg" alt="Cotton Kurti" loading="lazy">
+                    <div class="p-name" title="Cotton Kurti">Cotton Kurti</div>
+                    <div class="p-hsn">HSN 6206</div>
+                    <div class="p-price">₹899.00</div>
+                    <div class="p-cat">Women's Top</div>
+                </div>
+
+                <div class="product-card" data-code="WT03" data-name="casual tunic top" data-category="Women's Top" onclick="addProductFromGrid('WT03')">
+                    <div class="p-add-badge"><i class="fa-solid fa-plus"></i></div>
+                    <img src="images/catogory/womens-tunic.jpg" alt="Casual Tunic Top" loading="lazy">
+                    <div class="p-name" title="Casual Tunic Top">Casual Tunic Top</div>
+                    <div class="p-hsn">HSN 6106</div>
+                    <div class="p-price">₹799.00</div>
+                    <div class="p-cat">Women's Top</div>
+                </div>
+
+                <div class="product-card" data-code="WT04" data-name="crop top" data-category="Women's Top" onclick="addProductFromGrid('WT04')">
+                    <div class="p-add-badge"><i class="fa-solid fa-plus"></i></div>
+                    <img src="images/catogory/womens-crop-top.jpg" alt="Crop Top" loading="lazy">
+                    <div class="p-name" title="Crop Top">Crop Top</div>
+                    <div class="p-hsn">HSN 6106</div>
+                    <div class="p-price">₹549.00</div>
+                    <div class="p-cat">Women's Top</div>
+                </div>
+
+                <div class="product-card" data-code="WT05" data-name="sleeveless tank top" data-category="Women's Top" onclick="addProductFromGrid('WT05')">
+                    <div class="p-add-badge"><i class="fa-solid fa-plus"></i></div>
+                    <img src="images/catogory/womens-tank-top.jpg" alt="Sleeveless Tank Top" loading="lazy">
+                    <div class="p-name" title="Sleeveless Tank Top">Sleeveless Tank Top</div>
+                    <div class="p-hsn">HSN 6109</div>
+                    <div class="p-price">₹449.00</div>
+                    <div class="p-cat">Women's Top</div>
+                </div>
+
+                <div class="product-card" data-code="WT06" data-name="knit cardigan" data-category="Women's Top" onclick="addProductFromGrid('WT06')">
+                    <div class="p-add-badge"><i class="fa-solid fa-plus"></i></div>
+                    <img src="images/catogory/womens-cardigan.jpg" alt="Knit Cardigan" loading="lazy">
+                    <div class="p-name" title="Knit Cardigan">Knit Cardigan</div>
+                    <div class="p-hsn">HSN 6110</div>
+                    <div class="p-price">₹1199.00</div>
+                    <div class="p-cat">Women's Top</div>
+                </div>
+
+
+                <div class="product-card" data-code="WB01" data-name="palazzo pants" data-category="Women's Bottom" onclick="addProductFromGrid('WB01')">
+                    <div class="p-add-badge"><i class="fa-solid fa-plus"></i></div>
+                    <img src="images/catogory/womens-palazzo.jpg" alt="Palazzo Pants" loading="lazy">
+                    <div class="p-name" title="Palazzo Pants">Palazzo Pants</div>
+                    <div class="p-hsn">HSN 6204</div>
+                    <div class="p-price">₹799.00</div>
+                    <div class="p-cat">Women's Bottom</div>
+                </div>
+
+                <div class="product-card" data-code="WB02" data-name="stretch leggings" data-category="Women's Bottom" onclick="addProductFromGrid('WB02')">
+                    <div class="p-add-badge"><i class="fa-solid fa-plus"></i></div>
+                    <img src="images/catogory/womens-leggings.jpg" alt="Stretch Leggings" loading="lazy">
+                    <div class="p-name" title="Stretch Leggings">Stretch Leggings</div>
+                    <div class="p-hsn">HSN 6104</div>
+                    <div class="p-price">₹499.00</div>
+                    <div class="p-cat">Women's Bottom</div>
+                </div>
+
+                <div class="product-card" data-code="WB03" data-name="a-line skirt" data-category="Women's Bottom" onclick="addProductFromGrid('WB03')">
+                    <div class="p-add-badge"><i class="fa-solid fa-plus"></i></div>
+                    <img src="images/catogory/womens-skirt.jpg" alt="A-Line Skirt" loading="lazy">
+                    <div class="p-name" title="A-Line Skirt">A-Line Skirt</div>
+                    <div class="p-hsn">HSN 6204</div>
+                    <div class="p-price">₹699.00</div>
+                    <div class="p-cat">Women's Bottom</div>
+                </div>
+
+                <div class="product-card" data-code="WB04" data-name="skinny jeans" data-category="Women's Bottom" onclick="addProductFromGrid('WB04')">
+                    <div class="p-add-badge"><i class="fa-solid fa-plus"></i></div>
+                    <img src="images/catogory/womens-jeans.jpg" alt="Skinny Jeans" loading="lazy">
+                    <div class="p-name" title="Skinny Jeans">Skinny Jeans</div>
+                    <div class="p-hsn">HSN 6204</div>
+                    <div class="p-price">₹1199.00</div>
+                    <div class="p-cat">Women's Bottom</div>
+                </div>
+
+                <div class="product-card" data-code="WB05" data-name="culottes" data-category="Women's Bottom" onclick="addProductFromGrid('WB05')">
+                    <div class="p-add-badge"><i class="fa-solid fa-plus"></i></div>
+                    <img src="images/catogory/womens-culottes.jpg" alt="Culottes" loading="lazy">
+                    <div class="p-name" title="Culottes">Culottes</div>
+                    <div class="p-hsn">HSN 6204</div>
+                    <div class="p-price">₹899.00</div>
+                    <div class="p-cat">Women's Bottom</div>
+                </div>
+
+                <div class="product-card" data-code="WB06" data-name="capri pants" data-category="Women's Bottom" onclick="addProductFromGrid('WB06')">
+                    <div class="p-add-badge"><i class="fa-solid fa-plus"></i></div>
+                    <img src="images/catogory/womens-capris.jpg" alt="Capri Pants" loading="lazy">
+                    <div class="p-name" title="Capri Pants">Capri Pants</div>
+                    <div class="p-hsn">HSN 6204</div>
+                    <div class="p-price">₹649.00</div>
+                    <div class="p-cat">Women's Bottom</div>
+                </div>
+
+
+                <div class="product-card" data-code="KW01" data-name="kids t-shirt" data-category="Kids Wear" onclick="addProductFromGrid('KW01')">
+                    <div class="p-add-badge"><i class="fa-solid fa-plus"></i></div>
+                    <img src="images/catogory/kids-tshirt.jpg" alt="Kids T-Shirt" loading="lazy">
+                    <div class="p-name" title="Kids T-Shirt">Kids T-Shirt</div>
+                    <div class="p-hsn">HSN 6109</div>
+                    <div class="p-price">₹299.00</div>
+                    <div class="p-cat">Kids Wear</div>
+                </div>
+
+                <div class="product-card" data-code="KW02" data-name="kids frock" data-category="Kids Wear" onclick="addProductFromGrid('KW02')">
+                    <div class="p-add-badge"><i class="fa-solid fa-plus"></i></div>
+                    <img src="images/catogory/kids-frock.jpg" alt="Kids Frock" loading="lazy">
+                    <div class="p-name" title="Kids Frock">Kids Frock</div>
+                    <div class="p-hsn">HSN 6111</div>
+                    <div class="p-price">₹599.00</div>
+                    <div class="p-cat">Kids Wear</div>
+                </div>
+
+                <div class="product-card" data-code="KW03" data-name="kids shorts" data-category="Kids Wear" onclick="addProductFromGrid('KW03')">
+                    <div class="p-add-badge"><i class="fa-solid fa-plus"></i></div>
+                    <img src="images/catogory/kids-shorts.jpg" alt="Kids Shorts" loading="lazy">
+                    <div class="p-name" title="Kids Shorts">Kids Shorts</div>
+                    <div class="p-hsn">HSN 6111</div>
+                    <div class="p-price">₹349.00</div>
+                    <div class="p-cat">Kids Wear</div>
+                </div>
+
+                <div class="product-card" data-code="KW04" data-name="kids denim jeans" data-category="Kids Wear" onclick="addProductFromGrid('KW04')">
+                    <div class="p-add-badge"><i class="fa-solid fa-plus"></i></div>
+                    <img src="images/catogory/kids-jeans.jpg" alt="Kids Denim Jeans" loading="lazy">
+                    <div class="p-name" title="Kids Denim Jeans">Kids Denim Jeans</div>
+                    <div class="p-hsn">HSN 6203</div>
+                    <div class="p-price">₹649.00</div>
+                    <div class="p-cat">Kids Wear</div>
+                </div>
+
+                <div class="product-card" data-code="KW05" data-name="kids jacket" data-category="Kids Wear" onclick="addProductFromGrid('KW05')">
+                    <div class="p-add-badge"><i class="fa-solid fa-plus"></i></div>
+                    <img src="images/catogory/kids-jacket.jpg" alt="Kids Jacket" loading="lazy">
+                    <div class="p-name" title="Kids Jacket">Kids Jacket</div>
+                    <div class="p-hsn">HSN 6101</div>
+                    <div class="p-price">₹899.00</div>
+                    <div class="p-cat">Kids Wear</div>
+                </div>
+
+                <div class="product-card" data-code="KW06" data-name="kids nightwear set" data-category="Kids Wear" onclick="addProductFromGrid('KW06')">
+                    <div class="p-add-badge"><i class="fa-solid fa-plus"></i></div>
+                    <img src="images/catogory/kids-nightwear.jpg" alt="Kids Nightwear Set" loading="lazy">
+                    <div class="p-name" title="Kids Nightwear Set">Kids Nightwear Set</div>
+                    <div class="p-hsn">HSN 6108</div>
+                    <div class="p-price">₹499.00</div>
+                    <div class="p-cat">Kids Wear</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= RIGHT: BILLING SUMMARY (40% width) ================= -->
+        <div class="pos-right">
+            <form id="complaintForm" novalidate>
+
+                <!-- TOP 60% (dynamic): Customer Name / Mobile Number / selected
+                items list. Sized as a percentage of the panel's real height via
+                .pos-top-panel in pos.css, so it grows/shrinks with the window
+                instead of using any fixed pixel height. -->
+                <div class="pos-right-scroll pos-top-panel">
+
+                    <!-- Customer details: Name / Mobile / + Add Customer button.
+                    The button opens #addnewcustomer so a brand new customer can
+                    be saved; on save it autofills the Name + Mobile fields
+                    below (see openAddCustomerModal / addCustomerForm submit). -->
+                    <div class="row mb-2">
+                        <div class="col-12 customer-fields-row">
+                            <div class="customer-field">
+                                <label for="txtCustomerName" class="form-label">Customer Name</label>
+                                <input type="text" class="form-control" id="txtCustomerName" name="txtCustomerName" placeholder="Enter customer name">
+                            </div>
+                            <div class="customer-field">
+                                <label for="txtCustomerMobile" class="form-label">Mobile Number</label>
+                                <input type="tel" class="form-control" id="txtCustomerMobile" name="txtCustomerMobile"
+                                       placeholder="Enter mobile number" maxlength="10" inputmode="numeric"
+                                       onkeypress="return allowNumericKeypress(event, false)"
+                                       oninput="sanitizeNumericInput(this, false)">
+                            </div>
+                            <div class="customer-add-col">
+                                <button type="button" id="btnAddCustomer" class="btn-add-customer" onclick="openAddCustomerModal()">
+                                    <i class="fa-solid fa-user-plus"></i> Add Customer
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Invoice items table: the "selected product list". Only
+                    this table body scrolls (max-height + overflow-y:auto
+                    in pos.css) once more than ~5 products are added.
+                    NOTE: "cart-row" class added here — this is what pos.css
+                    now hooks into to flex/shrink this row correctly so
+                    #cartTableContainer always gets a real bounded height
+                    and its internal scrollbar is what activates, instead of
+                    the row overlapping the totals panel below it. -->
+                    <div class="row cart-row">
+                        <div class="col-12">
+                            <div class="table-responsive">
+                                <div class="table-container" id="cartTableContainer">
+                                    <table id="tbleffect">
+                                        <thead>
+                                            <tr>
+                                                <th>S.No</th>
+                                                <th>Description</th>
+
+                                                <th>Unit Price</th>
+
+                                                <th>Qty</th>
+                                                <th>Discount</th>
+
+                                                <th>Amount</th>
+                                                <th>Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="tbleffectBody">
+                                            <!-- rows added dynamically when a product is clicked in the grid -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <!-- /pos-top-panel (60%) -->
+                <!-- BOTTOM 40% (dynamic): Order Summary + Save / Save & Print /
+                Cancel / Save Draft buttons. Sized as the remaining percentage
+                of the panel's real height via .pos-bottom-panel in pos.css. -->
+                <div class="pos-bottom-panel">
+
+                    <!-- Tax table + totals: pinned in place, does not scroll with
+                    the cart table, and stays visible whether 0 or many
+                    products have been selected.
+                    Restyled per the simplified "Order Summary" ticket look:
+                    flat header (pos-ordsum-flat), no per-row icons
+                    (pos-ordsum-plain). Customer/Mobile strip removed from
+                    this card per spec — customer info is still entered/
+                    edited above in the Customer Name / Mobile Number
+                    fields, it just isn't duplicated down here anymore. -->
+                    <div class="row pos-summary-fixed">
+                        <div class="col-lg-12">
+                            <div id="grandtotalAjaxPanel" class="pos-ordsum-card pos-ordsum-mobile pos-ordsum-flat pos-ordsum-plain">
+
+                                <div class="pos-ordsum-head"><i class="fa-solid fa-cash-register"></i><span>Order Summary</span></div>
+
+                                <div class="pos-ordsum-lines">
+                                    <div class="pos-ordsum-row pos-ordsum-toggle" id="orderDetailsToggle" onclick="toggleOrderDetails()">
+                                        <div class="pos-ordsum-label"><i class="fa-solid fa-chevron-down" id="orderDetailsChevron"></i><span id="orderDetailsToggleText">More details</span></div>
+                                    </div>
+                                    <!-- Always visible by default: product count, GST (tax) and
+                                    Total. Only Discount and Delivery charge are tucked under
+                                    "More details" below, expand/collapse via toggleOrderDetails(). -->
+                                    <div class="pos-ordsum-row">
+                                        <div class="pos-ordsum-label"><i class="fa-solid fa-boxes-stacked"></i>Quantity of <span id="lblitemcount">0</span> items</div>
+                                        <div class="pos-ordsum-value"><span id="lblqtytotal">0</span></div>
+                                    </div>
+                                    <div class="pos-ordsum-row">
+                                        <div class="pos-ordsum-label"><i class="fa-solid fa-receipt"></i>Total</div>
+                                        <div class="pos-ordsum-value"><span id="lbltotal">₹0</span></div>
+                                    </div>
+                                    <div class="pos-ordsum-row">
+                                        <div class="pos-ordsum-label"><i class="fa-solid fa-percent"></i>CGST</div>
+                                        <div class="pos-ordsum-value"><span id="lblcgst">₹0</span></div>
+                                    </div>
+                                    <div class="pos-ordsum-row">
+                                        <div class="pos-ordsum-label"><i class="fa-solid fa-percent"></i>SGST</div>
+                                        <div class="pos-ordsum-value"><span id="lblsgst">₹0</span></div>
+                                    </div>
+                                    <div class="pos-ordsum-details" id="orderSummaryDetails">
+                                        <div class="pos-ordsum-row">
+                                            <div class="pos-ordsum-label"><i class="fa-solid fa-tag"></i>Discount</div>
+                                            <div class="pos-ordsum-value"><span id="lbldiscountamount">₹0</span></div>
+                                        </div>
+                                        <div class="pos-ordsum-row">
+                                            <div class="pos-ordsum-label"><i class="fa-solid fa-truck"></i>Delivery charge</div>
+                                            <div class="pos-ordsum-value"><span id="lbldelivery">₹0</span></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="pos-ordsum-tear"></div>
+
+                                <div class="pos-ordsum-row pos-ordsum-subtotal">
+                                    <div class="pos-ordsum-label">Sub total</div>
+                                    <div class="pos-ordsum-value"><span id="lblsubtotal">₹0</span></div>
+                                </div>
+                                <!-- Payment Type / Amount Paid / Due / Change now live in the
+                                Print Preview modal (see #printPreviewModal below) so the cashier
+                                only records payment right when they're about to actually print
+                                the invoice, instead of twice. -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Save buttons: pinned to the bottom of the right column.
+                    Standalone "Save" button removed — Print (which itself
+                    opens the Print Preview modal to review + record
+                    payment) is now the primary action, alongside Cancel
+                    and Save Draft. -->
+                    <div class="row save-buttons-row">
+                        <div class="col-lg-12 d-flex gap-2">
+                            <div class="add-cart-button-group">
+                                <button id="btnAdd2" type="button" class="pos-finalbtn-add">
+                                    <i class="fa-solid fa-print"></i>
+                                    Print
+                                </button>
+                            </div>
+                            <div class="cancel-button">
+                                <button id="btnCancelInvoice" type="button" class="pos-finalbtn-add">
+                                    <i class="fa-solid fa-cancel"></i>
+                                    Cancel
+                                </button>
+                            </div>
+                            <div class="cancel-button">
+
+                                <button id="btnSaveDraft" type="button" class="pos-finalbtn-add">
+                                    <i class="fa-solid fa-floppy-disk"></i>
+                                    Draft
+                                </button>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                <!-- /pos-bottom-panel (40%) -->
+
+            </form>
+        </div>
+    </div>
+
+    <!-- ======================================================= MOBILE-ONLY BOTTOM NAVIGATION
+    Hidden on desktop (see pos.css). Reuses the SAME sidebar links and the
+    SAME Add Customer modal / product grid already on this page — no
+    separate/duplicate data or logic. -->
+    <div class="mobile-bottom-nav" id="mobileBottomNav">
+        <a href="../index.html" class="mnav-item" id="navDashboard">
+            <i class="fa-solid fa-house"></i><span>Dashboard</span>
+        </a>
+        <button type="button" class="mnav-item" id="navAddCustomer">
+            <i class="fa-solid fa-user-plus"></i><span>Customer</span>
+        </button>
+        <button type="button" class="mnav-fab" id="navGoBilling" aria-label="New Bill">
+            <i class="fa-solid fa-plus"></i>
+        </button>
+        <button type="button" class="mnav-item" id="navAddProductBtn">
+            <i class="fa-solid fa-cart-plus"></i><span>Add Product</span>
+        </button>
+        <a href="login.html?loggedout=1" class="mnav-item" id="navLogout">
+            <i class="fa-solid fa-right-from-bracket"></i><span>Logout</span>
+        </a>
+    </div>
+
+    <!-- ======================================================= PRINT AREA (hidden on screen)
+    Populated by printInvoiceNow() right before window.print() fires. Only
+    this block is visible to the printer/PDF (see the @media print rules in
+    pos.css) — table columns are Name / Price / Qty, all centered per spec,
+    with the Amount column added so the printed slip stays useful as a
+    receipt. -->
+    <div id="printInvoiceArea">
+        <div class="pp-head">
+            <h3>SmartGST® POS Invoice</h3>
+            <p id="printInvoiceDate"></p>
+        </div>
+        <div class="pp-meta">
+            <div><strong>Customer</strong><span id="printCustomerName">Walk-in Customer</span></div>
+            <div><strong>Mobile</strong><span id="printCustomerMobile">-</span></div>
+            <div><strong>Payment</strong><span id="printPaymentType">Cash</span></div>
+        </div>
+        <table class="pp-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Price</th>
+                    <th>Qty</th>
+                    <th>Discount</th>
+                    <th>Amount</th>
+                </tr>
+            </thead>
+            <tbody id="printInvoiceBody"></tbody>
+            <tfoot>
+                <tr class="pp-total-row">
+                    <td colspan="4">Total</td>
+                    <td id="printInvoiceTotal">₹0</td>
+                </tr>
+            </tfoot>
+        </table>
+        <div class="pp-print-payment">
+            <div><strong>Amount Paid</strong><span id="printAmountPaid">₹0</span></div>
+            <div><strong>Due</strong><span id="printDue">₹0</span></div>
+            <div><strong>Change</strong><span id="printChange">₹0</span></div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-left">
+            <p>Powered By inRGB Solutions Pvt Ltd.,</p>
+        </div>
+        <div class="footer-right">
+            <div class="social-icons">
+                <span class="social-icons-label">Follow Us</span>
+                <i class="fab fa-facebook"></i>
+                <i class="fab fa-youtube"></i>
+                <i class="fab fa-instagram"></i>
+            </div>
+        </div>
+    </footer>
+
+
+
+
+    <script src="js/dashboard.js"></script>
+    <script src="js/loader.js"></script>
+    <script src="js/vendor/html5-qrcode.min.js"></script>
+    <script src="js/product-store.js"></script>
+    <script src="js/barcode-scanner.js"></script>
+    <script src="js/pos.js"></script>
+
+</body>
+</html>

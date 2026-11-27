@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartGST® - Accounting Software | Powered by inRGB® Solutions </title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap JS, Popper.js -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/smoothness/jquery-ui.css">
+    <link href="css/styles.css" rel="stylesheet" />
+    <link href="css/responsive.css" rel="stylesheet" />
+    <link href="css/sidebar.css" rel="stylesheet" />
+    <link href="css/loader.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <!-- Cropper.js: used for the Company Logo / Invoice Logo crop & adjust feature -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.js"></script>
+    <style>
+        .tpl-section {
+            --bg: #f4f6f9;
+            --card: #ffffff;
+            --border: #e7eaf0;
+            --text: #1f2733;
+            --muted: #6b7685;
+            --blue: #2f6fed;
+            --green: #1e9e6b;
+            --orange: #f2994a;
+            --pink: #e0447a;
+            --purple: #7c5cf0;
+            --teal: #17a2a2;
+            --yellow: #e0a52b;
+            --red: #e0473f;
+            --indigo: #4a56c9;
+            --brown: #a9682f;
+            --radius: 14px;
+            font-family: 'Segoe UI',Roboto,Arial,sans-serif;
+            color: var(--text);
+        }
+
+            .tpl-section * {
+                box-sizing: border-box;
+            }
+            /* ===== Page intro ===== */
+            .tpl-section .gallery-intro {
+                display: flex;
+                align-items: flex-end;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                gap: 16px;
+                margin-bottom: 22px;
+            }
+
+                .tpl-section .gallery-intro h1 {
+                    margin: 0 0 6px;
+                    font-size: 24px;
+                    font-weight: 800;
+                }
+
+                .tpl-section .gallery-intro p {
+                    margin: 0;
+                    color: var(--muted);
+                    font-size: 13.5px;
+                    max-width: 560px;
+                }
+            /* ===== Selection banner ===== */
+            .tpl-section .selection-banner {
+                display: flex;
+                align-items: center;
+                gap: 14px;
+                background: #fff;
+                border: 1px solid var(--border);
+                border-radius: var(--radius);
+                padding: 14px 20px;
+                margin-bottom: 24px;
+                box-shadow: 0 1px 2px rgba(20,30,50,.03);
+                opacity: 0;
+                transform: translateY(-8px);
+                transition: opacity .35s ease, transform .35s ease;
+            }
+
+                .tpl-section .selection-banner.show {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+
+                .tpl-section .selection-banner .badge-icon {
+                    width: 40px;
+                    height: 40px;
+                    border-radius: 50%;
+                    background: #e5f7ef;
+                    color: var(--green);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 18px;
+                    flex-shrink: 0;
+                    animation: tplPopIn .4s cubic-bezier(.34,1.56,.64,1);
+                }
+
+                .tpl-section .selection-banner strong {
+                    font-size: 14px;
+                }
+
+                .tpl-section .selection-banner span {
+                    color: var(--muted);
+                    font-size: 12.5px;
+                    display: block;
+                }
+
+        @keyframes tplPopIn {
+            0% {
+                transform: scale(0);
+                opacity: 0;
+            }
+
+            70% {
+                transform: scale(1.15);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+        /* ===== Tabs (companyprofile pill style) ===== */
+        .tpl-section .acp-tabs {
+            display: inline-flex;
+            gap: 4px;
+            background: #eef1f6;
+            border: none;
+            border-radius: 999px;
+            padding: 5px;
+            margin-bottom: 22px;
+            width: fit-content;
+            overflow: visible;
+            box-shadow: inset 0 1px 3px rgba(18, 48, 94, 0.08);
+        }
+
+            .tpl-section .acp-tabs .acp-tab-btn {
+                flex: unset;
+                width: auto;
+                justify-content: center;
+                border: none;
+                border-radius: 999px;
+                background: transparent;
+                color: #5b6472;
+                font-size: 12.5px;
+                font-weight: 700;
+                letter-spacing: .2px;
+                padding: 8px 20px 8px 10px;
+                text-align: center;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                transition: background .25s ease, color .25s ease, box-shadow .25s ease, transform .15s ease;
+            }
+
+                .tpl-section .acp-tabs .acp-tab-btn i {
+                    font-size: 12px;
+                    width: 24px;
+                    height: 24px;
+                    flex-shrink: 0;
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    border-radius: 50%;
+                    background: rgba(18, 48, 94, 0.08);
+                    color: #12305e;
+                    transition: background .25s ease, color .25s ease;
+                }
+
+                .tpl-section .acp-tabs .acp-tab-btn.active {
+                    background: linear-gradient(135deg, #16213e 0%, #0000ad 100%);
+                    color: #fff;
+                    box-shadow: 0 6px 16px rgba(0, 0, 173, 0.28);
+                    transform: translateY(-1px);
+                }
+
+                    .tpl-section .acp-tabs .acp-tab-btn.active i {
+                        background: rgba(255, 255, 255, 0.2);
+                        color: #fff;
+                    }
+
+                .tpl-section .acp-tabs .acp-tab-btn:hover:not(.active) {
+                    background: rgba(18, 48, 94, 0.07);
+                    color: #12305e;
+                }
+
+        @media (max-width: 767.98px) {
+            .tpl-section .acp-tabs {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+                width: 100%;
+                border-radius: 14px;
+                padding: 6px;
+            }
+
+                .tpl-section .acp-tabs .acp-tab-btn {
+                    border-radius: 10px;
+                    padding: 11px 8px;
+                }
+        }
+
+        @media (max-width: 380px) {
+            .tpl-section .acp-tabs .acp-tab-btn {
+                padding: 9px 6px;
+                font-size: 12px;
+            }
+
+                .tpl-section .acp-tabs .acp-tab-btn i {
+                    font-size: 12px;
+                }
+        }
+
+        .tpl-section .tpl-tabpanel {
+            display: none;
+        }
+
+            .tpl-section .tpl-tabpanel.active {
+                display: block;
+            }
+        /* ===== Grid: Windows/desktop = 4 columns x 4 rows, Mobile = 1 column ===== */
+        .tpl-section .template-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 26px;
+        }
+
+        @media(max-width:1200px) {
+            .tpl-section .template-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media(max-width:860px) {
+            .tpl-section .template-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 18px;
+            }
+        }
+
+        @media(max-width:560px) {
+            .tpl-section .template-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+        }
+
+        .tpl-section .tpl-card {
+            background: #11141b;
+            border-radius: 18px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            box-shadow: 0 6px 16px rgba(20,30,50,.10);
+            transition: transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease;
+            opacity: 0;
+            transform: translateY(18px) scale(.98);
+            animation: tplCardIn .55s cubic-bezier(.2,.8,.2,1) forwards;
+        }
+
+            .tpl-section .tpl-card:nth-child(1) {
+                animation-delay: .03s;
+            }
+
+            .tpl-section .tpl-card:nth-child(2) {
+                animation-delay: .09s;
+            }
+
+            .tpl-section .tpl-card:nth-child(3) {
+                animation-delay: .15s;
+            }
+
+            .tpl-section .tpl-card:nth-child(4) {
+                animation-delay: .21s;
+            }
+
+            .tpl-section .tpl-card:nth-child(5) {
+                animation-delay: .27s;
+            }
+
+            .tpl-section .tpl-card:nth-child(6) {
+                animation-delay: .33s;
+            }
+
+            .tpl-section .tpl-card:nth-child(7) {
+                animation-delay: .39s;
+            }
+
+            .tpl-section .tpl-card:nth-child(8) {
+                animation-delay: .45s;
+            }
+
+        @keyframes tplCardIn {
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .tpl-section .tpl-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 18px;
+            padding: 2px;
+            background: var(--tpl-accent, var(--indigo));
+            opacity: 0;
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            transition: opacity .3s ease;
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        .tpl-section .tpl-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 36px rgba(20,30,50,.22);
+        }
+
+            .tpl-section .tpl-card:hover::before {
+                opacity: 1;
+            }
+
+        .tpl-section .tpl-card .thumb-wrap {
+            position: relative;
+            overflow: hidden;
+            background: #0d0f15;
+            aspect-ratio: 3/3.9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+            .tpl-section .tpl-card .thumb-wrap img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                object-position: top center;
+                transition: transform .5s ease, filter .4s ease;
+                filter: saturate(.96);
+                image-orientation: from-image;
+            }
+
+        .tpl-section .tpl-card:hover .thumb-wrap img {
+            transform: scale(1.08);
+            filter: saturate(1.05);
+        }
+        /* zoom trigger, always visible top-right */
+        .tpl-section .zoom-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(15,18,28,.55);
+            color: #fff;
+            backdrop-filter: blur(3px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            cursor: pointer;
+            z-index: 2;
+            opacity: 0;
+            transform: scale(.8);
+            transition: opacity .22s ease, transform .22s ease, background .22s ease;
+        }
+
+        .tpl-section .tpl-card:hover .zoom-btn,
+        .tpl-section .tpl-card:focus-within .zoom-btn {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .tpl-section .zoom-btn:hover {
+            background: var(--indigo);
+        }
+        /* name + select overlay, always partially visible, name on webpage */
+        .tpl-section .card-overlay {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            padding: 30px 14px 14px;
+            background: linear-gradient(to top, rgba(6,8,14,.92) 0%, rgba(6,8,14,.55) 60%, rgba(6,8,14,0) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            z-index: 2;
+        }
+
+        .tpl-section .card-name {
+            color: #fff;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: .2px;
+            text-shadow: 0 1px 3px rgba(0,0,0,.5);
+        }
+
+        .tpl-section .select-chip {
+            border: 1.5px solid rgba(255,255,255,.55);
+            background: rgba(255,255,255,.08);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 6px 12px;
+            border-radius: 20px;
+            white-space: nowrap;
+            flex-shrink: 0;
+            transition: all .2s ease;
+        }
+
+            .tpl-section .select-chip:hover {
+                background: #fff;
+                color: var(--text);
+            }
+        /* Selected state */
+        .tpl-section .tpl-card.selected::before {
+            background: var(--green);
+            opacity: 1;
+        }
+
+        .tpl-section .tpl-card.selected .select-chip {
+            background: var(--green);
+            border-color: var(--green);
+            color: #fff;
+        }
+
+        .tpl-section .selected-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: var(--green);
+            color: #fff;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            z-index: 2;
+            box-shadow: 0 4px 10px rgba(30,158,107,.4);
+            opacity: 0;
+            transform: scale(0);
+            transition: opacity .3s cubic-bezier(.34,1.56,.64,1), transform .3s cubic-bezier(.34,1.56,.64,1);
+        }
+
+        .tpl-section .tpl-card.selected .selected-badge {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .tpl-section .tpl-card.selected .thumb-wrap::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border: 2px solid var(--green);
+            pointer-events: none;
+            animation: tplRingPulse 1.6s ease-out 1;
+        }
+
+        @keyframes tplRingPulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(30,158,107,.55);
+            }
+
+            100% {
+                box-shadow: 0 0 0 14px rgba(30,158,107,0);
+            }
+        }
+        /* ===== Modal ===== */
+        .tpl-overlay {
+            position: fixed;
+            inset: 0;
+            /* FIX: was z-index:1000 with background rgba(15,18,28,.6) + blur.
+               The site's <header> sits at z-index:1100 and .mainnav sidebar
+               at 1200 (see styles.css / sidebar.css), so BOTH used to render
+               on top of this overlay uninmmed — only the dashboard content
+               below the header actually darkened. Raised to 1350 (above the
+               header, sidebar, and the #profileModal/#changePasswordModal
+               popups at 1300, but below SweetAlert's 1400) so the whole
+               page — header included — dims uniformly, exactly like the
+               Change Password popup already does. Background swapped from
+               the dark blurred tint to a flat neutral gray-black wash to
+               match that same popup's look. */
+            background: rgba(0, 0, 0, 0.45);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1350;
+            opacity: 0;
+            transition: opacity .25s ease;
+            font-family: 'Segoe UI',Roboto,Arial,sans-serif;
+        }
+
+            .tpl-overlay * {
+                box-sizing: border-box;
+            }
+
+            .tpl-overlay.open {
+                display: flex;
+                opacity: 1;
+            }
+
+            .tpl-overlay .tpl-modal {
+                background: #fff;
+                border-radius: 16px;
+                width: min(820px,94vw);
+                max-height: 92vh;
+                overflow: hidden;
+                display: flex;
+                flex-direction: column;
+                transform: scale(.9) translateY(10px);
+                opacity: 0;
+                transition: transform .3s cubic-bezier(.2,.8,.2,1), opacity .3s ease;
+                box-shadow: 0 30px 60px rgba(0,0,0,.35);
+            }
+
+            .tpl-overlay.open .tpl-modal {
+                transform: scale(1) translateY(0);
+                opacity: 1;
+            }
+
+            .tpl-overlay .tpl-modal-head {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 16px 20px;
+                /* Plain white, matching the modal container and the
+                   Change Password popup's clean look. The gray you want
+                   is the dimmed page BEHIND the popup — fixed above via
+                   .tpl-overlay's z-index/background — not a tint inside
+                   the popup itself. */
+                background: #ffffff;
+                border-bottom: 1px solid #e7eaf0;
+            }
+
+                .tpl-overlay .tpl-modal-head h3 {
+                    margin: 0;
+                    font-size: 16px;
+                    color: #1f2733;
+                }
+
+                .tpl-overlay .tpl-modal-head .zoom-toolbar {
+                    display: flex;
+                    align-items: center;
+                    gap: 4px;
+                    background: #f4f6f9;
+                    border: 1px solid #e7eaf0;
+                    border-radius: 30px;
+                    padding: 4px;
+                }
+
+                    .tpl-overlay .tpl-modal-head .zoom-toolbar button {
+                        background: none;
+                        border: none;
+                        font-size: 13px;
+                        color: #1f2733;
+                        cursor: pointer;
+                        width: 30px;
+                        height: 30px;
+                        border-radius: 50%;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        transition: background .2s ease;
+                    }
+
+                        .tpl-overlay .tpl-modal-head .zoom-toolbar button:hover:not(:disabled) {
+                            background: #e7eaf0;
+                        }
+
+                        .tpl-overlay .tpl-modal-head .zoom-toolbar button:disabled {
+                            opacity: .35;
+                            cursor: default;
+                        }
+
+                    .tpl-overlay .tpl-modal-head .zoom-toolbar .zoom-level {
+                        font-size: 11.5px;
+                        font-weight: 700;
+                        color: #6b7685;
+                        min-width: 42px;
+                        text-align: center;
+                    }
+
+                .tpl-overlay .tpl-modal-head button.modal-close-btn {
+                    background: none;
+                    border: none;
+                    font-size: 18px;
+                    color: #6b7685;
+                    cursor: pointer;
+                    width: 32px;
+                    height: 32px;
+                    border-radius: 50%;
+                    transition: background .2s ease;
+                }
+
+                    .tpl-overlay .tpl-modal-head button.modal-close-btn:hover {
+                        background: #e7eaf0;
+                        color: #1f2733;
+                    }
+
+            .tpl-overlay .tpl-modal-body {
+                overflow: hidden;
+                padding: 0;
+                /* Plain white, matching the header above. */
+                background: #ffffff;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                position: relative;
+                height: min(70vh, 640px);
+                cursor: grab;
+            }
+
+                .tpl-overlay .tpl-modal-body.is-panning {
+                    cursor: grabbing;
+                }
+
+                .tpl-overlay .tpl-modal-body img {
+                    max-width: 100%;
+                    max-height: 100%;
+                    border-radius: 4px;
+                    box-shadow: 0 6px 18px rgba(0,0,0,.35);
+                    animation: tplImgReveal .4s ease;
+                    transition: transform .18s ease;
+                    transform-origin: center center;
+                    user-select: none;
+                    -webkit-user-drag: none;
+                    pointer-events: none;
+                    image-orientation: from-image;
+                }
+
+        @keyframes tplImgReveal {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .tpl-overlay .tpl-modal-foot {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 10px;
+            padding: 14px 20px;
+            border-top: 1px solid #e7eaf0;
+        }
+
+        .tpl-overlay .btn {
+            border: none;
+            border-radius: 8px;
+            padding: 10px 18px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+        }
+
+            .tpl-overlay .btn:active {
+                transform: scale(.96);
+            }
+
+        .tpl-overlay .btn-ghost {
+            background: #fff;
+            border: 1.5px solid #e7eaf0;
+            color: #1f2733;
+        }
+
+            .tpl-overlay .btn-ghost:hover {
+                background: #f4f6f9;
+            }
+
+        .tpl-overlay .btn-primary {
+            background: #1e9e6b;
+            color: #fff;
+        }
+
+            .tpl-overlay .btn-primary:hover {
+                box-shadow: 0 8px 18px rgba(30,158,107,.35);
+            }
+
+            .tpl-overlay .btn-primary.is-selected {
+                background: #6b7685;
+            }
+    </style>
+</head>
+<body>
+    <!-- Full-page loading overlay (populated/controlled by js/loader.js) -->
+    <div id="pageLoader" class="page-loader hidden" aria-hidden="true">
+        <img src="images/loading.gif" alt="Loading...">
+    </div>
+
+    <header>
+        <div class="menu-toggle" aria-label="Toggle navigation">
+            <span class="hamburger">☰</span>
+        </div>
+        <div class="header-left">
+            <img src="images/logo.png" alt="Logo" width="200">
+        </div>
+        <div class="header-right">
+            <div class="header-fy-inline">
+                <label for="headerFinancialYear">Financial Year</label>
+                <select id="headerFinancialYear" name="headerFinancialYear">
+                    <option value="25-26" selected="">25-26</option>
+                    <option value="24-25">24-25</option>
+                    <option value="23-24">23-24</option>
+                </select>
+            </div>
+            <div class="header-profile-wrap">
+                <button type="button" class="header-icon-btn" id="headerProfileBtn" aria-label="Account menu" aria-expanded="false">
+                    <i class="fa-solid fa-circle-user"></i>
+                </button>
+                <ul class="header-profile-menu" id="headerProfileMenu">
+                    <li><a href="companyprofile.html"><i class="fa-solid fa-building"></i> Company Profile</a></li>
+                    <li><a href="#" id="change-password-link1"><i class="fa-solid fa-key"></i> Change Password</a></li>
+                    <li><a href="templete.html"><i class="fa-solid fa-cogs"></i> Template Setting</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <!-- Bootstrap Modal Structure -->
+    <div class="modal fade" id="myModal" tabindex="-1" aria-labelledby="modalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content modal-invoice">
+                <div class="modal-header">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" id="modalBody">
+                    <!-- External HTML content will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="overlay"></div>
+
+    <div class="top-menu">
+        <h2 class="top-menu-page-title">Dashboard</h2>
+        <div class="top-menu-right">
+
+            <a href="login.html?loggedout=1" id="logoutBtn">Logout » </a>
+            <div class="top-menu-item">
+                <a href=""> My Account <i class="fa-solid fa-caret-down"></i>  </a>
+                <ul class="top-submenu">
+                    <li><a href="companyprofile.html"><i class="fa-solid fa-building"></i>Company Profile</a></li>
+                    <li><a href="#" id="change-password-link"><i class="fa-solid fa-key"></i> Change Password</a></li>
+                    <li><a href="templete.html"><i class="fa-solid fa-cogs"></i>Template Setting</a></li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="profileModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Your Profile</h2>
+
+            <!-- Form for User Inputs -->
+            <form id="profileForm">
+                <div class="mb-3">
+                    <label for="userName" class="form-label">
+                        Full Name <span class="text-danger">*</span>
+                    </label>
+                    <input type="text" class="form-control" id="userName" placeholder="Enter your full name">
+                </div>
+                <div class="mb-3">
+                    <label for="userEmail" class="form-label">Email address <span class="text-danger">*</span></label>
+                    <input type="email" class="form-control" id="userEmail" placeholder="Enter your email" required>
+                </div>
+                <div class="mb-3">
+                    <label for="userMobile" class="form-label">Mobile Number<span class="text-danger">*</span></label>
+                    <input type="tel" class="form-control" id="userMobile" placeholder="Enter your mobile number" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Submit</button>
+            </form>
+
+            <!-- Success Alert (Hidden by default) -->
+            <div id="successAlert" class="alert alert-success mt-3" role="alert" style="display: none;">
+                Profile updated successfully!
+            </div>
+        </div>
+    </div>
+
+
+    <div id="changePasswordModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Change Password</h2>
+
+            <form id="changePasswordForm" novalidate>
+                <div class="mb-3 password-wrapper" id="oldPasswordWrapper">
+                    <label for="oldPassword" class="form-label">Old Password</label>
+                    <input type="password" class="form-control" id="oldPassword" required>
+                    <i class="fa-solid fa-eye-slash toggle-password" data-target="oldPassword"></i>
+                    <small class="pw-hint" id="oldPasswordHint"></small>
+                </div>
+                <div class="mb-3 password-wrapper" id="newPasswordWrapper">
+                    <label for="newPassword" class="form-label">New Password</label>
+                    <input type="password" class="form-control" id="newPassword" required minlength="6">
+                    <i class="fa-solid fa-eye-slash toggle-password" data-target="newPassword"></i>
+                    <small class="pw-hint" id="newPasswordHint"></small>
+                </div>
+                <div class="mb-3 password-wrapper" id="confirmPasswordWrapper">
+                    <label for="confirmPassword" class="form-label">Confirm Password</label>
+                    <input type="password" class="form-control" id="confirmPassword" required>
+                    <i class="fa-solid fa-eye-slash toggle-password" data-target="confirmPassword"></i>
+                    <small class="pw-hint" id="confirmPasswordHint"></small>
+                </div>
+                <button type="submit" class="btn btn-primary">Change Password</button>
+            </form>
+
+            <div id="passwordSuccessAlert" class="alert alert-success mt-3">Password changed successfully!</div>
+            <div id="passwordErrorAlert" class="alert alert-danger mt-3">New and Confirm Passwords do not match!</div>
+        </div>
+    </div>
+
+
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <nav class="mainnav">
+        <div class="sidebar-head">
+            <span class="sidebar-title">SmartGST™ Software</span>
+            <button class="sidebar-collapse-btn" id="sidebarCollapseBtn" aria-label="Collapse menu">
+                <i class="fa-solid fa-angles-left"></i>
+            </button>
+        </div>
+        <div class="company-profile">
+            <div class="company-logo">
+                <!--<a href="profile.html" class="profile-icon" title="Profile">
+                <i class="fa fa-user"></i>
+                        </a>-->
+                <img src="images/profile.gif" alt="" id="companyLogo">
+            </div>
+            <div class="company-name" id="companyName">inRGB Solution</div>
+        </div>
+        <ul>
+            <li><a href="../index.html"><i class="fa-solid fa-gauge"></i><span class="label">Dashboard</span></a></li>
+            <li>
+                <a href="#" class="has-submenu"><i class="fa-solid fa-users"></i><span class="label">Clients</span> <i class="fa-solid fa-caret-down"></i></a>
+                <ul class="submenu">
+                    <li><a href="../addclient.html">Add Client</a></li>
+                    <li><a href="viewclient.html">Clients Summary</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="#" class="has-submenu"><i class="fa-solid fa-truck"></i><span class="label">Vendors</span> <i class="fa-solid fa-caret-down"></i></a>
+                <ul class="submenu">
+                    <li><a href="../addvendor.html">Add Vendor</a></li>
+                    <li><a href="viewvendor.html">Venor Summary</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="#" class="has-submenu"><i class="fa-solid fa-box"></i><span class="label">Products</span> <i class="fa-solid fa-caret-down"></i></a>
+                <ul class="submenu">
+                    <li><a href="../addproduct.html">Add Product</a></li>
+                    <li><a href="viewproducts.html">Product Summary</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="#" class="has-submenu"><i class="fa-solid fa-cart-shopping"></i><span class="label">Sales</span> <i class="fa-solid fa-caret-down"></i></a>
+                <ul class="submenu">
+                    <li><a href="pos-billing.html">POS Billing</a></li>
+                    <li><a href="../addinvoicing.html">Add Invoice</a></li><li><a href="../addproinvoice.html">Add Proforma Invoice</a></li>
+                    <li><a href="../creditnote.html">Credit Note</a></li>
+                    <li><a href="receivablerpt.html">Receivables/Receipts</a></li>
+                    <li><a href="viewreceipts.html">Receipt Summary</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="#" class="has-submenu"><i class="fa-solid fa-basket-shopping"></i><span class="label">Purchase</span> <i class="fa-solid fa-caret-down"></i></a>
+                <ul class="submenu">
+                    <li><a href="../addpurchase.html">Add Purchase</a></li>
+                    <li><a href="../debitnote.html">Debit Note</a></li>
+                    <li><a href="../payableresipt.html">Payable/Receipts</a></li>
+                    <li><a href="../viewpayments.html">Receipt Summary</a></li>
+
+
+                </ul>
+            </li>
+            <li>
+                <a href="#" class="has-submenu"><i class="fa-solid fa-file-signature"></i><span class="label">Quotation</span> <i class="fa-solid fa-caret-down"></i></a>
+                <ul class="submenu">
+                    <li><a href="../addquote.html">Add Quotation</a></li>
+                    <li><a href="viewquote.html">Quotation Summary</a></li>
+                </ul>
+            </li>
+            <li><a href="viewinventory.html"><i class="fa-solid fa-warehouse"></i><span class="label">Inventory</span></a></li>
+            <li>
+                <a href="#" class="has-submenu">
+                    <i class="fa-solid fa-coins"></i>
+                    <span class="label">Expenses</span>
+                    <i class="fa-solid fa-caret-down"></i>
+                </a>
+                <ul class="submenu">
+                    <li>
+                        <a href="addexpenses.html" class="has-submenu"> Add Expenses  </a>
+
+                    </li>
+                    <li>
+                        <a href="viewexpenses.html" class="has-submenu">Expenses Summary  </a>
+
+                    </li>
+                </ul>
+            </li>
+            <li>
+                <a href="reports.html" class="has-submenu"><i class="fa-solid fa-chart-line"></i><span class="label">Reports</span> </a>
+
+            <li><a href="contact.html"><i class="fa-solid fa-envelope"></i><span class="label">Contact</span></a></li>
+            <li class="mobile-logout-item"><a href="login.html?loggedout=1"><i class="fa-solid fa-right-from-bracket"></i><span class="label">Logout</span></a></li>
+        </ul>
+    </nav>
+    <div class="container">
+        <div class="row mt-4">
+            <form id="complaintForm">
+                <div class="col-md-12">
+                    <div class="card h-auto acp-card">
+                        <div class="card-body p-3">
+                            <div class="acp-wrap">
+                                <div class="tpl-section">
+                                    <div>&ensp;</div>
+                                    <div class="acp-tabs" id="tplTabs" role="tablist">
+                                        <button type="button" class="acp-tab-btn active" data-tab="invoice" role="tab" aria-selected="true">
+                                            <i class="fa-solid fa-file-invoice-dollar"></i> Invoice
+                                        </button>
+                                        <button type="button" class="acp-tab-btn" data-tab="quotation" role="tab" aria-selected="false">
+                                            <i class="fa-solid fa-file-signature"></i> Quotation
+                                        </button>
+                                    </div>
+                                    <div class="selection-banner" id="selectionBanner">
+                                        <div class="badge-icon"><i class="fa-solid fa-check"></i></div>
+                                        <div>
+                                            <strong id="selectionBannerTitle">No template selected yet</strong>
+                                            <span id="selectionBannerSub">Choose a template below to set it as your default invoice layout.</span>
+                                        </div>
+                                    </div>
+                                    <!-- ===== Invoice tab ===== -->
+                                    <div class="tpl-tabpanel active" id="tab-invoice">
+                                        <div class="template-grid" id="templateGrid">
+                                            <div class="tpl-card" data-key="black" data-name="Classic Black" data-full="images/template/blackwithouthsn.jpg" style="--tpl-accent:var(--indigo)">
+                                                <div class="thumb-wrap">
+                                                    <img src="images/template/blackthump.jpg" alt="Classic Black invoice template" loading="lazy">
+                                                    <button class="zoom-btn" type="button" data-action="preview" aria-label="Zoom preview"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
+                                                    <div class="selected-badge"><i class="fa-solid fa-check"></i></div>
+                                                    <div class="card-overlay">
+                                                        <span class="card-name">Classic Black</span>
+                                                        <button class="select-chip" type="button" data-action="select">Select</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="tpl-card" data-key="blue" data-name="Vivid Blue" data-full="images/template/bluethump.jpg" style="--tpl-accent:var(--blue)">
+                                                <div class="thumb-wrap">
+                                                    <img src="images/template/bluethump.jpg" alt="Vivid Blue invoice template" loading="lazy">
+                                                    <button class="zoom-btn" type="button" data-action="preview" aria-label="Zoom preview"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
+                                                    <div class="selected-badge"><i class="fa-solid fa-check"></i></div>
+                                                    <div class="card-overlay">
+                                                        <span class="card-name">Vivid Blue</span>
+                                                        <button class="select-chip" type="button" data-action="select">Select</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="tpl-card" data-key="green" data-name="Emerald Green" data-full="images/template/green.jpg" style="--tpl-accent:var(--green)">
+                                                <div class="thumb-wrap">
+                                                    <img src="images/template/greenthump.jpg" alt="Emerald Green invoice template" loading="lazy">
+                                                    <button class="zoom-btn" type="button" data-action="preview" aria-label="Zoom preview"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
+                                                    <div class="selected-badge"><i class="fa-solid fa-check"></i></div>
+                                                    <div class="card-overlay">
+                                                        <span class="card-name">Emerald Green</span>
+                                                        <button class="select-chip" type="button" data-action="select">Select</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="tpl-card" data-key="greenc" data-name="Green Classic" data-full="images/template/greencopy.jpg" style="--tpl-accent:var(--teal)">
+                                                <div class="thumb-wrap">
+                                                    <img src="images/template/greencopy.jpg" alt="Green Classic invoice template" loading="lazy">
+                                                    <button class="zoom-btn" type="button" data-action="preview" aria-label="Zoom preview"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
+                                                    <div class="selected-badge"><i class="fa-solid fa-check"></i></div>
+                                                    <div class="card-overlay">
+                                                        <span class="card-name">Green Classic</span>
+                                                        <button class="select-chip" type="button" data-action="select">Select</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="tpl-card" data-key="landscape" data-name="Landscape Green" data-full="images/template/landscapegreen.jpg" style="--tpl-accent:var(--purple)">
+                                                <div class="thumb-wrap">
+                                                    <img src="images/template/landscapegreenthump.JPG" alt="Landscape Green invoice template" loading="lazy">
+                                                    <button class="zoom-btn" type="button" data-action="preview" aria-label="Zoom preview"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
+                                                    <div class="selected-badge"><i class="fa-solid fa-check"></i></div>
+                                                    <div class="card-overlay">
+                                                        <span class="card-name">Landscape Green</span>
+                                                        <button class="select-chip" type="button" data-action="select">Select</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="tpl-card" data-key="red" data-name="Ruby Red" data-full="images/template/red.jpg" style="--tpl-accent:var(--red)">
+                                                <div class="thumb-wrap">
+                                                    <img src="images/template/redthump.jpg" alt="Ruby Red invoice template" loading="lazy">
+                                                    <button class="zoom-btn" type="button" data-action="preview" aria-label="Zoom preview"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
+                                                    <div class="selected-badge"><i class="fa-solid fa-check"></i></div>
+                                                    <div class="card-overlay">
+                                                        <span class="card-name">Ruby Red</span>
+                                                        <button class="select-chip" type="button" data-action="select">Select</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="tpl-card" data-key="silver" data-name="Elegant Silver" data-full="images/template/silverthump.jpg" style="--tpl-accent:var(--brown)">
+                                                <div class="thumb-wrap">
+                                                    <img src="images/template/silverthump.jpg" alt="Elegant Silver invoice template" loading="lazy">
+                                                    <button class="zoom-btn" type="button" data-action="preview" aria-label="Zoom preview"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
+                                                    <div class="selected-badge"><i class="fa-solid fa-check"></i></div>
+                                                    <div class="card-overlay">
+                                                        <span class="card-name">Elegant Silver</span>
+                                                        <button class="select-chip" type="button" data-action="select">Select</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="tpl-card" data-key="twilight" data-name="Twilight" data-full="images/template/twilightthump.jpg" style="--tpl-accent:var(--pink)">
+                                                <div class="thumb-wrap">
+                                                    <img src="images/template/twilightthump.jpg" alt="Twilight invoice template" loading="lazy">
+                                                    <button class="zoom-btn" type="button" data-action="preview" aria-label="Zoom preview"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
+                                                    <div class="selected-badge"><i class="fa-solid fa-check"></i></div>
+                                                    <div class="card-overlay">
+                                                        <span class="card-name">Twilight</span>
+                                                        <button class="select-chip" type="button" data-action="select">Select</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- ===== Quotation tab =====
+                                    NOTE: no dedicated quotation artwork was supplied, so this reuses the
+                                    invoice thumbnails as placeholders under the "quotation-" key prefix.
+                                    Swap the src/data-full paths below for real quotation template images
+                                    (e.g. images/template/quotation/xxx.jpg) whenever those are ready. -->
+                                    <div class="tpl-tabpanel" id="tab-quotation">
+                                        <div class="template-grid" id="quotationGrid">
+                                            <div class="tpl-card" data-key="quotation-black" data-name="Classic Black" data-full="images/template/blackwithouthsn.jpg" style="--tpl-accent:var(--indigo)">
+                                                <div class="thumb-wrap">
+                                                    <img src="images/template/blackthump.jpg" alt="Classic Black quotation template" loading="lazy">
+                                                    <button class="zoom-btn" type="button" data-action="preview" aria-label="Zoom preview"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
+                                                    <div class="selected-badge"><i class="fa-solid fa-check"></i></div>
+                                                    <div class="card-overlay">
+                                                        <span class="card-name">Classic Black</span>
+                                                        <button class="select-chip" type="button" data-action="select">Select</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="tpl-card" data-key="quotation-blue" data-name="Vivid Blue" data-full="images/template/bluethump.jpg" style="--tpl-accent:var(--blue)">
+                                                <div class="thumb-wrap">
+                                                    <img src="images/template/bluethump.jpg" alt="Vivid Blue quotation template" loading="lazy">
+                                                    <button class="zoom-btn" type="button" data-action="preview" aria-label="Zoom preview"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
+                                                    <div class="selected-badge"><i class="fa-solid fa-check"></i></div>
+                                                    <div class="card-overlay">
+                                                        <span class="card-name">Vivid Blue</span>
+                                                        <button class="select-chip" type="button" data-action="select">Select</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="tpl-card" data-key="quotation-green" data-name="Emerald Green" data-full="images/template/green.jpg" style="--tpl-accent:var(--green)">
+                                                <div class="thumb-wrap">
+                                                    <img src="images/template/greenthump.jpg" alt="Emerald Green quotation template" loading="lazy">
+                                                    <button class="zoom-btn" type="button" data-action="preview" aria-label="Zoom preview"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
+                                                    <div class="selected-badge"><i class="fa-solid fa-check"></i></div>
+                                                    <div class="card-overlay">
+                                                        <span class="card-name">Emerald Green</span>
+                                                        <button class="select-chip" type="button" data-action="select">Select</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Preview Modal (kept outside .tpl-section so it can sit above your whole layout) -->
+                                <div class="tpl-overlay" id="tplOverlay">
+                                    <div class="tpl-modal">
+                                        <div class="tpl-modal-head">
+                                            <h3 id="modalTitle">Template</h3>
+                                            <div class="zoom-toolbar">
+                                                <button id="zoomOut" type="button" aria-label="Zoom out"><i class="fa-solid fa-magnifying-glass-minus"></i></button>
+                                                <span class="zoom-level" id="zoomLevel">100%</span>
+                                                <button id="zoomIn" type="button" aria-label="Zoom in"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
+                                                <button id="zoomReset" type="button" aria-label="Reset zoom"><i class="fa-solid fa-arrows-rotate"></i></button>
+                                            </div>
+                                            <button id="modalClose" type="button" class="modal-close-btn" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+                                        </div>
+                                        <div class="tpl-modal-body" id="modalBodyZoom">
+                                            <img id="modalImage" src="" alt="Template preview">
+                                        </div>
+                                        <div class="tpl-modal-foot">
+                                            <button class="btn btn-ghost" type="button" id="modalCancel">Close</button>
+                                            <button class="btn btn-primary" type="button" id="modalSelect"><i class="fa-solid fa-check"></i> Select This Template</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    <footer class="footer">
+        <div class="footer-left">
+            <p>Powered By inRGB Solutions Pvt Ltd.,</p>
+        </div>
+        <div class="footer-right">
+            <div class="social-icons">
+                <span class="social-icons-label">Follow Us</span>
+                <i class="fab fa-facebook"></i>
+                <i class="fab fa-youtube"></i>
+                <i class="fab fa-instagram"></i>
+            </div>
+        </div>
+    </footer>
+
+    <nav class="mobile-bottom-nav" id="mobileBottomNav">
+        <a href="../index.html" class="mnav-item active">
+            <i class="fa-solid fa-house"></i>
+            <span>Dashboard</span>
+        </a>
+        <a href="../addclient.html" class="mnav-item">
+            <i class="fa-solid fa-user-plus"></i>
+            <span>Customer</span>
+        </a>
+        <a href="../addinvoicing.html" class="mnav-fab" aria-label="Add Invoice">
+            <i class="fa-solid fa-plus"></i>
+        </a>
+        <a href="../addproduct.html" class="mnav-item">
+            <i class="fa-solid fa-box"></i>
+            <span>Add Product</span>
+        </a>
+        <a href="login.html?loggedout=1" class="mnav-item">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>Logout</span>
+        </a>
+    </nav>
+    <!-- ===== SCRIPT: behavior only — no image data lives here ===== -->
+    <script>
+        (function () {
+            // Safety net: force every plain <button> without an explicit type
+            // to type="button" so nothing inside #complaintForm triggers a submit/reload.
+            document.querySelectorAll('.tpl-section button, .tpl-overlay button').forEach(b => {
+                if (!b.getAttribute('type')) b.type = 'button';
+            });
+
+            const tabsBar = document.getElementById('tplTabs');
+            const tabButtons = Array.from(tabsBar.querySelectorAll('.acp-tab-btn'));
+            const tabPanels = {
+                invoice: document.getElementById('tab-invoice'),
+                quotation: document.getElementById('tab-quotation')
+            };
+            let activeTab = 'invoice';
+            // selection is tracked separately per document type (invoice / quotation)
+            const selectedKeys = { invoice: null, quotation: null };
+            function switchTab(tab) {
+                activeTab = tab;
+                tabButtons.forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tab));
+                Object.keys(tabPanels).forEach(key => tabPanels[key].classList.toggle('active', key === tab));
+                updateSelectionVisuals();
+            }
+            tabsBar.addEventListener('click', (e) => {
+                const btn = e.target.closest('.acp-tab-btn');
+                if (!btn) return;
+                switchTab(btn.dataset.tab);
+            });
+            function updateSelectionVisuals() {
+                document.querySelectorAll('.tpl-card').forEach(card => {
+                    const ownerTab = card.closest('.tpl-tabpanel').id === 'tab-invoice' ? 'invoice' : 'quotation';
+                    card.classList.toggle('selected', card.dataset.key === selectedKeys[ownerTab]);
+                });
+                const banner = document.getElementById('selectionBanner');
+                const title = document.getElementById('selectionBannerTitle');
+                const sub = document.getElementById('selectionBannerSub');
+                const selectedCard = tabPanels[activeTab].querySelector('.tpl-card.selected');
+                const docLabel = activeTab === 'invoice' ? 'invoice' : 'quotation';
+                if (selectedKeys[activeTab] && selectedCard) {
+                    title.textContent = `${selectedCard.dataset.name} is your default ${docLabel} template`;
+                    sub.textContent = `New ${docLabel}s will use this layout.`;
+                    banner.classList.add('show');
+                } else {
+                    title.textContent = 'No template selected yet';
+                    sub.textContent = `Choose a ${docLabel} template below to set it as your default layout.`;
+                    banner.classList.add('show');
+                }
+            }
+            // Modal handling
+            const overlay = document.getElementById('tplOverlay');
+            const modalImage = document.getElementById('modalImage');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalSelect = document.getElementById('modalSelect');
+            const modalBodyZoom = document.getElementById('modalBodyZoom');
+            const zoomInBtn = document.getElementById('zoomIn');
+            const zoomOutBtn = document.getElementById('zoomOut');
+            const zoomResetBtn = document.getElementById('zoomReset');
+            const zoomLevelLabel = document.getElementById('zoomLevel');
+            let activeKey = null;
+            let activeCardTab = 'invoice';
+            // ---- Zoom & pan state ----
+            const MIN_ZOOM = 1;
+            const MAX_ZOOM = 4;
+            const ZOOM_STEP = 0.4;
+            let zoom = 1;
+            let panX = 0;
+            let panY = 0;
+            let isPanning = false;
+            let startX = 0, startY = 0;
+            function applyZoom() {
+                modalImage.style.transform = `translate(${panX}px, ${panY}px) scale(${zoom})`;
+                zoomLevelLabel.textContent = Math.round(zoom * 100) + '%';
+                zoomOutBtn.disabled = zoom <= MIN_ZOOM;
+                zoomInBtn.disabled = zoom >= MAX_ZOOM;
+                modalBodyZoom.style.cursor = zoom > 1 ? 'grab' : 'default';
+            }
+            function resetZoom() {
+                zoom = 1;
+                panX = 0;
+                panY = 0;
+                applyZoom();
+            }
+            function setZoom(newZoom) {
+                zoom = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, newZoom));
+                if (zoom === MIN_ZOOM) { panX = 0; panY = 0; }
+                applyZoom();
+            }
+            zoomInBtn.addEventListener('click', () => setZoom(zoom + ZOOM_STEP));
+            zoomOutBtn.addEventListener('click', () => setZoom(zoom - ZOOM_STEP));
+            zoomResetBtn.addEventListener('click', resetZoom);
+            // wheel to zoom
+            modalBodyZoom.addEventListener('wheel', (e) => {
+                e.preventDefault();
+                setZoom(zoom + (e.deltaY < 0 ? ZOOM_STEP : -ZOOM_STEP));
+            }, { passive: false });
+            // double-click to toggle zoom
+            modalBodyZoom.addEventListener('dblclick', () => {
+                setZoom(zoom > 1 ? 1 : 2.2);
+            });
+            // drag to pan when zoomed in
+            modalBodyZoom.addEventListener('mousedown', (e) => {
+                if (zoom <= 1) return;
+                isPanning = true;
+                startX = e.clientX - panX;
+                startY = e.clientY - panY;
+                modalBodyZoom.classList.add('is-panning');
+            });
+            window.addEventListener('mousemove', (e) => {
+                if (!isPanning) return;
+                panX = e.clientX - startX;
+                panY = e.clientY - startY;
+                applyZoom();
+            });
+            window.addEventListener('mouseup', () => {
+                isPanning = false;
+                modalBodyZoom.classList.remove('is-panning');
+            });
+            function openModal(card) {
+                activeKey = card.dataset.key;
+                activeCardTab = card.closest('.tpl-tabpanel').id === 'tab-invoice' ? 'invoice' : 'quotation';
+                modalTitle.textContent = card.dataset.name;
+                modalImage.src = card.dataset.full;
+                resetZoom();
+                refreshModalButton();
+                overlay.classList.add('open');
+            }
+            function closeModal() {
+                overlay.classList.remove('open');
+                activeKey = null;
+            }
+            function refreshModalButton() {
+                if (activeKey === selectedKeys[activeCardTab]) {
+                    modalSelect.innerHTML = '<i class="fa-solid fa-check"></i> Selected';
+                    modalSelect.classList.add('is-selected');
+                } else {
+                    modalSelect.innerHTML = '<i class="fa-solid fa-check"></i> Select This Template';
+                    modalSelect.classList.remove('is-selected');
+                }
+            }
+            // delegate clicks from the shared section root so both grids (invoice & quotation) work
+            document.querySelector('.tpl-section').addEventListener('click', (e) => {
+                const actionEl = e.target.closest('[data-action]');
+                const card = e.target.closest('.tpl-card');
+                if (!card) return;
+                const cardTab = card.closest('.tpl-tabpanel').id === 'tab-invoice' ? 'invoice' : 'quotation';
+                if (actionEl && actionEl.dataset.action === 'select') {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    selectedKeys[cardTab] = card.dataset.key;
+                    updateSelectionVisuals();
+                    return;
+                }
+                // clicking the image itself, the zoom button, or anywhere else on the card opens the popup
+                openModal(card);
+            });
+            document.getElementById('modalClose').addEventListener('click', closeModal);
+            document.getElementById('modalCancel').addEventListener('click', closeModal);
+            overlay.addEventListener('click', (e) => { if (e.target === overlay) closeModal(); });
+            document.addEventListener('keydown', (e) => {
+                if (!overlay.classList.contains('open')) return;
+                if (e.key === 'Escape') closeModal();
+                if (e.key === '+' || e.key === '=') setZoom(zoom + ZOOM_STEP);
+                if (e.key === '-' || e.key === '_') setZoom(zoom - ZOOM_STEP);
+                if (e.key === '0') resetZoom();
+            });
+            modalSelect.addEventListener('click', () => {
+                selectedKeys[activeCardTab] = activeKey;
+                updateSelectionVisuals();
+                refreshModalButton();
+                setTimeout(closeModal, 350);
+            });
+            updateSelectionVisuals();
+        })();
+    </script>
+    <script src="js/account.js"></script>
+    <script src="js/loader.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

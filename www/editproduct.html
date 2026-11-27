@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartGST® - Accounting Software | Powered by inRGB® Solutions </title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap JS, Popper.js -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/smoothness/jquery-ui.css">
+
+    <!-- TinyMCE CDN (can be placed in <head> section) -->
+    <script src="tinymce/js/tinymce/tinymce.min.js"></script>
+    <link href="css/loader.css" rel="stylesheet" />
+    <link href="css/styles.css" rel="stylesheet" />
+    <link href="css/responsive.css" rel="stylesheet" />
+    <link href="css/sidebar.css" rel="stylesheet" />
+    <link href="css/barcode-scanner.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+
+
+            // ---- "My Account" top-right menu: click to open/close (all screen sizes) ----
+            const accountItem = document.querySelector(".top-menu-item");
+            const accountSubmenu = accountItem.querySelector(".top-submenu");
+            const overlay = document.querySelector('.overlay');
+
+            accountItem.addEventListener("click", function (event) {
+                // Only toggle when clicking the trigger link itself, not a submenu item
+                const isTriggerClick = event.target.closest("a") &&
+                    !event.target.closest(".top-submenu");
+                if (!isTriggerClick) return;
+
+                event.preventDefault();
+                event.stopPropagation(); // prevent racing with the outside-click listener below
+
+                const isOpen = accountSubmenu.classList.contains("open");
+                accountSubmenu.classList.toggle("open", !isOpen);
+                overlay.style.display = !isOpen ? "block" : "none";
+            });
+
+            // Close submenu when clicking outside
+            document.addEventListener("click", function (event) {
+                if (!accountItem.contains(event.target)) {
+                    accountSubmenu.classList.remove("open");
+                    overlay.style.display = "none";
+                }
+            });
+
+            // Close submenu after selecting one of its items
+            accountSubmenu.querySelectorAll("a").forEach(function (link) {
+                link.addEventListener("click", function () {
+                    accountSubmenu.classList.remove("open");
+                    overlay.style.display = "none";
+                });
+            });
+
+            const menuToggle = document.querySelector(".menu-toggle");
+            const nav = document.querySelector("nav.mainnav");
+            const sidebarBackdrop = document.getElementById("sidebarBackdrop");
+
+            function openMobileNav() {
+                nav.classList.add("active");
+                sidebarBackdrop.classList.add("active");
+                document.body.classList.add("nav-open");
+            }
+
+            function closeMobileNav() {
+                nav.classList.remove("active");
+                sidebarBackdrop.classList.remove("active");
+                document.body.classList.remove("nav-open");
+            }
+
+            // Toggle main menu (mobile off-canvas)
+            menuToggle.addEventListener("click", function () {
+                if (nav.classList.contains("active")) {
+                    closeMobileNav();
+                } else {
+                    openMobileNav();
+                }
+            });
+
+            // Close menu when tapping the backdrop
+            sidebarBackdrop.addEventListener("click", closeMobileNav);
+
+            // Close menu when clicking outside (mobile)
+            document.addEventListener("click", function (event) {
+                if (window.innerWidth <= 768 &&
+                    !nav.contains(event.target) && !menuToggle.contains(event.target)) {
+                    closeMobileNav();
+                }
+            });
+
+            // Close the drawer automatically if the viewport grows past mobile breakpoint
+            window.addEventListener("resize", function () {
+                if (window.innerWidth > 768) {
+                    closeMobileNav();
+                }
+            });
+
+            // ---- Sidebar collapse / expand (desktop) ----
+            const collapseBtn = document.getElementById("sidebarCollapseBtn");
+            const body = document.body;
+
+            function setCollapsed(collapsed) {
+                nav.classList.toggle("collapsed", collapsed);
+                body.classList.toggle("sidebar-collapsed", collapsed);
+                localStorage.setItem("sidebarCollapsed", collapsed ? "1" : "0");
+
+                // Reset any open accordion items / flyouts to avoid stuck state
+                nav.querySelectorAll("li.open").forEach(function (li) { li.classList.remove("open"); });
+                nav.querySelectorAll(".submenu.flyout-open").forEach(function (sm) { sm.classList.remove("flyout-open"); });
+            }
+
+            // Restore saved state on load
+            if (localStorage.getItem("sidebarCollapsed") === "1") {
+                setCollapsed(true);
+            }
+
+            collapseBtn.addEventListener("click", function () {
+                setCollapsed(!nav.classList.contains("collapsed"));
+            });
+
+            // ---- Submenu handling ----
+            // Expanded sidebar: click-to-toggle accordion (inline).
+            // Collapsed sidebar: hover-to-open flyout, positioned via JS so it
+            // always lines up beside the hovered item (fixes flyout jumping to top).
+            nav.querySelectorAll(".has-submenu").forEach(function (link) {
+                const parentLi = link.closest("li");
+                const submenu = link.nextElementSibling;
+                if (!submenu || !submenu.classList.contains("submenu")) return;
+
+                link.addEventListener("click", function (e) {
+                    if (nav.classList.contains("collapsed") && window.innerWidth > 768) {
+                        // In collapsed/flyout mode, clicking just navigates (or no-op for # links)
+                        if (link.getAttribute("href") === "#") e.preventDefault();
+                        return;
+                    }
+
+                    e.preventDefault();
+                    const isOpen = parentLi.classList.contains("open");
+
+                    // Close sibling menus at the same level
+                    Array.from(parentLi.parentElement.children).forEach(function (sibling) {
+                        if (sibling !== parentLi) sibling.classList.remove("open");
+                    });
+
+                    parentLi.classList.toggle("open", !isOpen);
+                });
+
+
+            });
+
+            // Close all open flyouts/accordion items when collapsing/expanding or resizing
+            window.addEventListener("resize", function () {
+                nav.querySelectorAll(".submenu.flyout-open").forEach(function (sm) {
+                    sm.classList.remove("flyout-open");
+                });
+            });
+
+        });
+
+
+    </script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const form = document.getElementById("complaintForm");
+            const addButton = document.getElementById("btnSubmit");
+
+            const productCode = document.getElementById("productcode");
+            const hsnCode = document.getElementById("hsncode");
+            const unitPrice = document.getElementById("unityprice");
+            const gstRate = document.getElementById("gst");
+
+            // HSN Code: block alphabets/symbols as the user types or pastes
+            hsnCode.addEventListener("input", function () {
+                this.value = this.value.replace(/[^0-9]/g, "");
+            });
+
+            addButton.addEventListener("click", function (event) {
+                event.preventDefault();
+
+                if (!form) {
+                    console.error("Form not found!");
+                    return;
+                }
+
+                // Product Code
+                if (!productCode.value.trim()) {
+                    Swal.fire({ icon: "warning", title: "Product Code Required", text: "Please enter the Product Code." });
+                    productCode.focus();
+                    return;
+                }
+
+                // HSN Code
+                if (!hsnCode.value.trim()) {
+                    Swal.fire({ icon: "warning", title: "HSN Code Required", text: "Please enter the HSN Code." });
+                    hsnCode.focus();
+                    return;
+                }
+                if (!/^\d+$/.test(hsnCode.value.trim())) {
+                    Swal.fire({ icon: "error", title: "Invalid HSN Code", text: "HSN Code should contain numeric digits only." });
+                    hsnCode.focus();
+                    return;
+                }
+
+                // Unit Price
+                if (!unitPrice.value.trim()) {
+                    Swal.fire({ icon: "warning", title: "Unit Price Required", text: "Please enter the Unit Price." });
+                    unitPrice.focus();
+                    return;
+                }
+                if (isNaN(unitPrice.value) || Number(unitPrice.value) < 0) {
+                    Swal.fire({ icon: "error", title: "Invalid Unit Price", text: "Please enter a valid unit price." });
+                    unitPrice.focus();
+                    return;
+                }
+
+                // GST Rate
+                if (!gstRate.value) {
+                    Swal.fire({ icon: "warning", title: "GST Rate Required", text: "Please select the GST Rate." });
+                    gstRate.focus();
+                    return;
+                }
+
+                // Product Description (TinyMCE-aware)
+                const editor = window.tinymce ? tinymce.get("proddescription") : null;
+                const description = editor ? editor.getContent({ format: "text" }).trim() : document.getElementById("proddescription").value.trim();
+                if (!description) {
+                    Swal.fire({ icon: "warning", title: "Product Description Required", text: "Please enter the Product Description." });
+                    if (editor) { editor.focus(); } else { document.getElementById("proddescription").focus(); }
+                    return;
+                }
+
+                // All validations passed
+                Swal.fire({ icon: "success", title: "Product Added", text: "Product details have been saved successfully." });
+            });
+        });
+
+        $(document).ready(function () {
+
+            $('#InvoiceopenModal').on('click', function (e) {
+                e.preventDefault(); // Prevent default link behavior
+                // Load content from external HTML file
+
+                $('#modalBody').load('/invoice/red.aspx', function () {
+                    $('#myModal').modal('show'); // Show the modal after content is loaded
+
+                });
+            });
+        });
+
+        $(document).ready(function () {
+
+
+            // Function to open modals
+            function openModal(modalId) {
+                $(modalId).fadeIn();
+            }
+
+            // Function to close modals
+            function closeModal(modalId) {
+                $(modalId).fadeOut();
+            }
+
+            // Open Profile Modal
+            $("#profile-link").on("click", function (e) {
+                e.preventDefault();
+                $("#successAlert").hide(); // Hide success alert
+                openModal("#profileModal");
+            });
+
+            // Open Change Password Modal
+            $("#change-password-link").on("click", function (e) {
+                e.preventDefault();
+                $("#passwordSuccessAlert, #passwordErrorAlert").hide(); // Hide alerts
+                openModal("#changePasswordModal");
+            });
+
+            // Close modals when clicking the close button
+            $(".close-btn").on("click", function () {
+                closeModal("#profileModal");
+                closeModal("#changePasswordModal");
+            });
+
+            // Close modal when clicking outside of the modal content
+            $(window).on("click", function (event) {
+                if ($(event.target).is("#profileModal")) closeModal("#profileModal");
+                if ($(event.target).is("#changePasswordModal")) closeModal("#changePasswordModal");
+            });
+
+            // Handle Profile Form Submission
+            $("#profileForm").on("submit", function (e) {
+                e.preventDefault();
+                $("#successAlert").fadeIn();
+            });
+
+            // Handle Change Password Form Submission
+            $("#changePasswordForm").on("submit", function (e) {
+                e.preventDefault();
+
+                let newPassword = $("#newPassword").val();
+                let confirmPassword = $("#confirmPassword").val();
+
+                if (newPassword === confirmPassword) {
+                    $("#passwordErrorAlert").hide();
+                    $("#passwordSuccessAlert").fadeIn();
+                } else {
+                    $("#passwordSuccessAlert").hide();
+                    $("#passwordErrorAlert").fadeIn();
+                }
+            });
+
+            // Toggle password visibility
+            $(".toggle-password").on("click", function () {
+                let targetInput = $("#" + $(this).data("target"));
+                if (targetInput.attr("type") === "password") {
+                    targetInput.attr("type", "text");
+                    $(this).removeClass("fa-eye-slash").addClass("fa-eye"); // Change icon
+                } else {
+                    targetInput.attr("type", "password");
+                    $(this).removeClass("fa-eye").addClass("fa-eye-slash"); // Change icon back
+                }
+            });
+
+        });
+    </script>
+
+    <style>
+        /* Mobile alignment fix: keep even spacing on stacked form columns,
+           regardless of the no-padding-right utility used for desktop grids */
+        @media (max-width: 767.98px) {
+            .row.gx-3 > [class*="col-"].no-padding-right {
+                padding-right: var(--bs-gutter-x, 0.75rem);
+            }
+
+            .row.gx-3 > [class*="col-"] {
+                padding-left: var(--bs-gutter-x, 0.75rem);
+                padding-right: var(--bs-gutter-x, 0.75rem);
+            }
+
+            /* Left-align all form labels on mobile (instead of centered) */
+            .form-label,
+            .card-body label {
+                text-align: left;
+                display: block;
+                width: 100%;
+            }
+        }
+
+        /* ---- New Category / Add Category ---- */
+        .new-category-link {
+            display: inline-block;
+            border: 1px solid #0a75c7;
+            color: #0a75c7;
+            background: #eaf4fc;
+            border-radius: 5px;
+            padding: 6px 12px;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+            .new-category-link:hover {
+                background: #d9ecfa;
+                color: #0a75c7;
+            }
+
+            .new-category-link i {
+                margin-right: 4px;
+            }
+
+        .add-category-box {
+            width: 100%;
+            margin-top: 4px;
+            margin-bottom: 12px;
+        }
+
+        .add-category-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+            .add-category-row .form-control {
+                flex: 1 1 auto;
+                min-width: 0;
+            }
+
+        .add-category-text-btn {
+            background: none;
+            border: none;
+            padding: 0;
+            color: #012a63;
+            font-size: 13px;
+            font-weight: 700;
+            white-space: nowrap;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+            .add-category-text-btn:hover {
+                color: #0a75c7;
+                text-decoration: underline;
+            }
+
+            .add-category-text-btn i {
+                margin-right: 4px;
+            }
+
+        /* ---- Existing category list (edit / delete) ---- */
+        .category-list-wrap {
+            margin-top: 12px;
+        }
+
+        .category-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            max-height: 220px;
+            overflow-y: auto;
+            border: 1px solid #dde3ea;
+            border-radius: 6px;
+            background: #fff;
+        }
+
+            .category-list li {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 10px;
+                padding: 7px 12px;
+                border-bottom: 1px solid #eef1f4;
+                font-size: 13px;
+            }
+
+                .category-list li:last-child {
+                    border-bottom: none;
+                }
+
+                .category-list li:hover {
+                    background: #f5f9fd;
+                }
+
+            .category-list .cat-name {
+                flex: 1 1 auto;
+                min-width: 0;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+
+            .category-list .cat-actions {
+                display: flex;
+                gap: 6px;
+                flex: 0 0 auto;
+            }
+
+            .category-list .cat-btn {
+                background: none;
+                border: none;
+                padding: 3px 6px;
+                cursor: pointer;
+                font-size: 14px;
+                border-radius: 4px;
+            }
+
+            .category-list .cat-edit {
+                color: #2196f3;
+            }
+
+            .category-list .cat-delete {
+                color: #f44336;
+            }
+
+            .category-list .cat-btn:hover {
+                background: #e9eef3;
+            }
+
+        .category-list-empty {
+            padding: 10px;
+            text-align: center;
+            color: #888;
+            font-size: 12px;
+        }
+    </style>
+
+</head>
+<body>
+
+    <div id="pageLoader" class="page-loader hidden" aria-hidden="true">
+        <img src="images/loading.gif" alt="Loading...">
+    </div>
+
+    <header>
+        <div class="menu-toggle" aria-label="Toggle navigation">
+            <span class="hamburger">?</span>
+        </div>
+        <div class="header-left">
+            <img src="images/logo.png" alt="Logo" width="200">
+        </div>
+        <div class="header-right">
+            <div class="header-fy-inline">
+                <label for="headerFinancialYear">Financial Year</label>
+                <select id="headerFinancialYear" name="headerFinancialYear">
+                    <option value="25-26" selected="">25-26</option>
+                    <option value="24-25">24-25</option>
+                    <option value="23-24">23-24</option>
+                </select>
+            </div>
+            <div class="header-profile-wrap">
+                <button type="button" class="header-icon-btn" id="headerProfileBtn" aria-label="Account menu" aria-expanded="false">
+                    <i class="fa-solid fa-circle-user"></i>
+                </button>
+                <ul class="header-profile-menu" id="headerProfileMenu">
+                    <li><a href="companyprofile.html"><i class="fa-solid fa-building"></i> Company Profile</a></li>
+                    <li><a href="#" id="change-password-link1"><i class="fa-solid fa-key"></i> Change Password</a></li>
+                    <li><a href="templete.html"><i class="fa-solid fa-cogs"></i> Template Setting</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <!-- Bootstrap Modal Structure -->
+    <div class="modal fade" id="myModal" tabindex="-1" aria-labelledby="modalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content modal-invoice">
+                <div class="modal-header">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" id="modalBody">
+                    <!-- External HTML content will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="overlay"></div>
+
+    <div class="top-menu">
+        <h2 class="top-menu-page-title">Edit Product</h2>
+        <div class="top-menu-right">
+
+            <a href="login.html?loggedout=1" id="logoutBtn">Logout » </a>
+            <div class="top-menu-item">
+                <a href=""> My Account <i class="fa-solid fa-caret-down"></i>  </a>
+                <ul class="top-submenu">
+                    <li><a href="companyprofile.html"><i class="fa-solid fa-building"></i>Company Profile</a></li>
+                    <li><a href="#" id="change-password-link"><i class="fa-solid fa-key"></i> Change Password</a></li>
+                    <li><a href="templete.html"><i class="fa-solid fa-cogs"></i>Template Setting</a></li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="profileModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Your Profile</h2>
+
+            <!-- Form for User Inputs -->
+            <form id="profileForm">
+                <div class="mb-3">
+                    <label for="userName" class="form-label">
+                        Full Name <span class="text-danger">*</span>
+                    </label>
+                    <input type="text" class="form-control" id="userName" placeholder="Enter your full name">
+                </div>
+                <div class="mb-3">
+                    <label for="userEmail" class="form-label">Email address <span class="text-danger">*</span></label>
+                    <input type="email" class="form-control" id="userEmail" placeholder="Enter your email" required>
+                </div>
+                <div class="mb-3">
+                    <label for="userMobile" class="form-label">Mobile Number<span class="text-danger">*</span></label>
+                    <input type="tel" class="form-control" id="userMobile" placeholder="Enter your mobile number" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Submit</button>
+            </form>
+
+            <!-- Success Alert (Hidden by default) -->
+            <div id="successAlert" class="alert alert-success mt-3" role="alert" style="display: none;">
+                Profile updated successfully!
+            </div>
+        </div>
+    </div>
+
+
+    <div id="changePasswordModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Change Password</h2>
+
+            <form id="changePasswordForm" novalidate>
+                <div class="mb-3 password-wrapper" id="oldPasswordWrapper">
+                    <label for="oldPassword" class="form-label">Old Password</label>
+                    <input type="password" class="form-control" id="oldPassword" required>
+                    <i class="fa-solid fa-eye-slash toggle-password" data-target="oldPassword"></i>
+                    <small class="pw-hint" id="oldPasswordHint"></small>
+                </div>
+                <div class="mb-3 password-wrapper" id="newPasswordWrapper">
+                    <label for="newPassword" class="form-label">New Password</label>
+                    <input type="password" class="form-control" id="newPassword" required minlength="6">
+                    <i class="fa-solid fa-eye-slash toggle-password" data-target="newPassword"></i>
+                    <small class="pw-hint" id="newPasswordHint"></small>
+                </div>
+                <div class="mb-3 password-wrapper" id="confirmPasswordWrapper">
+                    <label for="confirmPassword" class="form-label">Confirm Password</label>
+                    <input type="password" class="form-control" id="confirmPassword" required>
+                    <i class="fa-solid fa-eye-slash toggle-password" data-target="confirmPassword"></i>
+                    <small class="pw-hint" id="confirmPasswordHint"></small>
+                </div>
+                <button type="submit" class="btn btn-primary">Change Password</button>
+            </form>
+
+            <div id="passwordSuccessAlert" class="alert alert-success mt-3">Password changed successfully!</div>
+            <div id="passwordErrorAlert" class="alert alert-danger mt-3">New and Confirm Passwords do not match!</div>
+        </div>
+    </div>
+
+
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <nav class="mainnav">
+        <div class="sidebar-head">
+            <span class="sidebar-title">SmartGST™ Software</span>
+            <button class="sidebar-collapse-btn" id="sidebarCollapseBtn" aria-label="Collapse menu">
+                <i class="fa-solid fa-angles-left"></i>
+            </button>
+        </div>
+        <div class="company-profile">
+            <div class="company-logo">
+                <!--<a href="profile.html" class="profile-icon" title="Profile">
+                <i class="fa fa-user"></i>
+                        </a>-->
+                <img src="images/profile.gif" alt="" id="companyLogo">
+            </div>
+            <div class="company-name" id="companyName">inRGB Solution</div>
+        </div>
+        <ul>
+            <li><a href="../index.html"><i class="fa-solid fa-gauge"></i><span class="label">Dashboard</span></a></li>
+            <li>
+                <a href="#" class="has-submenu"><i class="fa-solid fa-users"></i><span class="label">Clients</span> <i class="fa-solid fa-caret-down"></i></a>
+                <ul class="submenu">
+                    <li><a href="../addclient.html">Add Client</a></li>
+                    <li><a href="viewclient.html">Clients Summary</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="#" class="has-submenu"><i class="fa-solid fa-truck"></i><span class="label">Vendors</span> <i class="fa-solid fa-caret-down"></i></a>
+                <ul class="submenu">
+                    <li><a href="../addvendor.html">Add Vendor</a></li>
+                    <li><a href="viewvendor.html">Venor Summary</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="#" class="has-submenu"><i class="fa-solid fa-box"></i><span class="label">Products</span> <i class="fa-solid fa-caret-down"></i></a>
+                <ul class="submenu">
+                    <li><a href="../addproduct.html">Add Product</a></li>
+                    <li><a href="viewproducts.html">Product Summary</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="#" class="has-submenu"><i class="fa-solid fa-cart-shopping"></i><span class="label">Sales</span> <i class="fa-solid fa-caret-down"></i></a>
+                <ul class="submenu">
+                    <li><a href="pos-billing.html">POS Billing</a></li>
+                    <li><a href="../addinvoicing.html">Add Invoice</a></li><li><a href="../addproinvoice.html">Add Proforma Invoice</a></li>
+                    <li><a href="../creditnote.html">Credit Note</a></li>
+                    <li><a href="receivablerpt.html">Receivables/Receipts</a></li>
+                    <li><a href="viewreceipts.html">Receipt Summary</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="#" class="has-submenu"><i class="fa-solid fa-basket-shopping"></i><span class="label">Purchase</span> <i class="fa-solid fa-caret-down"></i></a>
+                <ul class="submenu">
+                    <li><a href="../addpurchase.html">Add Purchase</a></li>
+                    <li><a href="../debitnote.html">Debit Note</a></li>
+                    <li><a href="../payableresipt.html">Payable/Receipts</a></li>
+                    <li><a href="../viewpayments.html">Receipt Summary</a></li>
+
+
+                </ul>
+            </li>
+            <li>
+                <a href="#" class="has-submenu"><i class="fa-solid fa-file-signature"></i><span class="label">Quotation</span> <i class="fa-solid fa-caret-down"></i></a>
+                <ul class="submenu">
+                    <li><a href="../addquote.html">Add Quotation</a></li>
+                    <li><a href="viewquote.html">Quotation Summary</a></li>
+                </ul>
+            </li>
+            <li><a href="viewinventory.html"><i class="fa-solid fa-warehouse"></i><span class="label">Inventory</span></a></li>
+            <li>
+                <a href="#" class="has-submenu">
+                    <i class="fa-solid fa-coins"></i>
+                    <span class="label">Expenses</span>
+                    <i class="fa-solid fa-caret-down"></i>
+                </a>
+                <ul class="submenu">
+                    <li>
+                        <a href="addexpenses.html" class="has-submenu"> Add Expenses  </a>
+
+                    </li>
+                    <li>
+                        <a href="viewexpenses.html" class="has-submenu">Expenses Summary  </a>
+
+                    </li>
+                </ul>
+            </li>
+            <li>
+                <a href="reports.html" class="has-submenu"><i class="fa-solid fa-chart-line"></i><span class="label">Reports</span> </a>
+
+            <li><a href="contact.html"><i class="fa-solid fa-envelope"></i><span class="label">Contact</span></a></li>
+            <li class="mobile-logout-item"><a href="login.html?loggedout=1"><i class="fa-solid fa-right-from-bracket"></i><span class="label">Logout</span></a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+
+        <div class="row mt-4">
+            <form id="complaintForm" enctype="multipart/form-data">
+
+                <div class="col-md-12">
+                    <div class="row mt-4 gx-4 gy-3" style="padding-bottom: 0px;">
+                        <!-- First Column -->
+                        <div class="col-md-6 col-12">
+                            <div class="mb-3" style="grid-column: 1 / -1;">
+                                <label for="productbarcode" class="form-label">Barcode <small class="text-muted">(Scan with mobile camera or enter)</small></label>
+                                <div class="barcode-input-group">
+                                    <input type="text" class="form-control" id="productbarcode" name="productbarcode" placeholder="Scan or enter barcode">
+                                    <button type="button" id="btnScanEditProductBarcode" class="btn-scan-barcode-field" onclick="scanBarcodeForEditProduct()">
+                                        <i class="fa-solid fa-camera"></i> Scan Barcode
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="row gx-3" style="padding-bottom: 0px;">
+                                <div class="col-md-4 col-12 mb-3 no-padding-right">
+                                    <label for="productcode" class="form-label">Product Code <span class="text-danger">*</span></label>
+                                    <input type="text" placeholder="Enter Product Code" class="form-control" id="productcode" name="productcode" required pattern="^[a-zA-Z0-9-]+$" title="Product code can only contain alphanumeric characters and hyphens.">
+                                </div>
+                                <div class="col-md-4 col-12 mb-3 no-padding-right">
+                                    <label for="hsncode" class="form-label">HSN Code <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" placeholder="Enter HSN Code" id="hsncode" name="hsncode" required inputmode="numeric" pattern="^\d+$" title="HSN Code should contain numeric digits only.">
+                                </div>
+                                <div class="col-md-4 col-12 mb-3 no-padding-right">
+                                    <label for="serialnumber" class="form-label">Serial Number</label>
+                                    <input type="text" class="form-control" placeholder="Enter Serial Number" id="serialnumber" name="serialnumber" pattern="^[a-zA-Z0-9-]+$" title="Serial number can only contain alphanumeric characters and hyphens.">
+                                </div>
+                            </div>
+
+                            <div class="row gx-3" style="padding-bottom: 0px;">
+                                <div class="col-md-4 col-12 mb-3 no-padding-right">
+                                    <label for="unityprice" class="form-label">Unit Price <span class="text-danger">*</span></label>
+                                    <input type="number" class="form-control" placeholder="Enter Unit Price" id="unityprice" name="unityprice" required min="0" step="0.01" title="Enter a valid unit price.">
+                                </div>
+                                <div class="col-md-4 col-12 mb-3 no-padding-right">
+                                    <label for="gst" class="form-label">GST % <span class="text-danger">*</span></label>
+                                    <div class="dropdown">
+                                        <select class="form-control" id="gst" name="gst" required>
+                                            <option value="" disabled selected>Select GST Rate</option>
+                                            <option value="28">28%</option>
+                                            <option value="18">18%</option>
+                                            <option value="12">12%</option>
+                                            <option value="5">5%</option>
+                                            <option value="3">3%</option>
+                                            <option value="0.5">0.5%</option>
+                                            <option value="0">0%</option>
+                                        </select>
+                                        <i class="fas fa-chevron-down dropdown-arrow"></i>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 col-12 mb-3 no-padding-right">
+                                    <label for="stockquantity" class="form-label">Stock Quantity</label>
+                                    <input type="text" class="form-control" placeholder="Enter Stock Quantity" id="stockquantity" name="stockquantity" pattern="^\d+$" title="Stock quantity should be a numeric value.">
+                                </div>
+                            </div>
+
+                            <div class="row gx-3" style="padding-bottom: 0px;">
+                                <div class="col-md-8 col-12 mb-3 no-padding-right">
+                                    <label for="productname" class="form-label">Product Name <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" placeholder="Enter Product Name" id="productname" name="productname" required>
+                                </div>
+                                <div class="col-md-4 col-12 mb-3 no-padding-right">
+                                    <label for="discountpercent" class="form-label">Discount %</label>
+                                    <input type="number" class="form-control" placeholder="Enter Discount %" id="discountpercent" name="discountpercent" min="0" max="100" step="0.01" title="Enter a valid discount percentage (0-100).">
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="proddescription" class="form-label">Product Description <span class="text-danger">*</span></label>
+                                <!-- TinyMCE Editor -->
+                                <textarea class="form-control" placeholder="Enter Product Description" id="proddescription" name="proddescription" required></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Second Column (Right Side: Category) -->
+                        <div class="col-md-6 col-12">
+                            <div class="row gx-3">
+                                <div class="col-md-6 col-12 mb-3 no-padding-right">
+                                    <label for="category" class="form-label">Category <span class="text-danger">*</span></label>
+                                    <div class="dropdown">
+                                        <select class="form-control" id="category" name="category" required onchange="toggleCustomCategory()">
+                                            <option value="" disabled selected>Select Category</option>
+                                            <option value="Food">Food</option>
+                                            <option value="Dress">Dress</option>
+                                            <option value="Computer Parts">Computer Parts</option>
+                                            <option value="Others">Others</option>
+                                        </select>
+                                        <i class="fas fa-chevron-down dropdown-arrow"></i>
+                                    </div>
+                                    <input type="text" class="form-control mt-2" id="customCategory" name="customCategory"
+                                           placeholder="Enter Category Name" style="display:none;">
+                                </div>
+                                <div class="col-md-6 col-12 mb-3 no-padding-right">
+                                    <label class="form-label">&nbsp;</label>
+                                    <div>
+                                        <a href="#" id="newCategoryLink" class="new-category-link" onclick="toggleAddCategoryBox(event)">
+                                            <i class="fa-solid fa-plus"></i>New category
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Add box + list of already added categories (edit / delete) -->
+                            <div class="add-category-box" id="addCategoryBox" style="display:none;">
+                                <label for="newCategoryName" class="form-label">Category Name</label>
+                                <div class="add-category-row">
+                                    <input type="text" class="form-control" id="newCategoryName" placeholder="e.g. Men's Wear">
+                                    <a href="#" class="add-category-text-btn" onclick="addNewCategory(event)">
+                                        <i class="fa-solid fa-check"></i>Add Category
+                                    </a>
+                                </div>
+
+                                <div class="category-list-wrap">
+                                    <label class="form-label">Added Categories</label>
+                                    <ul class="category-list" id="categoryList"></ul>
+                                </div>
+                            </div>
+
+                            <!-- <div class="mb-3">
+                <div class="cat-image-upload">
+                    <label for="categoryImage" class="form-label">
+                        Category Image <small class="text-muted">(shown on POS page)</small>
+                    </label>
+                    <input type="file" class="form-control" id="categoryImage" name="categoryImage"
+                           accept="image/*" onchange="previewCategoryImage(event)">
+
+                    <div class="cat-image-preview-wrap" id="categoryImagePreviewWrap">
+                        <i class="fa-solid fa-image placeholder-icon" id="categoryImagePlaceholder"></i>
+                        <img id="categoryImagePreview" src="#" alt="Category Preview">
+                    </div>
+
+                    <button type="button" class="btn btn-sm btn-outline-danger cat-image-remove-btn" id="removeCatImageBtn" onclick="removeCategoryImage()">
+                        <i class="fa-solid fa-trash"></i> Remove Image
+                    </button>
+                </div>
+            </div> -->
+                        </div>
+                    </div>
+                    <!-- Button (Right Aligned) -->
+                    <div class="col-md-12 col-12 text-start" style="margin-top: 6px; margin-bottom: 6px;">
+                        <input type="button" value="ADD" id="btnSubmit" class="btn btn-success btn-sm">
+                    </div>
+                </div>
+            </form>
+
+        </div>
+
+    </div>
+
+    <script>
+        tinymce.init({
+            selector: '#proddescription',  // This targets the textarea with ID "proddescription"
+            plugins: 'fontsize',
+            toolbar: 'undo redo | fontsizeselect | bold italic underline | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | removeformat | help',
+            fontsize_formats: '8px 10px 12px 14px 16px 18px 24px 36px 48px 72px',
+
+            height: 150,     // Set the height of the editor to 200px (adjust as needed)
+            statusbar: false, // Hide the status bar
+            menubar: false,  // Hide the menu bar
+            content_css: '/css/tinymce.css', // Path to your custom styles
+        });
+    </script>
+
+    <!-- Category: show / add / edit / delete -->
+    <script>
+        const PROTECTED_CATEGORY = 'Others';
+        const PRODUCTS_STORAGE_KEY = 'smartgst_products';
+
+        function getStoredProducts() {
+            try {
+                const raw = localStorage.getItem(PRODUCTS_STORAGE_KEY);
+                return raw ? JSON.parse(raw) : [];
+            } catch (e) {
+                console.error('Could not read stored products:', e);
+                return [];
+            }
+        }
+
+        // Show/hide the free-text category box when "Others" is selected
+        function toggleCustomCategory() {
+            const cat = document.getElementById('category').value;
+            const customInput = document.getElementById('customCategory');
+            if (cat === 'Others') {
+                customInput.style.display = 'block';
+                customInput.required = true;
+            } else {
+                customInput.style.display = 'none';
+                customInput.required = false;
+                customInput.value = '';
+            }
+        }
+
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>"']/g, function (c) {
+                return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+            });
+        }
+
+        // Read categories straight from the dropdown (skip placeholder and "Others")
+        function getCategories() {
+            return Array.from(document.getElementById('category').options)
+                .filter(function (opt) { return opt.value !== '' && opt.value !== PROTECTED_CATEGORY; })
+                .map(function (opt) { return opt.value; });
+        }
+
+        // Draw the list of already added categories with Edit / Delete icons
+        function renderCategoryList() {
+            const list = document.getElementById('categoryList');
+            const cats = getCategories();
+
+            if (cats.length === 0) {
+                list.innerHTML = '<li class="category-list-empty">No categories added yet</li>';
+                return;
+            }
+
+            list.innerHTML = cats.map(function (name) {
+                const safe = escapeHtml(name);
+                return '<li data-name="' + safe + '">' +
+                    '<span class="cat-name" title="' + safe + '">' + safe + '</span>' +
+                    '<span class="cat-actions">' +
+                    '<button type="button" class="cat-btn cat-edit" title="Edit"><i class="fa-solid fa-pen-to-square"></i></button>' +
+                    '<button type="button" class="cat-btn cat-delete" title="Delete"><i class="fa-solid fa-trash"></i></button>' +
+                    '</span></li>';
+            }).join('');
+        }
+
+        // "+ New category" -> shows the add box AND the already-added category list
+        function toggleAddCategoryBox(event) {
+            event.preventDefault();
+            const box = document.getElementById('addCategoryBox');
+            const isHidden = box.style.display === 'none' || box.style.display === '';
+            box.style.display = isHidden ? 'block' : 'none';
+            if (isHidden) {
+                renderCategoryList();
+                document.getElementById('newCategoryName').focus();
+            }
+        }
+
+        // ADD: adds the typed name as a new option (before "Others") and selects it
+        function addNewCategory(event) {
+            if (event) event.preventDefault();
+            const input = document.getElementById('newCategoryName');
+            const name = input.value.trim();
+
+            if (!name) {
+                Swal.fire({ icon: 'warning', title: 'Category name required', text: 'Please enter a category name.' });
+                return;
+            }
+
+            const categorySelect = document.getElementById('category');
+            const exists = Array.from(categorySelect.options).some(function (opt) {
+                return opt.value.toLowerCase() === name.toLowerCase();
+            });
+            if (exists) {
+                Swal.fire({ icon: 'info', title: 'Already exists', text: name + ' is already in the list.' });
+                return;
+            }
+
+            const othersOption = Array.from(categorySelect.options).find(function (o) { return o.value === PROTECTED_CATEGORY; });
+            const newOption = document.createElement('option');
+            newOption.value = name;
+            newOption.textContent = name;
+            categorySelect.insertBefore(newOption, othersOption || null);
+
+            categorySelect.value = name;
+            toggleCustomCategory();
+
+            input.value = '';
+            renderCategoryList();   // box stays open so the new item shows in the list
+
+            Swal.fire({ icon: 'success', title: 'Category Added', text: name + ' has been added.', timer: 1200, showConfirmButton: false });
+        }
+
+        // EDIT: rename a category (dropdown + saved products)
+        function editCategory(oldName) {
+            Swal.fire({
+                title: 'Edit Category',
+                input: 'text',
+                inputValue: oldName,
+                showCancelButton: true,
+                confirmButtonText: 'Update',
+                inputValidator: function (value) {
+                    const v = (value || '').trim();
+                    if (!v) return 'Category name cannot be empty';
+                    const clash = getCategories().some(function (c) {
+                        return c.toLowerCase() === v.toLowerCase() && c.toLowerCase() !== oldName.toLowerCase();
+                    });
+                    if (clash || v.toLowerCase() === PROTECTED_CATEGORY.toLowerCase()) return 'This category already exists';
+                }
+            }).then(function (result) {
+                if (!result.isConfirmed) return;
+                const newName = result.value.trim();
+                if (newName === oldName) return;
+
+                const categorySelect = document.getElementById('category');
+                const opt = Array.from(categorySelect.options).find(function (o) { return o.value === oldName; });
+                if (opt) {
+                    const wasSelected = categorySelect.value === oldName;
+                    opt.value = newName;
+                    opt.textContent = newName;
+                    if (wasSelected) categorySelect.value = newName;
+                }
+
+                // Keep saved products (used by POS) in sync
+                const products = getStoredProducts();
+                products.forEach(function (p) { if (p.category === oldName) p.category = newName; });
+                localStorage.setItem(PRODUCTS_STORAGE_KEY, JSON.stringify(products));
+
+                renderCategoryList();
+                Swal.fire({ icon: 'success', title: 'Updated', timer: 1000, showConfirmButton: false });
+            });
+        }
+
+        // DELETE: remove a category, its products move to "Others"
+        function deleteCategory(name) {
+            Swal.fire({
+                title: 'Are you sure?',
+                text: 'Delete category "' + name + '"? Its products will move to "Others".',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                confirmButtonText: 'Yes, Delete'
+            }).then(function (result) {
+                if (!result.isConfirmed) return;
+
+                const categorySelect = document.getElementById('category');
+                const opt = Array.from(categorySelect.options).find(function (o) { return o.value === name; });
+                if (opt) {
+                    if (categorySelect.value === name) categorySelect.value = '';
+                    opt.remove();
+                }
+
+                const products = getStoredProducts();
+                products.forEach(function (p) { if (p.category === name) p.category = PROTECTED_CATEGORY; });
+                localStorage.setItem(PRODUCTS_STORAGE_KEY, JSON.stringify(products));
+
+                toggleCustomCategory();
+                renderCategoryList();
+                Swal.fire({ icon: 'success', title: 'Deleted', timer: 1000, showConfirmButton: false });
+            });
+        }
+
+        // Edit / Delete clicks (event delegation)
+        document.getElementById('categoryList').addEventListener('click', function (e) {
+            const li = e.target.closest('li[data-name]');
+            if (!li) return;
+            const name = li.querySelector('.cat-name').textContent;
+
+            if (e.target.closest('.cat-edit')) editCategory(name);
+            if (e.target.closest('.cat-delete')) deleteCategory(name);
+        });
+    </script>
+
+    <footer class="footer">
+        <div class="footer-left">
+            <p>Powered By inRGB Solutions Pvt Ltd.,</p>
+        </div>
+        <div class="footer-right">
+            <div class="social-icons">
+                <span class="social-icons-label">Follow Us</span>
+                <i class="fab fa-facebook"></i>
+                <i class="fab fa-youtube"></i>
+                <i class="fab fa-instagram"></i>
+            </div>
+        </div>
+    </footer>
+
+    <nav class="mobile-bottom-nav" id="mobileBottomNav">
+        <a href="../index.html" class="mnav-item active">
+            <i class="fa-solid fa-house"></i>
+            <span>Dashboard</span>
+        </a>
+        <a href="../addclient.html" class="mnav-item">
+            <i class="fa-solid fa-user-plus"></i>
+            <span>Customer</span>
+        </a>
+        <a href="../addinvoicing.html" class="mnav-fab" aria-label="Add Invoice">
+            <i class="fa-solid fa-plus"></i>
+        </a>
+        <a href="../addproduct.html" class="mnav-item">
+            <i class="fa-solid fa-box"></i>
+            <span>Add Product</span>
+        </a>
+        <a href="login.html?loggedout=1" class="mnav-item">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>Logout</span>
+        </a>
+    </nav>
+    <script src="js/vendor/html5-qrcode.min.js"></script>
+    <script src="js/product-store.js"></script>
+    <script src="js/barcode-scanner.js"></script>
+    <script src="js/loader.js"></script>
+    <script src="js/Change pass.js"></script>
+    <script>
+        function scanBarcodeForEditProduct() {
+            if (!window.SmartGstBarcodeScanner) return;
+            window.SmartGstBarcodeScanner.open({
+                mode: 'field',
+                continuous: false,
+                title: 'Scan Product Barcode',
+                subtitle: 'Scan barcode using mobile camera',
+                onScan: function (code) {
+                    const bcInput = document.getElementById('productbarcode');
+                    if (bcInput) bcInput.value = code;
+                    return 'close';
+                }
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const params = new URLSearchParams(window.location.search);
+            const editCode = params.get('code');
+            if (editCode && window.SmartGstProductStore) {
+                const prod = window.SmartGstProductStore.findProduct(editCode);
+                if (prod) {
+                    if (document.getElementById('productbarcode')) document.getElementById('productbarcode').value = prod.barcode || prod.code;
+                    if (document.getElementById('productcode')) document.getElementById('productcode').value = prod.code;
+                    if (document.getElementById('hsncode')) document.getElementById('hsncode').value = prod.hsn || '';
+                    if (document.getElementById('serialnumber')) document.getElementById('serialnumber').value = prod.serial || '';
+                    if (document.getElementById('unityprice')) document.getElementById('unityprice').value = prod.price;
+                    if (document.getElementById('gst')) document.getElementById('gst').value = String(prod.gst);
+                    if (document.getElementById('stockquantity')) document.getElementById('stockquantity').value = prod.stock || '';
+                    if (document.getElementById('productname')) document.getElementById('productname').value = prod.name;
+                    if (document.getElementById('discountpercent')) document.getElementById('discountpercent').value = prod.discount || 0;
+                    if (document.getElementById('proddescription')) document.getElementById('proddescription').value = prod.description || '';
+                    const catSel = document.getElementById('category');
+                    if (catSel && prod.category) {
+                        const hasOpt = Array.from(catSel.options).some(o => o.value === prod.category);
+                        if (!hasOpt) {
+                            const o = document.createElement('option');
+                            o.value = prod.category;
+                            o.textContent = prod.category;
+                            catSel.appendChild(o);
+                        }
+                        catSel.value = prod.category;
+                    }
+                }
+            }
+
+            const btn = document.getElementById('btnSubmit');
+            if (btn) {
+                btn.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const code = (document.getElementById('productcode')?.value || '').trim();
+                    const name = (document.getElementById('productname')?.value || '').trim();
+                    const hsn = (document.getElementById('hsncode')?.value || '').trim();
+                    const price = parseFloat(document.getElementById('unityprice')?.value || '0') || 0;
+                    const gst = parseFloat(document.getElementById('gst')?.value || '0') || 0;
+                    if (!code || !name || !hsn) {
+                        Swal.fire({ icon: 'warning', title: 'Missing fields', text: 'Product Code, Name, and HSN Code are required.' });
+                        return;
+                    }
+                    const catVal = document.getElementById('category')?.value || 'Others';
+                    const customCat = document.getElementById('customCategory')?.value.trim();
+                    const finalCat = catVal === 'Others' && customCat ? customCat : catVal;
+                    let desc = document.getElementById('proddescription')?.value || '';
+                    if (window.tinymce && tinymce.get('proddescription')) {
+                        desc = tinymce.get('proddescription').getContent();
+                    }
+                    if (window.SmartGstProductStore) {
+                        window.SmartGstProductStore.saveProduct({
+                            code: code,
+                            barcode: (document.getElementById('productbarcode')?.value || '').trim() || code,
+                            name: name,
+                            hsn: hsn,
+                            serial: (document.getElementById('serialnumber')?.value || '').trim(),
+                            price: price,
+                            gst: gst,
+                            discount: parseFloat(document.getElementById('discountpercent')?.value || '0') || 0,
+                            stock: (document.getElementById('stockquantity')?.value || '').trim(),
+                            description: desc,
+                            category: finalCat || 'Others'
+                        });
+                    }
+                    Swal.fire({ icon: 'success', title: 'Product Updated', text: name + ' has been updated.' });
+                });
+            }
+        });
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartGST® - Accounting Software | Powered by inRGB® Solutions </title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap JS, Popper.js -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/smoothness/jquery-ui.css">
+
+    <link href="css/styles.css" rel="stylesheet" />
+    <link href="css/responsive.css" rel="stylesheet" />
+    <link href="css/loader.css" rel="stylesheet" />
+    <link href="css/sidebar.css" rel="stylesheet" />
+ 
+
+</head>
+<body>
+
+    <div id="pageLoader" class="page-loader hidden" aria-hidden="true">
+        <img src="images/loading.gif" alt="Loading...">
+    </div>
+
+    <header>
+        <div class="menu-toggle" aria-label="Toggle navigation">
+            <span class="hamburger">?</span>
+        </div>
+        <div class="header-left">
+            <img src="images/logo.png" alt="Logo" width="200">
+        </div>
+        <div class="header-right">
+            <div class="header-fy-inline">
+                <label for="headerFinancialYear">Financial Year</label>
+                <select id="headerFinancialYear" name="headerFinancialYear">
+                    <option value="25-26" selected="">25-26</option>
+                    <option value="24-25">24-25</option>
+                    <option value="23-24">23-24</option>
+                </select>
+            </div>
+            <div class="header-profile-wrap">
+                <button type="button" class="header-icon-btn" id="headerProfileBtn" aria-label="Account menu" aria-expanded="false">
+                    <i class="fa-solid fa-circle-user"></i>
+                </button>
+                <ul class="header-profile-menu" id="headerProfileMenu">
+                    <li><a href="companyprofile.html"><i class="fa-solid fa-building"></i> Company Profile</a></li>
+                    <li><a href="#" id="change-password-link1"><i class="fa-solid fa-key"></i> Change Password</a></li>
+                    <li><a href="templete.html"><i class="fa-solid fa-cogs"></i> Template Setting</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <!-- Bootstrap Modal Structure -->
+    <div class="modal fade" id="myModal" tabindex="-1" aria-labelledby="modalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content modal-invoice">
+                <div class="modal-header">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" id="modalBody">
+                    <!-- External HTML content will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="overlay"></div>
+
+    <div class="top-menu">
+        <h2 class="top-menu-page-title">Dashboard</h2>
+        <div class="top-menu-right">
+
+            <a href="login.html?loggedout=1" id="logoutBtn">Logout » </a>
+            <div class="top-menu-item">
+                <a href=""> My Account <i class="fa-solid fa-caret-down"></i>  </a>
+                <ul class="top-submenu">
+                    <li><a href="companyprofile.html"><i class="fa-solid fa-building"></i>Company Profile</a></li>
+                    <li><a href="#" id="change-password-link"><i class="fa-solid fa-key"></i> Change Password</a></li>
+                    <li><a href="templete.html"><i class="fa-solid fa-cogs"></i>Template Setting</a></li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="profileModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Your Profile</h2>
+
+            <!-- Form for User Inputs -->
+            <form id="profileForm">
+                <div class="mb-3">
+                    <label for="userName" class="form-label">
+                        Full Name <span class="text-danger">*</span>
+                    </label>
+                    <input type="text" class="form-control" id="userName" placeholder="Enter your full name">
+                </div>
+                <div class="mb-3">
+                    <label for="userEmail" class="form-label">Email address <span class="text-danger">*</span></label>
+                    <input type="email" class="form-control" id="userEmail" placeholder="Enter your email" required>
+                </div>
+                <div class="mb-3">
+                    <label for="userMobile" class="form-label">Mobile Number<span class="text-danger">*</span></label>
+                    <input type="tel" class="form-control" id="userMobile" placeholder="Enter your mobile number" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Submit</button>
+            </form>
+
+            <!-- Success Alert (Hidden by default) -->
+            <div id="successAlert" class="alert alert-success mt-3" role="alert" style="display: none;">
+                Profile updated successfully!
+            </div>
+        </div>
+    </div>
+
+
+    <div id="changePasswordModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Change Password</h2>
+
+            <form id="changePasswordForm" novalidate>
+                <div class="mb-3 password-wrapper" id="oldPasswordWrapper">
+                    <label for="oldPassword" class="form-label">Old Password</label>
+                    <input type="password" class="form-control" id="oldPassword" required>
+                    <i class="fa-solid fa-eye-slash toggle-password" data-target="oldPassword"></i>
+                    <small class="pw-hint" id="oldPasswordHint"></small>
+                </div>
+                <div class="mb-3 password-wrapper" id="newPasswordWrapper">
+                    <label for="newPassword" class="form-label">New Password</label>
+                    <input type="password" class="form-control" id="newPassword" required minlength="6">
+                    <i class="fa-solid fa-eye-slash toggle-password" data-target="newPassword"></i>
+                    <small class="pw-hint" id="newPasswordHint"></small>
+                </div>
+                <div class="mb-3 password-wrapper" id="confirmPasswordWrapper">
+                    <label for="confirmPassword" class="form-label">Confirm Password</label>
+                    <input type="password" class="form-control" id="confirmPassword" required>
+                    <i class="fa-solid fa-eye-slash toggle-password" data-target="confirmPassword"></i>
+                    <small class="pw-hint" id="confirmPasswordHint"></small>
+                </div>
+                <button type="submit" class="btn btn-primary">Change Password</button>
+            </form>
+
+            <div id="passwordSuccessAlert" class="alert alert-success mt-3">Password changed successfully!</div>
+            <div id="passwordErrorAlert" class="alert alert-danger mt-3">New and Confirm Passwords do not match!</div>
+        </div>
+    </div>
+
+
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <nav class="mainnav">
+        <div class="sidebar-head">
+            <span class="sidebar-title">SmartGST™ Software</span>
+            <button class="sidebar-collapse-btn" id="sidebarCollapseBtn" aria-label="Collapse menu">
+                <i class="fa-solid fa-angles-left"></i>
+            </button>
+        </div>
+        <div class="company-profile">
+            <div class="company-logo">
+                <!--<a href="profile.html" class="profile-icon" title="Profile">
+                <i class="fa fa-user"></i>
+                        </a>-->
+                <img src="images/profile.gif" alt="" id="companyLogo">
+            </div>
+            <div class="company-name" id="companyName">inRGB Solution</div>
+        </div>
+        <ul>
+            <li><a href="../index.html"><i class="fa-solid fa-gauge"></i><span class="label">Dashboard</span></a></li>
+            <li>
+                <a href="#" class="has-submenu"><i class="fa-solid fa-users"></i><span class="label">Clients</span> <i class="fa-solid fa-caret-down"></i></a>
+                <ul class="submenu">
+                    <li><a href="../addclient.html">Add Client</a></li>
+                    <li><a href="viewclient.html">Clients Summary</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="#" class="has-submenu"><i class="fa-solid fa-truck"></i><span class="label">Vendors</span> <i class="fa-solid fa-caret-down"></i></a>
+                <ul class="submenu">
+                    <li><a href="../addvendor.html">Add Vendor</a></li>
+                    <li><a href="viewvendor.html">Venor Summary</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="#" class="has-submenu"><i class="fa-solid fa-box"></i><span class="label">Products</span> <i class="fa-solid fa-caret-down"></i></a>
+                <ul class="submenu">
+                    <li><a href="../addproduct.html">Add Product</a></li>
+                    <li><a href="viewproducts.html">Product Summary</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="#" class="has-submenu"><i class="fa-solid fa-cart-shopping"></i><span class="label">Sales</span> <i class="fa-solid fa-caret-down"></i></a>
+                <ul class="submenu">
+                    <li><a href="pos-billing.html">POS Billing</a></li>
+                    <li><a href="../addinvoicing.html">Add Invoice</a></li><li><a href="../addproinvoice.html">Add Proforma Invoice</a></li><li><a href="../addproinvoice.html">Add Proforma Invoice</a></li>
+                    <li><a href="../creditnote.html">Credit Note</a></li>
+                    <li><a href="receivablerpt.html">Receivables/Receipts</a></li>
+                    <li><a href="viewreceipts.html">Receipt Summary</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="#" class="has-submenu"><i class="fa-solid fa-basket-shopping"></i><span class="label">Purchase</span> <i class="fa-solid fa-caret-down"></i></a>
+                <ul class="submenu">
+                    <li><a href="../addpurchase.html">Add Purchase</a></li>
+                    <li><a href="../debitnote.html">Debit Note</a></li>
+                    <li><a href="../payableresipt.html">Payable/Receipts</a></li>
+                    <li><a href="../viewpayments.html">Receipt Summary</a></li>
+
+
+                </ul>
+            </li>
+            <li>
+                <a href="#" class="has-submenu"><i class="fa-solid fa-file-signature"></i><span class="label">Quotation</span> <i class="fa-solid fa-caret-down"></i></a>
+                <ul class="submenu">
+                    <li><a href="../addquote.html">Add Quotation</a></li>
+                    <li><a href="viewquote.html">Quotation Summary</a></li>
+                </ul>
+            </li>
+            <li><a href="viewinventory.html"><i class="fa-solid fa-warehouse"></i><span class="label">Inventory</span></a></li>
+            <li>
+                <a href="#" class="has-submenu">
+                    <i class="fa-solid fa-coins"></i>
+                    <span class="label">Expenses</span>
+                    <i class="fa-solid fa-caret-down"></i>
+                </a>
+                <ul class="submenu">
+                    <li>
+                        <a href="addexpenses.html" class="has-submenu"> Add Expenses  </a>
+
+                    </li>
+                    <li>
+                        <a href="viewexpenses.html" class="has-submenu">Expenses Summary  </a>
+
+                    </li>
+                </ul>
+            </li>
+            <li>
+                <a href="reports.html" class="has-submenu"><i class="fa-solid fa-chart-line"></i><span class="label">Reports</span> </a>
+
+            <li><a href="contact.html"><i class="fa-solid fa-envelope"></i><span class="label">Contact</span></a></li>
+            <li class="mobile-logout-item"><a href="login.html?loggedout=1"><i class="fa-solid fa-right-from-bracket"></i><span class="label">Logout</span></a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <h2 class="dashboard-title">Add Employee</h2>
+
+
+        <div class="row mt-4">
+
+            <form id="complaintForm">
+
+                <div class="col-md-12">
+                    <div class="card h-auto">
+                        <div class="card-header bg-secondary text-white d-flex align-items-center">
+                            <h5 class="dashboard-title mb-0">Employee Details</h5>
+                        </div>
+                        <div class="row mt-4 gx-4 gy-3" style="padding-bottom: 0px;">
+                            <!-- First Column -->
+                            <div class="col-md-6 col-12">
+                                <div class="mb-3">
+                                    <label for="companyName" class="form-label">Employee Name <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" id="companyName" name="CompanyName" placeholder="Enter Company Name">
+                                </div>
+
+                                <!-- Company Contact Number, Email ID, Website Address in one row -->
+                                <div class="row gx-3" style="padding-bottom: 0px;">
+                                    <div class="col-md-4 col-12 mb-3 no-padding-right">
+                                        <label for="contactNumber" class="form-label">Employee Contact Number <span class="text-danger">*</span></label>
+                                        <input type="text" placeholder="Enter Company Contact Number" class="form-control" id="contactNumber" name="CompanyContactNumber" pattern="\d{10}" title="Enter a 10-digit contact number">
+                                    </div>
+                                    <div class="col-md-4 col-12 mb-3 no-padding-right">
+                                        <label for="email" class="form-label">Email ID <span class="text-danger">*</span></label>
+                                        <input type="email" class="form-control" placeholder="Enter Company Email Id" id="email" name="EmailId">
+                                    </div>
+                                    <div class="col-md-4 col-12 mb-3 no-padding-right">
+                                        <label for="website" class="form-label">Website <span class="text-danger">*</span></label>
+                                        <input type="url" class="form-control" placeholder="Enter Company Website" id="website" name="WebsiteAddress">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Second Column -->
+                            <div class="col-md-6 col-12">
+                                <div class="mb-3">
+                                    <label for="address" class="form-label">Address <span class="text-danger">*</span></label>
+                                    <textarea class="form-control" placeholder="Enter Company Address" id="companyaddress" name="Address" rows="3"></textarea>
+                                </div>
+
+                                <!-- City, State, Pincode in one row -->
+                                <div class="row gx-3" style="padding-bottom: 0px;">
+                                    <div class="col-md-4 col-12 mb-3 no-padding-right">
+                                        <label for="city" class="form-label">City <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" placeholder="Enter City" id="companycity" name="City">
+                                    </div>
+                                    <div class="col-md-4 col-12 mb-3 no-padding-right">
+                                        <label for="state" class="form-label">State <span class="text-danger">*</span></label>
+                                        <div class="dropdown">
+                                            <select class="form-control" id="companystate" name="State">
+                                                <option value="" disabled selected>Select State</option>
+                                                <option value="Andhra Pradesh">Andhra Pradesh</option>
+                                                <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+                                                <option value="Assam">Assam</option>
+                                                <option value="Bihar">Bihar</option>
+                                                <option value="Chhattisgarh">Chhattisgarh</option>
+                                                <option value="Goa">Goa</option>
+                                                <option value="Gujarat">Gujarat</option>
+                                                <option value="Haryana">Haryana</option>
+                                                <option value="Himachal Pradesh">Himachal Pradesh</option>
+                                                <option value="Jharkhand">Jharkhand</option>
+                                                <option value="Karnataka">Karnataka</option>
+                                                <option value="Kerala">Kerala</option>
+                                                <option value="Madhya Pradesh">Madhya Pradesh</option>
+                                                <option value="Maharashtra">Maharashtra</option>
+                                                <option value="Manipur">Manipur</option>
+                                                <option value="Meghalaya">Meghalaya</option>
+                                                <option value="Mizoram">Mizoram</option>
+                                                <option value="Nagaland">Nagaland</option>
+                                                <option value="Odisha">Odisha</option>
+                                                <option value="Punjab">Punjab</option>
+                                                <option value="Rajasthan">Rajasthan</option>
+                                                <option value="Sikkim">Sikkim</option>
+                                                <option value="Tamil Nadu">Tamil Nadu</option>
+                                                <option value="Telangana">Telangana</option>
+                                                <option value="Tripura">Tripura</option>
+                                                <option value="Uttar Pradesh">Uttar Pradesh</option>
+                                                <option value="Uttarakhand">Uttarakhand</option>
+                                                <option value="West Bengal">West Bengal</option>
+                                            </select>
+                                            <i class="fas fa-chevron-down dropdown-arrow"></i>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 col-12 mb-3 no-padding-right">
+                                        <label for="pincode" class="form-label">Pincode <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" placeholder="Enter Pincode" id="companypincode" name="Pincode" pattern="\d{6}" title="Enter a 6-digit pincode">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+
+                    <div class="card h-auto mt-2">
+                        <div class="card-header bg-secondary text-white d-flex align-items-center">
+                            <h5 class="dashboard-title">Employee Type</h5>
+                        </div>
+                        <div class="card-body p-3">
+                            <div class="row m-0 pb-0 d-flex align-items-center justify-content-between" style="padding-left: 0px;">
+                                <!-- Left Column: Radio Buttons + Textboxes -->
+                                <div class="row g-2 align-items-center" style="padding-bottom: 0px">
+                                    <!-- Radio Buttons -->
+                                    <div class="col-12 col-md-6 d-flex flex-wrap align-items-center gap-2">
+                                        <div class="form-check form-check-inline">
+                                            <input type="radio" id="radioYes" name="radioGST" value="Yes" class="form-check-input">
+                                            <label class="form-check-label" for="radioYes">Contract</label>
+                                        </div>
+                                        <div class="form-check form-check-inline">
+                                            <input type="radio" id="radioNo" name="radioGST" value="No" class="form-check-input" checked>
+                                            <label class="form-check-label" for="radioNo">Permanent</label>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6 col-12">
+                                        <!-- City, State, Pincode in one row -->
+                                        <div class="row gx-3" style="padding-bottom: 0px;">
+                                            <div class="col-md-4 col-12 mb-3 no-padding-right">
+                                                <label for="city" class="form-label">Employee No <span class="text-danger">*</span></label>
+                                                <input type="text" class="form-control w-100" id="gstTextBox" placeholder="Enter Employee No" disabled>
+                                            </div>
+
+                                            <div class="col-md-4 col-12 mb-3 no-padding-right">
+                                                <label for="pincode" class="form-label">PAN Card</label>
+                                                <input type="text" class="form-control w-100" id="panTextBox" placeholder="Enter PAN card details">
+                                            </div>
+                                        </div>
+
+
+                                    </div>
+
+                                </div>
+
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="add-cart-button-group">
+                        <button id="btnSubmit" class="btn-add">Add</button>
+                    </div>
+
+
+                </div>
+            </form>
+
+        </div>
+
+
+
+    </div>
+
+
+    <footer class="footer">
+        <div class="footer-left">
+            <p>Powered By inRGB Solutions | Version : 1.1</p>
+            <p>&copy; 2025 All Rights Reserved</p>
+        </div>
+        <div class="footer-right">
+            <div class="social-icons">
+                <i class="fab fa-facebook"></i>
+                <i class="fab fa-youtube"></i>
+                <i class="fab fa-instagram"></i>
+            </div>
+            <div class="payment-icons">
+                <i class="fab fa-cc-visa"></i>
+                <i class="fab fa-cc-mastercard"></i>
+                <i class="fab fa-cc-paypal"></i>
+            </div>
+        </div>
+    </footer>
+    <nav class="mobile-bottom-nav" id="mobileBottomNav">
+        <a href="../index.html" class="mnav-item active">
+            <i class="fa-solid fa-house"></i>
+            <span>Dashboard</span>
+        </a>
+        <a href="../addclient.html" class="mnav-item">
+            <i class="fa-solid fa-user-plus"></i>
+            <span>Customer</span>
+        </a>
+        <a href="../addinvoicing.html" class="mnav-fab" aria-label="Add Invoice">
+            <i class="fa-solid fa-plus"></i>
+        </a>
+        <a href="../addproduct.html" class="mnav-item">
+            <i class="fa-solid fa-box"></i>
+            <span>Add Product</span>
+        </a>
+        <a href="login.html?loggedout=1" class="mnav-item">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>Logout</span>
+        </a>
+    </nav>
+
+    <script>
+        document.getElementById("radioYes").addEventListener("change", function () {
+            document.getElementById("gstTextBox").disabled = false;
+
+        });
+
+        document.getElementById("radioNo").addEventListener("change", function () {
+            document.getElementById("gstTextBox").disabled = true;
+
+        });
+        $(document).ready(function () {
+
+
+            // Function to open modals
+            function openModal(modalId) {
+                $(modalId).fadeIn();
+            }
+
+            // Function to close modals
+            function closeModal(modalId) {
+                $(modalId).fadeOut();
+            }
+
+            // Open Profile Modal
+            $("#profile-link").on("click", function (e) {
+                e.preventDefault();
+                $("#successAlert").hide(); // Hide success alert
+                openModal("#profileModal");
+            });
+
+            // Open Change Password Modal
+            $("#change-password-link").on("click", function (e) {
+                e.preventDefault();
+                $("#passwordSuccessAlert, #passwordErrorAlert").hide(); // Hide alerts
+                openModal("#changePasswordModal");
+            });
+
+            // Close modals when clicking the close button
+            $(".close-btn").on("click", function () {
+                closeModal("#profileModal");
+                closeModal("#changePasswordModal");
+            });
+
+            // Close modal when clicking outside of the modal content
+            $(window).on("click", function (event) {
+                if ($(event.target).is("#profileModal")) closeModal("#profileModal");
+                if ($(event.target).is("#changePasswordModal")) closeModal("#changePasswordModal");
+            });
+
+            // Handle Profile Form Submission
+            $("#profileForm").on("submit", function (e) {
+                e.preventDefault();
+                $("#successAlert").fadeIn();
+            });
+
+            // Handle Change Password Form Submission
+            $("#changePasswordForm").on("submit", function (e) {
+                e.preventDefault();
+
+                let newPassword = $("#newPassword").val();
+                let confirmPassword = $("#confirmPassword").val();
+
+                if (newPassword === confirmPassword) {
+                    $("#passwordErrorAlert").hide();
+                    $("#passwordSuccessAlert").fadeIn();
+                } else {
+                    $("#passwordSuccessAlert").hide();
+                    $("#passwordErrorAlert").fadeIn();
+                }
+            });
+
+            // Toggle password visibility
+            $(".toggle-password").on("click", function () {
+                let targetInput = $("#" + $(this).data("target"));
+                if (targetInput.attr("type") === "password") {
+                    targetInput.attr("type", "text");
+                    $(this).removeClass("fa-eye-slash").addClass("fa-eye"); // Change icon
+                } else {
+                    targetInput.attr("type", "password");
+                    $(this).removeClass("fa-eye").addClass("fa-eye-slash"); // Change icon back
+                }
+            });
+
+        });
+
+        $(document).ready(function () {
+
+            $('#InvoiceopenModal').on('click', function (e) {
+                e.preventDefault(); // Prevent default link behavior
+                // Load content from external HTML file
+
+                $('#modalBody').load('/invoice/red.aspx', function () {
+                    $('#myModal').modal('show'); // Show the modal after content is loaded
+
+                });
+            });
+        });
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+
+
+            // Select menu items and overlay
+            const menuItem = document.querySelector('.top-menu-item');
+            const overlay = document.querySelector('.overlay');
+            const submenu = document.querySelector('.top-submenu');
+
+            // Show overlay when submenu is visible
+            menuItem.addEventListener('mouseenter', function () {
+                overlay.style.display = 'block';
+            });
+
+            // Hide overlay when submenu is hidden
+            menuItem.addEventListener('mouseleave', function () {
+                overlay.style.display = 'none';
+            });
+
+            const registerItem = document.querySelector(".top-menu-item");
+
+
+            registerItem.addEventListener("click", function (event) {
+                if (window.innerWidth <= 768) {
+                    event.preventDefault();
+                    const submenu = registerItem.querySelector(".top-submenu");
+                    submenu.style.display = submenu.style.display === "block" ? "none" : "block";
+                }
+            });
+
+            // Close submenu when clicking outside
+            document.addEventListener("click", function (event) {
+                if (!registerItem.contains(event.target)) {
+                    registerItem.querySelector(".top-submenu").style.display = "none";
+                }
+            });
+
+            const menuToggle = document.querySelector(".menu-toggle");
+            const nav = document.querySelector("nav");
+
+            // Toggle main menu
+            menuToggle.addEventListener("click", function () {
+                nav.classList.toggle("active");
+            });
+
+            // Close menu when clicking outside
+            document.addEventListener("click", function (event) {
+                if (!nav.contains(event.target) && !menuToggle.contains(event.target)) {
+                    nav.classList.remove("active");
+                }
+            });
+
+
+        });
+  
+  
+        document.addEventListener("DOMContentLoaded", function () {
+
+
+
+            const form = document.getElementById("complaintForm");
+            const addButton = document.getElementById("btnSubmit");
+
+            const gstYes = document.getElementById("radioYes");
+            const gstNo = document.getElementById("radioNo");
+            const gstTextBox = document.getElementById("gstTextBox");
+
+            const customerName = document.getElementById("customerName");
+            const contactNumber = document.getElementById("contactNumber");
+            const pincode = document.getElementById("pincode");
+
+            addButton.addEventListener("click", function (event) {
+                if (!form) {
+                    console.error("Form not found!");
+                    return;
+                }
+
+                alert("Test");
+
+                // Remove previous validation errors
+                form.classList.remove("was-validated");
+
+                // Enable or disable required attributes based on GST selection
+                if (gstYes.checked) {
+                    gstTextBox.setAttribute("required");
+                    pincode.setAttribute("required");
+                    companyName.setAttribute("required");
+                    contactNumber.setAttribute("required");
+                    email.setAttribute("required");
+                    website.setAttribute("required");
+                    companycity.setAttribute("required");
+                    customercity.setAttribute("required");
+                    companystate.setAttribute("required");
+                    customerstate.setAttribute("required");
+                    customercity.setAttribute("required");
+                    companyaddress.setAttribute("required");
+                    deliveryaddress.setAttribute("required");
+                    companypincode.setAttribute("required");
+
+
+                } else if (gstNo.checked) {
+                    gstTextBox.removeAttribute("required");
+                    pincode.removeAttribute("required");
+                    companyName.removeAttribute("required");
+                    contactNumber.removeAttribute("required");
+                    email.removeAttribute("required");
+                    website.removeAttribute("required");
+                    companycity.removeAttribute("required");
+                    customercity.removeAttribute("required");
+                    companystate.removeAttribute("required");
+                    customerstate.removeAttribute("required");
+                    customercity.removeAttribute("required");
+                    companyaddress.removeAttribute("required");
+                    deliveryaddress.removeAttribute("required");
+                    companypincode.removeAttribute("required");
+
+
+                }
+
+                // Perform validation
+                if (!form.checkValidity()) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+
+                form.classList.add("was-validated");
+            });
+
+            // GST Toggle Logic
+            gstYes.addEventListener("change", function () {
+                gstTextBox.removeAttribute("disabled");
+                gstTextBox.setAttribute("required");
+                pincode.setAttribute("required");
+            });
+
+            gstNo.addEventListener("change", function () {
+                gstTextBox.setAttribute("disabled");
+                gstTextBox.removeAttribute("required");
+                gstTextBox.value = "";
+                pincode.removeAttribute("required");
+            });
+
+            // Contact Number Validation
+            contactNumber.addEventListener("input", function () {
+                const pattern = /^[0-9]{10}$/;
+                this.setCustomValidity(pattern.test(this.value) ? "" : "Please enter a valid 10-digit contact number.");
+            });
+
+            // Pincode Validation
+            pincode.addEventListener("input", function () {
+                const pattern = /^[0-9]{6}$/;
+                this.setCustomValidity(pattern.test(this.value) ? "" : "Please enter a valid 6-digit pincode.");
+            });
+        });
+
+
+
+
+    </script>
+    <script src="js/loader.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+
+</html>

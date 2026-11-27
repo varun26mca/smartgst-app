@@ -1,0 +1,422 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tax Invoice</title>
+    <style>
+        /* Everything is scoped to .invoice so the parent page / modal CSS can't leak in */
+        .invoice, .invoice * {
+            box-sizing: border-box;
+        }
+
+        .invoice {
+            width: 100%;
+            max-width: 884px;
+            margin: 0 auto;
+            padding: 10px 16px;
+            font-family: Verdana, Geneva, sans-serif;
+            font-size: 9pt;
+            color: #000;
+            background: #fff;
+            overflow: hidden; /* nothing can spill outside the modal */
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+            /* Reset borders/outlines coming from the page's global table CSS (the white boxes in your screenshot) */
+            .invoice table, .invoice tr, .invoice td, .invoice th, .invoice div, .invoice p {
+                outline: none;
+                box-shadow: none;
+                background: transparent;
+            }
+
+            .invoice table {
+                border-collapse: collapse;
+                width: 100%;
+                table-layout: fixed;
+            }
+
+            .invoice td, .invoice th {
+                border: 0;
+                padding: 0;
+                vertical-align: top;
+                word-wrap: break-word;
+            }
+
+            .invoice p {
+                margin: 0;
+                line-height: 18px;
+            }
+
+        /* Header */
+        .inv-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+            .inv-head img {
+                max-width: 140px;
+                height: auto;
+            }
+
+        .seller {
+            text-align: right;
+            font-size: 10pt;
+            line-height: 20px;
+        }
+
+            .seller .name {
+                font-size: large;
+                font-weight: bold;
+                line-height: 30px;
+            }
+
+        .inv-title {
+            text-align: center;
+            font-size: large;
+            font-weight: bold;
+            margin: 16px 0 20px;
+        }
+
+        /* Buyer / delivery / meta */
+        .inv-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+            .inv-info .col {
+                flex: 1 1 220px;
+                min-width: 0;
+            }
+
+            .inv-info .meta {
+                flex: 0 0 auto;
+                margin-left: auto;
+                min-width: 270px;
+            }
+
+        .meta table {
+            width: auto;
+            table-layout: auto;
+            margin-left: auto;
+        }
+
+        .meta td {
+            padding: 2px 0;
+            white-space: nowrap;
+            line-height: 18px;
+        }
+
+            .meta td:first-child {
+                font-weight: 700;
+                padding-right: 8px;
+            }
+
+            .meta td:nth-child(2) {
+                padding-right: 10px;
+            }
+
+            .meta td:last-child {
+                text-align: right;
+                min-width: 100px;
+            }
+
+        /* Item table */
+        .items {
+            border: 1px solid #000;
+        }
+
+            .items th {
+                background: #2c6cd6 !important;
+                color: #fff;
+                font-size: 8pt;
+                padding: 6px 8px;
+                height: 28px;
+                vertical-align: middle;
+            }
+
+            .items td {
+                padding: 6px 8px;
+                font-size: 9pt;
+                border-left: 1px solid #000;
+                border-right: 1px solid #000;
+            }
+
+            .items tr.body td {
+                height: 170px;
+            }
+            /* replaces the blank spacer rows */
+            .items tr.total td {
+                border-top: 1px solid #000;
+            }
+
+            .items tr.total td, .items tr.tax td {
+                border-left: 0;
+                border-right: 0;
+            }
+
+                .items tr.total td:last-child, .items tr.tax td:last-child {
+                    border-left: 1px solid #000;
+                }
+
+        .r {
+            text-align: right;
+        }
+
+        .c {
+            text-align: center;
+        }
+
+        .b {
+            font-weight: 700;
+        }
+
+        .words {
+            margin: 10px 0 16px;
+            font-weight: 700;
+        }
+
+        /* HSN summary */
+        .hsn {
+            border: 1px solid #000;
+        }
+
+            .hsn th {
+                background: #2c6cd6 !important;
+                color: #fff;
+                font-size: 8pt;
+                padding: 5px;
+                text-align: center;
+            }
+
+            .hsn td {
+                border: 1px solid #000;
+                font-size: 6.5pt;
+                text-align: center;
+                padding: 4px;
+            }
+
+        /* Footer */
+        .foot {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+            .foot .bank {
+                line-height: 18px;
+            }
+
+        .bank h4 {
+            margin: 0;
+            font-size: small;
+            line-height: 30px;
+        }
+
+        .sign {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-top: 24px;
+            gap: 16px;
+        }
+
+            .sign .right {
+                text-align: right;
+            }
+
+            .sign img {
+                display: block;
+                margin-left: auto;
+                max-width: 160px;
+                height: auto;
+            }
+
+            .sign .left {
+                padding-top: 60px;
+            }
+
+        @media (max-width: 600px) {
+            .inv-head, .foot, .sign {
+                flex-direction: column;
+            }
+
+                .seller, .sign .right {
+                    text-align: left;
+                }
+
+            .inv-info .meta {
+                flex: 1 1 100%;
+            }
+
+            .items-scroll {
+                overflow-x: auto;
+            }
+
+            .items {
+                min-width: 640px;
+            }
+        }
+
+        @media print {
+            .invoice {
+                padding: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="invoice">
+        <form name="form1" method="post" id="form1">
+            <input name="HdnGSTCheck" type="hidden" id="HdnGSTCheck" />
+            <input name="HdnCustomerState" type="hidden" id="HdnCustomerState" />
+            <input name="HidGSTnumber" type="hidden" id="HidGSTnumber" value="33" />
+
+            <!-- Header -->
+            <div class="inv-head">
+                <a target="_blank" href="http://devsolutions.com/"><img src="../images/logo.gif" alt="logo" /></a>
+                <div class="seller">
+                    <div class="name"><span id="lblSellerCompanyName">inRGB™ Solutions</span></div>
+                    <span id="lblselleraddress">1st Floor, 3 Roads, Settu Complex, No. 95/3, South, Membala Nagar, Pallapatti</span>,<br />
+                    <span id="lblsellercity">Salem</span>, <span id="lblsellerstate">Tamil Nadu</span> <span id="lblsellerpingcode">636004</span>, India<br />
+                    Mobile No : <span id="lblsellermobilenumber">9738382759</span><br />
+                    GST No : <span id="lblsellergstnumber"></span>
+                </div>
+            </div>
+
+            <div class="inv-title">TAX INVOICE</div>
+
+            <!-- Buyer / Delivery / Meta -->
+            <div class="inv-info">
+                <div class="col">
+                    <p class="b">To ( Buyer )</p>
+                    <p class="b"><span id="lblcompany_name">Abi Info Tech</span></p>
+                    <p><span id="lbladdress">20-1 Dasagoundar Nagar, Yerikadu, Meyyanoor.</span></p>
+                    <p><span id="lblcity">Salem</span> <span id="lblstate"></span> <span id="lblpincode">636005</span> <span id="lblIndia">INDIA</span></p>
+                    <p><span id="lblpartyno">Party's GST No :</span> <span id="lbltin">33ANBJICDEDC342X</span></p>
+                </div>
+                <div class="col">
+                    <p class="b"><span id="lbldAddress">Delivery Address:</span></p>
+                    <p><span id="lblDeliveryaddress">20-1 Dasagoundar Nagar, Yerikadu, Meyyanoor.</span></p>
+                </div>
+                <div class="col meta">
+                    <table>
+                        <tr><td>Date</td><td>:</td><td><span id="lbldate">15-07-2024</span></td></tr>
+                        <tr><td>Invoice Number</td><td>:</td><td><span id="lblinvoice_ref">INV/182/24-25</span></td></tr>
+                        <tr><td>Area Code</td><td>:</td><td class="b"><span id="lblAreCode">33</span></td></tr>
+                        <tr><td>Vehicle Number</td><td>:</td><td><span id="lblVehicleNumber"></span></td></tr>
+                        <tr><td>Mode of Despatch</td><td>:</td><td><span id="lblModeofDispatch"></span></td></tr>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Items -->
+            <div class="items-scroll">
+                <table class="items">
+                    <colgroup>
+                        <col style="width:7%">
+                        <col style="width:33%">
+                        <col style="width:11%">
+                        <col style="width:9%">
+                        <col style="width:8%">
+                        <col style="width:7%">
+                        <col style="width:13%">
+                        <col style="width:12%">
+                    </colgroup>
+                    <thead>
+                        <tr>
+                            <th class="c">S. No</th>
+                            <th style="text-align:left">Description</th>
+                            <th class="r">HSN/SAC</th>
+                            <th class="r">Rate</th>
+                            <th class="c">Unit</th>
+                            <th class="r">Qty</th>
+                            <th class="r">GST Rate (₹)</th>
+                            <th class="r">Amount (₹)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="body">
+                            <td class="c">1</td>
+                            <td>200 IMPC PRM 1S SAPPHIRE LINNEA</td>
+                            <td class="r">72258</td>
+                            <td class="r">453</td>
+                            <td class="c">nos</td>
+                            <td class="r">2</td>
+                            <td class="r">45.30 (5%)</td>
+                            <td class="r">906.00</td>
+                        </tr>
+                        <tr class="total">
+                            <td colspan="7" class="r b">Total Amount before Tax</td>
+                            <td class="r b"><span id="lblsubtotal">906.00</span></td>
+                        </tr>
+                        <tr class="tax"><td colspan="7" class="r b">CGST</td><td class="r"><span id="lblcgstpercent">20.39</span></td></tr>
+                        <tr class="tax"><td colspan="7" class="r b">SGST</td><td class="r"><span id="lblsgstpercent">20.39</span></td></tr>
+                        <tr class="tax" id="trTransport"><td colspan="7" class="r b">Transport</td><td class="r"><span id="lbltransport">90.60</span></td></tr>
+                        <tr class="tax"><td colspan="7" class="r b">Net Payable</td><td class="r b"><span id="lblNetpay">856.18</span></td></tr>
+                        <tr class="tax"><td colspan="7" class="r b">Rounded Off</td><td class="r b"><span id="lblRoundPay">856</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="words">(<span id="lblrupeesinword">Eight Hundred And Fifty Six Only.</span>)</div>
+
+            <!-- HSN summary -->
+            <table class="hsn">
+                <colgroup><col style="width:7%"><col style="width:33%"><col><col><col><col><col><col></colgroup>
+                <thead>
+                    <tr>
+                        <th>S No</th>
+                        <th style="text-align:left">HSN/SAC Code</th>
+                        <th colspan="2">Central Tax</th>
+                        <th colspan="2">State Tax</th>
+                        <th colspan="2">IGST Rate</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>1</td><td>72258</td><td>2.5%</td><td>22.65</td><td>2.5%</td><td>22.65</td><td>5%</td><td>0</td></tr>
+                    <tr>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td class="b"><span id="lblcgsttotal">20.39</span></td>
+                        <td></td>
+                        <td class="b"><span id="lblsgsttotal">20.39</span></td>
+                        <td></td>
+                        <td class="b"><span id="lbligsttotal"></span></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- Bank + credit -->
+            <div class="foot">
+                <div class="bank">
+                    <h4>Bank Details</h4>
+                    Bank Name : <span id="lblbankname">Standard Chartered Bank</span><br />
+                    Account Number : <span id="lblaccountname">45711268356</span><br />
+                    Branch and IFSC Code : <span id="bankbranch">Bangalore</span>, <span id="lblifsccode">SCBL0036089</span>
+                </div>
+            </div>
+            <p style="margin-top:16px"><strong>Credit Term:</strong> From the Invoice Date <span id="lblcreditTerm">10</span> Days</p>
+
+            <!-- Signatures -->
+            <div class="sign">
+                <div class="left">
+                    <p>Received By</p>
+                    <p style="margin-top:50px">Signature &amp; Seal</p>
+                </div>
+                <div class="right">
+                    <p class="b">For <span id="lblsellercompanynamebottom">inRGB™ Solutions</span></p>
+                    <img src="../images/digitalsignature.png" alt="" />
+                    <p>Authorised Signatory</p>
+                </div>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

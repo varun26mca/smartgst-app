@@ -1,0 +1,278 @@
+/* =========================================================
+   LEFT SIDEBAR NAVIGATION (overrides the old horizontal .mainnav)
+   - Desktop: fixed left sidebar, collapsible to icon-only width
+   - Mobile (<=768px): off-canvas drawer, toggled by .menu-toggle
+   ========================================================= */
+
+:root {
+    --sidebar-width: 240px;
+    --sidebar-collapsed-width: 64px;
+    --sidebar-bg: #1e1e1e;
+    --sidebar-bg-hover: #333333;
+    --sidebar-border: #2c2c2c;
+    --sidebar-text: #e6e6e6;
+    --sidebar-accent: #0a75c7;
+}
+
+/* Push the page header/content/footer to the right of the sidebar on desktop */
+body {
+    transition: padding-left 0.3s ease-in-out;
+}
+
+@media (min-width: 769px) {
+    body {
+        padding-left: var(--sidebar-width);
+    }
+
+    body.sidebar-collapsed {
+        padding-left: var(--sidebar-collapsed-width);
+    }
+}
+
+/* ---- Sidebar container ---- */
+.mainnav {
+    background: var(--sidebar-bg);
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: var(--sidebar-width);
+    border-bottom: none;
+    border-right: 1px solid var(--sidebar-border);
+    overflow-y: auto;
+    overflow-x: hidden;
+    z-index: 1040;
+    transition: width 0.25s ease-in-out;
+    padding-top: 0;
+}
+
+/* Collapsed (icon-only) state on desktop */
+.mainnav.collapsed {
+    width: var(--sidebar-collapsed-width);
+}
+
+/* ---- Sidebar header: brand/title + collapse toggle ---- */
+.sidebar-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 12px;
+    border-bottom: 1px solid var(--sidebar-border);
+    background: #161616;
+    flex-shrink: 0;
+}
+
+.sidebar-head .sidebar-title {
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    opacity: 1;
+    transition: opacity 0.2s ease-in-out;
+}
+
+.mainnav.collapsed .sidebar-head .sidebar-title {
+    opacity: 0;
+    width: 0;
+}
+
+.sidebar-collapse-btn {
+    background: transparent;
+    border: 1px solid #444;
+    color: #fff;
+    width: 30px;
+    height: 30px;
+    min-width: 30px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    transition: background 0.2s, transform 0.25s ease-in-out;
+}
+
+.sidebar-collapse-btn:hover {
+    background: var(--sidebar-accent);
+    border-color: var(--sidebar-accent);
+}
+
+.mainnav.collapsed .sidebar-collapse-btn i {
+    transform: rotate(180deg);
+}
+
+/* ---- Menu list ---- */
+.mainnav ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    padding: 8px 0;
+    margin: 0;
+    width: 100%;
+}
+
+.mainnav ul li {
+    position: relative;
+    border-left: none;
+    width: 100%;
+}
+
+.mainnav ul li a {
+    color: var(--sidebar-text);
+    text-decoration: none;
+    font-size: 13.5px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 16px;
+    white-space: nowrap;
+}
+
+.mainnav ul li a i.fa-caret-down {
+    margin-left: auto;
+    font-size: 11px;
+    transition: transform 0.2s ease-in-out;
+}
+
+.mainnav ul li.open > a > i.fa-caret-down {
+    transform: rotate(180deg);
+}
+
+/* Leading icon for each top-level item (added in HTML via data, falls back to a generic dot) */
+.mainnav > ul > li > a::before {
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    width: 16px;
+    text-align: center;
+    flex-shrink: 0;
+    color: #9fd3ff;
+}
+
+.mainnav ul li:hover,
+.mainnav ul li:hover > a {
+    background: var(--sidebar-bg-hover);
+}
+
+/* Hide text labels when collapsed; keep icons centered */
+.mainnav.collapsed ul li a {
+    justify-content: center;
+    padding: 11px 0;
+}
+
+.mainnav.collapsed ul li a span.label,
+.mainnav.collapsed ul li a i.fa-caret-down {
+    display: none;
+}
+
+/* ---- Submenus: inline accordion-style (no more hover flyouts) ---- */
+.mainnav .submenu {
+    position: static;
+    display: none;
+    list-style: none;
+    background: #161616;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    box-shadow: none;
+    z-index: auto;
+}
+
+.mainnav ul li.open > .submenu {
+    display: block !important;
+}
+
+.mainnav ul li:hover > .submenu {
+    display: none; /* disable old hover-to-open behavior; click/open class controls it now */
+}
+
+.mainnav ul li.open:hover > .submenu {
+    display: block !important;
+}
+
+.mainnav .submenu li a {
+    padding-left: 40px;
+    font-size: 13px;
+    color: #cfcfcf;
+}
+
+.mainnav .submenu .submenu li a {
+    padding-left: 60px;
+}
+
+.mainnav .submenu .submenu {
+    position: static;
+    width: 100%;
+    left: 0;
+    top: 0;
+}
+
+/* When collapsed, submenus fly out to the right as a popover instead of inline */
+.mainnav.collapsed ul li.open > .submenu {
+    display: none !important;
+}
+
+.mainnav.collapsed ul li:hover > .submenu {
+    display: block !important;
+    position: fixed;
+    left: var(--sidebar-collapsed-width);
+    top: auto;
+    width: 220px;
+    background: #1e1e1e;
+    box-shadow: 4px 4px 12px rgba(0,0,0,0.3);
+    border-radius: 0 6px 6px 0;
+    padding: 6px 0;
+}
+
+.mainnav.collapsed .submenu li a {
+    padding-left: 16px;
+}
+
+.mainnav.collapsed .submenu .submenu li a {
+    padding-left: 28px;
+}
+
+/* ---- Mobile: off-canvas drawer (preserves existing hamburger behavior) ---- */
+@media (max-width: 768px) {
+    body {
+        padding-left: 0 !important;
+    }
+
+    .mainnav {
+        left: -280px;
+        width: 250px;
+        opacity: 0;
+        transition: left 0.35s ease-in-out, opacity 0.3s ease-in-out;
+    }
+
+    .mainnav.active {
+        left: 0;
+        opacity: 1;
+    }
+
+    .mainnav.collapsed {
+        width: 250px; /* collapse toggle is desktop-only; ignore on mobile */
+    }
+
+    .sidebar-collapse-btn {
+        display: none;
+    }
+
+    .mainnav.collapsed ul li a span.label,
+    .mainnav.collapsed ul li a i.fa-caret-down {
+        display: flex;
+    }
+
+    .mainnav.collapsed ul li a {
+        justify-content: flex-start;
+        padding: 11px 16px;
+    }
+}
+
+@media (min-width: 769px) {
+    .menu-toggle {
+        display: none !important;
+    }
+}

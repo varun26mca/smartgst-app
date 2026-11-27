@@ -1,0 +1,1055 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartGST® - Accounting Software | Powered by inRGB® Solutions </title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap JS, Popper.js -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/smoothness/jquery-ui.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/simplePagination.js/1.6/simplePagination.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/simplePagination.js/1.6/jquery.simplePagination.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <link href="../css/styles.css" rel="stylesheet" />
+    <link href="../css/responsive.css" rel="stylesheet" />
+
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+
+
+            // Select menu items and overlay
+            const menuItem = document.querySelector('.top-menu-item');
+            const overlay = document.querySelector('.overlay');
+            const submenu = document.querySelector('.top-submenu');
+
+            // Show overlay when submenu is visible
+            menuItem.addEventListener('mouseenter', function () {
+                overlay.style.display = 'block';
+            });
+
+            // Hide overlay when submenu is hidden
+            menuItem.addEventListener('mouseleave', function () {
+                overlay.style.display = 'none';
+            });
+
+            const registerItem = document.querySelector(".top-menu-item");
+
+
+            registerItem.addEventListener("click", function (event) {
+                if (window.innerWidth <= 768) {
+                    event.preventDefault();
+                    const submenu = registerItem.querySelector(".top-submenu");
+                    submenu.style.display = submenu.style.display === "block" ? "none" : "block";
+                }
+            });
+
+            // Close submenu when clicking outside
+            document.addEventListener("click", function (event) {
+                if (!registerItem.contains(event.target)) {
+                    registerItem.querySelector(".top-submenu").style.display = "none";
+                }
+            });
+
+            const menuToggle = document.querySelector(".menu-toggle");
+            const nav = document.querySelector("nav");
+
+            // Toggle main menu
+            menuToggle.addEventListener("click", function () {
+                nav.classList.toggle("active");
+            });
+
+            // Close menu when clicking outside
+            document.addEventListener("click", function (event) {
+                if (!nav.contains(event.target) && !menuToggle.contains(event.target)) {
+                    nav.classList.remove("active");
+                }
+            });
+
+
+        });
+
+
+    </script>
+
+
+
+</head>
+<body>
+    <header>
+        <div class="header-left">
+            <img src="/images/logo.gif" alt="Logo">
+        </div>
+        <div class="header-right">
+
+        </div>
+    </header>
+
+    <!-- Bootstrap Modal Structure -->
+    <div class="modal fade" id="myModal" tabindex="-1" aria-labelledby="modalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content modal-invoice">
+                <div class="modal-header">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" id="modalBody">
+                    <!-- External HTML content will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="overlay"></div>
+
+    <div class="top-menu">
+        <a href="" id="openModal">Help Center » </a> |
+        <div class="top-menu-item">
+            <a href=""> My Account <i class="fa-solid fa-caret-down"></i>  </a>
+            <ul class="top-submenu">
+                <li><a href="#" id="profile-link"><i class="fa-solid fa-user"></i> Your Profile</a></li>
+                <li><a href="#" id="change-password-link"><i class="fa-solid fa-key"></i> Change Password</a></li>
+                <li><a href="#"><i class="fa-solid fa-building"></i>Company Profile</a></li>
+                <li><a href="#"><i class="fa-solid fa-cogs"></i>Template Setting</a></li>
+                <li><a href="#"><i class="fa-solid fa-signature"></i>Signature</a></li>
+                <li><a href="#"><i class="fa-solid fa-right-from-bracket"></i>Logout »</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="profileModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Your Profile</h2>
+
+            <!-- Form for User Inputs -->
+            <form id="profileForm">
+                <div class="mb-3">
+                    <label for="userName" class="form-label">Full Name</label>
+                    <input type="text" class="form-control" id="userName" placeholder="Enter your full name" required>
+                </div>
+                <div class="mb-3">
+                    <label for="userEmail" class="form-label">Email address</label>
+                    <input type="email" class="form-control" id="userEmail" placeholder="Enter your email" required>
+                </div>
+                <div class="mb-3">
+                    <label for="userMobile" class="form-label">Mobile Number</label>
+                    <input type="tel" class="form-control" id="userMobile" placeholder="Enter your mobile number" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Submit</button>
+            </form>
+
+            <!-- Success Alert (Hidden by default) -->
+            <div id="successAlert" class="alert alert-success mt-3" role="alert" style="display: none;">
+                Profile updated successfully!
+            </div>
+        </div>
+    </div>
+
+    <div id="changePasswordModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Change Password</h2>
+
+            <form id="changePasswordForm">
+                <div class="mb-3 password-wrapper">
+                    <label for="oldPassword" class="form-label">Old Password</label>
+                    <input type="password" class="form-control" id="oldPassword" required>
+                    <i class="fa-solid fa-eye-slash toggle-password" data-target="oldPassword"></i>
+                </div>
+                <div class="mb-3 password-wrapper">
+                    <label for="newPassword" class="form-label">New Password</label>
+                    <input type="password" class="form-control" id="newPassword" required>
+                    <i class="fa-solid fa-eye-slash toggle-password" data-target="newPassword"></i>
+                </div>
+                <div class="mb-3 password-wrapper">
+                    <label for="confirmPassword" class="form-label">Confirm Password</label>
+                    <input type="password" class="form-control" id="confirmPassword" required>
+                    <i class="fa-solid fa-eye-slash toggle-password" data-target="confirmPassword"></i>
+                </div>
+                <button type="submit" class="btn btn-primary">Change Password</button>
+            </form>
+
+            <div id="passwordSuccessAlert" class="alert alert-success mt-3">Password changed successfully!</div>
+            <div id="passwordErrorAlert" class="alert alert-danger mt-3">New and Confirm Passwords do not match!</div>
+        </div>
+    </div>
+
+    <script>
+
+        $(document).ready(function () {
+
+
+            // Function to open modals
+            function openModal(modalId) {
+                $(modalId).fadeIn();
+            }
+
+            // Function to close modals
+            function closeModal(modalId) {
+                $(modalId).fadeOut();
+            }
+
+            // Open Profile Modal
+            $("#profile-link").on("click", function (e) {
+                e.preventDefault();
+                $("#successAlert").hide(); // Hide success alert
+                openModal("#profileModal");
+            });
+
+            // Open Change Password Modal
+            $("#change-password-link").on("click", function (e) {
+                e.preventDefault();
+                $("#passwordSuccessAlert, #passwordErrorAlert").hide(); // Hide alerts
+                openModal("#changePasswordModal");
+            });
+
+            // Close modals when clicking the close button
+            $(".close-btn").on("click", function () {
+                closeModal("#profileModal");
+                closeModal("#changePasswordModal");
+            });
+
+            // Close modal when clicking outside of the modal content
+            $(window).on("click", function (event) {
+                if ($(event.target).is("#profileModal")) closeModal("#profileModal");
+                if ($(event.target).is("#changePasswordModal")) closeModal("#changePasswordModal");
+            });
+
+            // Handle Profile Form Submission
+            $("#profileForm").on("submit", function (e) {
+                e.preventDefault();
+                $("#successAlert").fadeIn();
+            });
+
+            // Handle Change Password Form Submission
+            $("#changePasswordForm").on("submit", function (e) {
+                e.preventDefault();
+
+                let newPassword = $("#newPassword").val();
+                let confirmPassword = $("#confirmPassword").val();
+
+                if (newPassword === confirmPassword) {
+                    $("#passwordErrorAlert").hide();
+                    $("#passwordSuccessAlert").fadeIn();
+                } else {
+                    $("#passwordSuccessAlert").hide();
+                    $("#passwordErrorAlert").fadeIn();
+                }
+            });
+
+            // Toggle password visibility
+            $(".toggle-password").on("click", function () {
+                let targetInput = $("#" + $(this).data("target"));
+                if (targetInput.attr("type") === "password") {
+                    targetInput.attr("type", "text");
+                    $(this).removeClass("fa-eye-slash").addClass("fa-eye"); // Change icon
+                } else {
+                    targetInput.attr("type", "password");
+                    $(this).removeClass("fa-eye").addClass("fa-eye-slash"); // Change icon back
+                }
+            });
+
+        });
+
+    </script>
+
+    <script>
+        $(document).ready(function () {
+            $(document).on('click', '[id^="InvoiceopenModal-"]', function (e) {
+                e.preventDefault(); // Prevent default link behavior
+                let dynamicId = $(this).attr('id').split('-')[1]; // Extract dynamic part
+                //alert(dynamicId);
+                let url = `/vendorledger.html?id=${dynamicId}`; // Pass ID to the server
+
+                $('#modalBody').load(url, function () {
+                    $('#myModal').modal('show');
+                });
+            });
+
+            $(document).on('click', '[id^="Ledgerprint-"]', function (e) {
+                e.preventDefault();
+                let dynamicId = $(this).attr('id').split('-')[1];
+                //alert(dynamicId);
+                let url = `/printclientledger.html?id=${dynamicId}`;
+
+                var printWindow = window.open(url, '_blank');
+                printWindow.document.close();
+
+            });
+        });
+    </script>
+
+    <div class="menu-toggle" aria-label="Toggle navigation">
+        <span class="hamburger">☰</span>
+    </div>
+
+    <nav class="mainnav">
+        <ul>
+            <li><a href="../index.html">Dashboard</a></li>
+            <li>
+                <a href="#" class="has-submenu">Clients <i class="fa-solid fa-caret-down"></i></a>
+                <ul class="submenu">
+                    <li><a href="../addclients.html">Add Client</a></li>
+                    <li><a href="reports/viewclient.html">Clients Summary</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="#" class="has-submenu">Vendors <i class="fa-solid fa-caret-down"></i></a>
+                <ul class="submenu">
+                    <li><a href="#">Add Vendor</a></li>
+                    <li><a href="#">Venor Summary</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="#" class="has-submenu">Products <i class="fa-solid fa-caret-down"></i></a>
+                <ul class="submenu">
+                    <li><a href="#">Add Product</a></li>
+                    <li><a href="#">Product Summary</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="#" class="has-submenu">Sales <i class="fa-solid fa-caret-down"></i></a>
+                <ul class="submenu">
+                    <li><a href="#">Add Invoice</a></li>
+                    <li><a href="#">Credit Note</a></li>
+                    <li>
+                        <a href="#" class="has-submenu">Receivables/Receipts <i class="fa-solid fa-caret-down"></i></a>
+                        <ul class="submenu">
+                            <li><a href="#">Receipt Summary</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+            <li>
+                <a href="#" class="has-submenu">Purchase <i class="fa-solid fa-caret-down"></i></a>
+                <ul class="submenu">
+                    <li><a href="#">Add Purchase</a></li>
+                    <li><a href="#">Debit Note</a></li>
+                    <li>
+                        <a href="#" class="has-submenu">Payable/Receipts <i class="fa-solid fa-caret-down"></i></a>
+                        <ul class="submenu">
+                            <li><a href="#">Receipt Summary</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+            <li>
+                <a href="#" class="has-submenu">Quotation <i class="fa-solid fa-caret-down"></i></a>
+                <ul class="submenu">
+                    <li><a href="#">Add Quotation</a></li>
+                    <li><a href="#">Quotation Summary</a></li>
+                </ul>
+            </li>
+            <li><a href="#">Inventory</a></li>
+            <li>
+                <a href="#" class="has-submenu">Reports <i class="fa-solid fa-caret-down"></i></a>
+                <ul class="submenu">
+                    <li>
+                        <a href="#" class="has-submenu">Sales <i class="fa-solid fa-caret-down"></i></a>
+                        <ul class="submenu">
+                            <li><a href="#">Sales Summary</a></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="#" class="has-submenu">Credit Note <i class="fa-solid fa-caret-down"></i></a>
+                        <ul class="submenu">
+                            <li><a href="#">Credit Note Summary</a></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="#" class="has-submenu">Purchase <i class="fa-solid fa-caret-down"></i></a>
+                        <ul class="submenu">
+                            <li><a href="#">Purchase Summary</a></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="#" class="has-submenu">Debit Note <i class="fa-solid fa-caret-down"></i></a>
+                        <ul class="submenu">
+                            <li><a href="#">Debit Note Summary</a></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="#" class="has-submenu">GST Report <i class="fa-solid fa-caret-down"></i></a>
+                        <ul class="submenu">
+                            <li><a href="#">GSTTR-1 (Sales)</a></li>
+                            <li><a href="#">GSTTR-2 (Sales)</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#">Quotation Summary</a></li>
+                </ul>
+            </li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <h2 class="dashboard-title">Vendor Summary</h2>
+
+
+        <div class="row mt-4">
+
+            <form id="complaintForm">
+
+                <div class="card h-auto">
+                    <div class="card-header bg-secondary text-white d-flex align-items-center">
+                        <h5 class="dashboard-title mb-0">Company Details</h5>
+                    </div>
+                    <div class="row mt-4 gx-4 gy-3 align-items-center" style="padding-bottom: 0px;">
+                        <!-- First Column -->
+                        <div class="col-md-6 col-12">
+                            <div class="row gx-3" style="padding-bottom: 0px;">
+                                <div class="col-md-4 col-12 mb-3 no-padding-right">
+                                    <label for="autocompleteInput" class="form-label">Select Customer:</label>
+                                    <div class="dropdown">
+                                        <input type="text" id="autocompleteInput" class="form-control" placeholder="Start typing..." data-bs-toggle="dropdown">
+                                        <ul id="autocompleteList" class="dropdown-menu w-100"></ul>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 col-12 mb-3 no-padding-right">
+                                    <label for="state" class="form-label">Customer <span class="text-danger">*</span></label>
+                                    <div class="dropdown">
+                                        <select class="form-control" id="companystate" name="State" required="">
+                                            <option value="" disabled="" selected="">Select State</option>
+                                            <option value="24-25">24-25</option>
+                                            <option value="23-24">23-24</option>
+                                        </select>
+                                        <i class="fas fa-chevron-down dropdown-arrow"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Second Column (Right-Aligned Button) -->
+                        <div class="col-md-6 col-12 d-flex justify-content-end align-items-center">
+                            <button class="btn custom-excel-btn">
+                                <i class="fas fa-file-excel"></i> Download Excel
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                 
+
+                <div id="tblclientdetails" class="row">
+                    <div class="col-12">
+                        <div class="table-responsive">
+                            <div class="table-container">
+
+                                <table id="tbleffect">
+                                    <thead>
+                                        <tr>
+                                            <th data-column="0">S.No <i class="fa fa-sort sort-icon"></i></th>
+                                            <th data-column="1">Customer Name <i class="fa fa-sort sort-icon"></i></th>
+                                            <th data-column="2">State <i class="fa fa-sort sort-icon"></i></th>
+                                            <th data-column="3">Mobile No <i class="fa fa-sort sort-icon"></i></th>
+                                            <th data-column="4">GST Number <i class="fa fa-sort sort-icon"></i></th>
+                                            <th data-column="5">Website <i class="fa fa-sort sort-icon"></i></th>
+                                            <th data-column="6">Invoice Amount <i class="fa fa-sort sort-icon"></i></th>
+                                            <th data-column="7">Over Due <i class="fa fa-sort sort-icon"></i></th>
+                                            <th data-column="8">Ledger</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+
+
+                                        <tr>
+                                            <td data-label="S.No">2</td>
+                                            <td data-label="Customer Name">Jane Smith</td>
+                                            <td data-label="State">Texas</td>
+                                            <td data-label="Moile No">+1234567891</td>
+                                            <td data-label="GST No">GST123457</td>
+                                            <td data-label="We Site">www.janesmith.com</td>
+                                            <td data-label="Invoice Amount">$700.00</td>
+                                            <td data-label="Due Amount">$100.00</td>
+                                            <td data-label="Action">
+                                                <div class="icon-container">
+                                                    <a href="#" id="InvoiceopenModal-124" class="InvoiceopenModal"><i class="fa fa-book" title="Ledger Book"></i> </a>
+                                                    <a href="#" id="Ledgerprint-123" class="Ledgerprint"><i class="fa fa-print" title="Print"></i></a>
+                                                    <a href="../editclients.html" id="edit-123" class="Ladgeredit"><i class="fa fa-edit" title="Edit"></i></a>
+                                                    <a href="#" id="delete-123" class="Ladgerdelete"><i class="fa fa-trash" title="Delete"></i></a>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td data-label="S.No">3</td>
+                                            <td data-label="Customer Name">John Doe</td>
+                                            <td data-label="State">California</td>
+                                            <td data-label="Moile No">+1234567890</td>
+                                            <td data-label="GST No">GST123456</td>
+                                            <td data-label="We Site">www.johndoe.com</td>
+                                            <td data-label="Invoice Amount">$500.00</td>
+                                            <td data-label="Due Amount">$50.00</td>
+                                            <td data-label="Action">
+                                                <div class="icon-container">
+                                                    <a href="#" id="InvoiceopenModal-124" class="InvoiceopenModal"><i class="fa fa-book" title="Ledger Book"></i> </a>
+                                                    <a href="#" id="Ledgerprint-123" class="Ledgerprint"><i class="fa fa-print" title="Print"></i></a>
+                                                    <a href="../editclients.html" id="edit-123" class="Ladgeredit"><i class="fa fa-edit" title="Edit"></i></a>
+                                                    <a href="#" id="delete-123" class="Ladgerdelete"><i class="fa fa-trash" title="Delete"></i></a>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td data-label="S.No">4</td>
+                                            <td data-label="Customer Name">Jane Smith</td>
+                                            <td data-label="State">Texas</td>
+                                            <td data-label="Moile No">+1234567891</td>
+                                            <td data-label="GST No">GST123457</td>
+                                            <td data-label="We Site">www.janesmith.com</td>
+                                            <td data-label="Invoice Amount">$700.00</td>
+                                            <td data-label="Due Amount">$100.00</td>
+                                            <td data-label="Action">
+                                                <div class="icon-container">
+                                                    <a href="#" id="InvoiceopenModal-124" class="InvoiceopenModal"><i class="fa fa-book" title="Ledger Book"></i> </a>
+                                                    <a href="#" id="Ledgerprint-123" class="Ledgerprint"><i class="fa fa-print" title="Print"></i></a>
+                                                    <a href="../editclients.html" id="edit-123" class="Ladgeredit"><i class="fa fa-edit" title="Edit"></i></a>
+                                                    <a href="#" id="delete-123" class="Ladgerdelete"><i class="fa fa-trash" title="Delete"></i></a>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td data-label="S.No">5</td>
+                                            <td data-label="Customer Name">John Doe</td>
+                                            <td data-label="State">California</td>
+                                            <td data-label="Moile No">+1234567890</td>
+                                            <td data-label="GST No">GST123456</td>
+                                            <td data-label="We Site">www.johndoe.com</td>
+                                            <td data-label="Invoice Amount">$500.00</td>
+                                            <td data-label="Due Amount">$50.00</td>
+                                            <td data-label="Action">
+                                                <div class="icon-container">
+                                                    <a href="#" id="InvoiceopenModal-124" class="InvoiceopenModal"><i class="fa fa-book" title="Ledger Book"></i> </a>
+                                                    <a href="#" id="Ledgerprint-123" class="Ledgerprint"><i class="fa fa-print" title="Print"></i></a>
+                                                    <a href="../editclients.html" id="edit-123" class="Ladgeredit"><i class="fa fa-edit" title="Edit"></i></a>
+                                                    <a href="#" id="delete-123" class="Ladgerdelete"><i class="fa fa-trash" title="Delete"></i></a>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td data-label="S.No">6</td>
+                                            <td data-label="Customer Name">Jane Smith</td>
+                                            <td data-label="State">Texas</td>
+                                            <td data-label="Moile No">+1234567891</td>
+                                            <td data-label="GST No">GST123457</td>
+                                            <td data-label="We Site">www.janesmith.com</td>
+                                            <td data-label="Invoice Amount">$700.00</td>
+                                            <td data-label="Due Amount">$100.00</td>
+                                            <td data-label="Action">
+                                                <div class="icon-container">
+                                                    <a href="#" id="InvoiceopenModal-124" class="InvoiceopenModal"><i class="fa fa-book" title="Ledger Book"></i> </a>
+                                                    <a href="#" id="Ledgerprint-123" class="Ledgerprint"><i class="fa fa-print" title="Print"></i></a>
+                                                    <a href="../editclients.html" id="edit-123" class="Ladgeredit"><i class="fa fa-edit" title="Edit"></i></a>
+                                                    <a href="#" id="delete-123" class="Ladgerdelete"><i class="fa fa-trash" title="Delete"></i></a>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td data-label="S.No">7</td>
+                                            <td data-label="Customer Name">John Doe</td>
+                                            <td data-label="State">California</td>
+                                            <td data-label="Moile No">+1234567890</td>
+                                            <td data-label="GST No">GST123456</td>
+                                            <td data-label="We Site">www.johndoe.com</td>
+                                            <td data-label="Invoice Amount">$500.00</td>
+                                            <td data-label="Due Amount">$50.00</td>
+                                            <td data-label="Action">
+                                                <div class="icon-container">
+                                                    <a href="#" id="InvoiceopenModal-124" class="InvoiceopenModal"><i class="fa fa-book" title="Ledger Book"></i> </a>
+                                                    <a href="#" id="Ledgerprint-123" class="Ledgerprint"><i class="fa fa-print" title="Print"></i></a>
+                                                    <a href="../editclients.html" id="edit-123" class="Ladgeredit"><i class="fa fa-edit" title="Edit"></i></a>
+                                                    <a href="#" id="delete-123" class="Ladgerdelete"><i class="fa fa-trash" title="Delete"></i></a>
+                                                </div>
+                                            </td>
+                                        </tr>
+
+                                        <tr>
+                                            <td data-label="S.No">2</td>
+                                            <td data-label="Customer Name">Jane Smith</td>
+                                            <td data-label="State">Texas</td>
+                                            <td data-label="Moile No">+1234567891</td>
+                                            <td data-label="GST No">GST123457</td>
+                                            <td data-label="We Site">www.janesmith.com</td>
+                                            <td data-label="Invoice Amount">$700.00</td>
+                                            <td data-label="Due Amount">$100.00</td>
+                                            <td data-label="Action">
+                                                <div class="icon-container">
+                                                    <a href="#" id="InvoiceopenModal-124" class="InvoiceopenModal"><i class="fa fa-book" title="Ledger Book"></i> </a>
+                                                    <a href="#" id="Ledgerprint-123" class="Ledgerprint"><i class="fa fa-print" title="Print"></i></a>
+                                                    <a href="../editclients.html" id="edit-123" class="Ladgeredit"><i class="fa fa-edit" title="Edit"></i></a>
+                                                    <a href="#" id="delete-123" class="Ladgerdelete"><i class="fa fa-trash" title="Delete"></i></a>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td data-label="S.No">3</td>
+                                            <td data-label="Customer Name">John Doe</td>
+                                            <td data-label="State">California</td>
+                                            <td data-label="Moile No">+1234567890</td>
+                                            <td data-label="GST No">GST123456</td>
+                                            <td data-label="We Site">www.johndoe.com</td>
+                                            <td data-label="Invoice Amount">$500.00</td>
+                                            <td data-label="Due Amount">$50.00</td>
+                                            <td data-label="Action">
+                                                <div class="icon-container">
+                                                    <a href="#" id="InvoiceopenModal-124" class="InvoiceopenModal"><i class="fa fa-book" title="Ledger Book"></i> </a>
+                                                    <a href="#" id="Ledgerprint-123" class="Ledgerprint"><i class="fa fa-print" title="Print"></i></a>
+                                                    <a href="../editclients.html" id="edit-123" class="Ladgeredit"><i class="fa fa-edit" title="Edit"></i></a>
+                                                    <a href="#" id="delete-123" class="Ladgerdelete"><i class="fa fa-trash" title="Delete"></i></a>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td data-label="S.No">4</td>
+                                            <td data-label="Customer Name">Jane Smith</td>
+                                            <td data-label="State">Texas</td>
+                                            <td data-label="Moile No">+1234567891</td>
+                                            <td data-label="GST No">GST123457</td>
+                                            <td data-label="We Site">www.janesmith.com</td>
+                                            <td data-label="Invoice Amount">$700.00</td>
+                                            <td data-label="Due Amount">$100.00</td>
+                                            <td data-label="Action">
+                                                <div class="icon-container">
+                                                    <a href="#" id="InvoiceopenModal-124" class="InvoiceopenModal"><i class="fa fa-book" title="Ledger Book"></i> </a>
+                                                    <a href="#" id="Ledgerprint-123" class="Ledgerprint"><i class="fa fa-print" title="Print"></i></a>
+                                                    <a href="../editclients.html" id="edit-123" class="Ladgeredit"><i class="fa fa-edit" title="Edit"></i></a>
+                                                    <a href="#" id="delete-123" class="Ladgerdelete"><i class="fa fa-trash" title="Delete"></i></a>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td data-label="S.No">5</td>
+                                            <td data-label="Customer Name">John Doe</td>
+                                            <td data-label="State">California</td>
+                                            <td data-label="Moile No">+1234567890</td>
+                                            <td data-label="GST No">GST123456</td>
+                                            <td data-label="We Site">www.johndoe.com</td>
+                                            <td data-label="Invoice Amount">$500.00</td>
+                                            <td data-label="Due Amount">$50.00</td>
+                                            <td data-label="Action">
+                                                <div class="icon-container">
+                                                    <a href="#" id="InvoiceopenModal-124" class="InvoiceopenModal"><i class="fa fa-book" title="Ledger Book"></i> </a>
+                                                    <a href="#" id="Ledgerprint-123" class="Ledgerprint"><i class="fa fa-print" title="Print"></i></a>
+                                                    <a href="../editclients.html" id="edit-123" class="Ladgeredit"><i class="fa fa-edit" title="Edit"></i></a>
+                                                    <a href="#" id="delete-123" class="Ladgerdelete"><i class="fa fa-trash" title="Delete"></i></a>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td data-label="S.No">6</td>
+                                            <td data-label="Customer Name">Jane Smith</td>
+                                            <td data-label="State">Texas</td>
+                                            <td data-label="Moile No">+1234567891</td>
+                                            <td data-label="GST No">GST123457</td>
+                                            <td data-label="We Site">www.janesmith.com</td>
+                                            <td data-label="Invoice Amount">$700.00</td>
+                                            <td data-label="Due Amount">$100.00</td>
+                                            <td data-label="Action">
+                                                <div class="icon-container">
+                                                    <a href="#" id="InvoiceopenModal-124" class="InvoiceopenModal"><i class="fa fa-book" title="Ledger Book"></i> </a>
+                                                    <a href="#" id="Ledgerprint-123" class="Ledgerprint"><i class="fa fa-print" title="Print"></i></a>
+                                                    <a href="../editclients.html" id="edit-123" class="Ladgeredit"><i class="fa fa-edit" title="Edit"></i></a>
+                                                    <a href="#" id="delete-123" class="Ladgerdelete"><i class="fa fa-trash" title="Delete"></i></a>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td data-label="S.No">7</td>
+                                            <td data-label="Customer Name">John Doe</td>
+                                            <td data-label="State">California</td>
+                                            <td data-label="Moile No">+1234567890</td>
+                                            <td data-label="GST No">GST123456</td>
+                                            <td data-label="We Site">www.johndoe.com</td>
+                                            <td data-label="Invoice Amount">$500.00</td>
+                                            <td data-label="Due Amount">$50.00</td>
+                                            <td data-label="Action">
+                                                <div class="icon-container">
+                                                    <a href="#" id="InvoiceopenModal-124" class="InvoiceopenModal"><i class="fa fa-book" title="Ledger Book"></i> </a>
+                                                    <a href="#" id="Ledgerprint-123" class="Ledgerprint"><i class="fa fa-print" title="Print"></i></a>
+                                                    <a href="../editclients.html" id="edit-123" class="Ladgeredit"><i class="fa fa-edit" title="Edit"></i></a>
+                                                    <a href="#" id="delete-123" class="Ladgerdelete"><i class="fa fa-trash" title="Delete"></i></a>
+                                                </div>
+                                            </td>
+                                        </tr>
+
+                                        <tr>
+                                            <td data-label="S.No">2</td>
+                                            <td data-label="Customer Name">Jane Smith</td>
+                                            <td data-label="State">Texas</td>
+                                            <td data-label="Moile No">+1234567891</td>
+                                            <td data-label="GST No">GST123457</td>
+                                            <td data-label="We Site">www.janesmith.com</td>
+                                            <td data-label="Invoice Amount">$700.00</td>
+                                            <td data-label="Due Amount">$100.00</td>
+                                            <td data-label="Action">
+                                                <div class="icon-container">
+                                                    <a href="#" id="InvoiceopenModal-124" class="InvoiceopenModal"><i class="fa fa-book" title="Ledger Book"></i> </a>
+                                                    <a href="#" id="Ledgerprint-123" class="Ledgerprint"><i class="fa fa-print" title="Print"></i></a>
+                                                    <a href="../editclients.html" id="edit-123" class="Ladgeredit"><i class="fa fa-edit" title="Edit"></i></a>
+                                                    <a href="#" id="delete-123" class="Ladgerdelete"><i class="fa fa-trash" title="Delete"></i></a>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td data-label="S.No">3</td>
+                                            <td data-label="Customer Name">John Doe</td>
+                                            <td data-label="State">California</td>
+                                            <td data-label="Moile No">+1234567890</td>
+                                            <td data-label="GST No">GST123456</td>
+                                            <td data-label="We Site">www.johndoe.com</td>
+                                            <td data-label="Invoice Amount">$500.00</td>
+                                            <td data-label="Due Amount">$50.00</td>
+                                            <td data-label="Action">
+                                                <div class="icon-container">
+                                                    <a href="#" id="InvoiceopenModal-124" class="InvoiceopenModal"><i class="fa fa-book" title="Ledger Book"></i> </a>
+                                                    <a href="#" id="Ledgerprint-123" class="Ledgerprint"><i class="fa fa-print" title="Print"></i></a>
+                                                    <a href="../editclients.html" id="edit-123"><i class="fa fa-edit" title="Edit"></i></a>
+                                                    <a href="#" id="delete-123"><i class="fa fa-trash" title="Delete"></i></a>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td data-label="S.No">4</td>
+                                            <td data-label="Customer Name">Jane Smith</td>
+                                            <td data-label="State">Texas</td>
+                                            <td data-label="Moile No">+1234567891</td>
+                                            <td data-label="GST No">GST123457</td>
+                                            <td data-label="We Site">www.janesmith.com</td>
+                                            <td data-label="Invoice Amount">$700.00</td>
+                                            <td data-label="Due Amount">$100.00</td>
+                                            <td data-label="Action">
+                                                <div class="icon-container">
+                                                    <a href="#" id="InvoiceopenModal-124" class="InvoiceopenModal"><i class="fa fa-book" title="Ledger Book"></i> </a>
+                                                    <a href="#" id="Ledgerprint-123" class="Ledgerprint"><i class="fa fa-print" title="Print"></i></a>
+                                                    <a href="../editclients.html" id="edit-123" class="Ladgeredit"><i class="fa fa-edit" title="Edit"></i></a>
+                                                    <a href="#" id="delete-123" class="Ladgerdelete"><i class="fa fa-trash" title="Delete"></i></a>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td data-label="S.No">5</td>
+                                            <td data-label="Customer Name">John Doe</td>
+                                            <td data-label="State">California</td>
+                                            <td data-label="Moile No">+1234567890</td>
+                                            <td data-label="GST No">GST123456</td>
+                                            <td data-label="We Site">www.johndoe.com</td>
+                                            <td data-label="Invoice Amount">$500.00</td>
+                                            <td data-label="Due Amount">$50.00</td>
+                                            <td data-label="Action">
+                                                <div class="icon-container">
+                                                    <a href="#" id="InvoiceopenModal-124" class="InvoiceopenModal"><i class="fa fa-book" title="Ledger Book"></i> </a>
+                                                    <a href="#" id="Ledgerprint-123" class="Ledgerprint"><i class="fa fa-print" title="Print"></i></a>
+                                                    <a href="../editclients.html" id="edit-123" class="Ladgeredit"><i class="fa fa-edit" title="Edit"></i></a>
+                                                    <a href="#" id="delete-123" class="Ladgerdelete"><i class="fa fa-trash" title="Delete"></i></a>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td data-label="S.No">6</td>
+                                            <td data-label="Customer Name">Jane Smith</td>
+                                            <td data-label="State">Texas</td>
+                                            <td data-label="Moile No">+1234567891</td>
+                                            <td data-label="GST No">GST123457</td>
+                                            <td data-label="We Site">www.janesmith.com</td>
+                                            <td data-label="Invoice Amount">$700.00</td>
+                                            <td data-label="Due Amount">$100.00</td>
+                                            <td data-label="Action">
+                                                <div class="icon-container">
+                                                    <a href="#" id="InvoiceopenModal-124" class="InvoiceopenModal"><i class="fa fa-book" title="Ledger Book"></i> </a>
+                                                    <a href="#" id="Ledgerprint-123" class="Ledgerprint"><i class="fa fa-print" title="Print"></i></a>
+                                                    <a href="../editclients.html" id="edit-123" class="Ladgeredit"><i class="fa fa-edit" title="Edit"></i></a>
+                                                    <a href="#" id="delete-123" class="Ladgerdelete"><i class="fa fa-trash" title="Delete"></i></a>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td data-label="S.No">7</td>
+                                            <td data-label="Customer Name">John Doe</td>
+                                            <td data-label="State">California</td>
+                                            <td data-label="Moile No">+1234567890</td>
+                                            <td data-label="GST No">GST123456</td>
+                                            <td data-label="We Site">www.johndoe.com</td>
+                                            <td data-label="Invoice Amount">$500.00</td>
+                                            <td data-label="Due Amount">$50.00</td>
+                                            <td data-label="Action">
+                                                <div class="icon-container">
+                                                    <a href="#" id="InvoiceopenModal-124" class="InvoiceopenModal"><i class="fa fa-book" title="Ledger Book"></i> </a>
+                                                    <a href="#" id="Ledgerprint-123" class="Ledgerprint"><i class="fa fa-print" title="Print"></i></a>
+                                                    <a href="../editclients.html" id="edit-123" class="Ladgeredit"><i class="fa fa-edit" title="Edit"></i></a>
+                                                    <a href="#" id="delete-123" class="Ladgerdelete"><i class="fa fa-trash" title="Delete"></i></a>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td data-label="S.No">2</td>
+                                            <td data-label="Customer Name">Jane Smith</td>
+                                            <td data-label="State">Texas</td>
+                                            <td data-label="Moile No">+1234567891</td>
+                                            <td data-label="GST No">GST123457</td>
+                                            <td data-label="We Site">www.janesmith.com</td>
+                                            <td data-label="Invoice Amount">$700.00</td>
+                                            <td data-label="Due Amount">$100.00</td>
+                                            <td data-label="Action">
+                                                <div class="icon-container">
+                                                    <a href="#" id="InvoiceopenModal-124" class="InvoiceopenModal"><i class="fa fa-book" title="Ledger Book"></i> </a>
+                                                    <a href="#" id="Ledgerprint-123" class="Ledgerprint"><i class="fa fa-print" title="Print"></i></a>
+                                                    <a href="../editclients.html" id="edit-123" class="Ladgeredit"><i class="fa fa-edit" title="Edit"></i></a>
+                                                    <a href="#" id="delete-123" class="Ladgerdelete"><i class="fa fa-trash" title="Delete"></i></a>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td data-label="S.No">3</td>
+                                            <td data-label="Customer Name">John Doe</td>
+                                            <td data-label="State">California</td>
+                                            <td data-label="Moile No">+1234567890</td>
+                                            <td data-label="GST No">GST123456</td>
+                                            <td data-label="We Site">www.johndoe.com</td>
+                                            <td data-label="Invoice Amount">$500.00</td>
+                                            <td data-label="Due Amount">$50.00</td>
+                                            <td data-label="Action">
+                                                <div class="icon-container">
+                                                    <a href="#" id="InvoiceopenModal-124" class="InvoiceopenModal"><i class="fa fa-book" title="Ledger Book"></i> </a>
+                                                    <a href="#" id="Ledgerprint-123" class="Ledgerprint"><i class="fa fa-print" title="Print"></i></a>
+                                                    <a href="../editclients.html" id="edit-123" class="Ladgeredit"><i class="fa fa-edit" title="Edit"></i></a>
+                                                    <a href="#" id="delete-123" class="Ladgerdelete"><i class="fa fa-trash" title="Delete"></i></a>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td data-label="S.No">4</td>
+                                            <td data-label="Customer Name">Jane Smith</td>
+                                            <td data-label="State">Texas</td>
+                                            <td data-label="Moile No">+1234567891</td>
+                                            <td data-label="GST No">GST123457</td>
+                                            <td data-label="We Site">www.janesmith.com</td>
+                                            <td data-label="Invoice Amount">$700.00</td>
+                                            <td data-label="Due Amount">$100.00</td>
+                                            <td data-label="Action">
+                                                <div class="icon-container">
+                                                    <a href="#" id="InvoiceopenModal-124" class="InvoiceopenModal"><i class="fa fa-book" title="Ledger Book"></i> </a>
+                                                    <a href="#" id="Ledgerprint-123" class="Ledgerprint"><i class="fa fa-print" title="Print"></i></a>
+                                                    <a href="../editclients.html" id="edit-123" class="Ladgeredit"><i class="fa fa-edit" title="Edit"></i></a>
+                                                    <a href="#" id="delete-123" class="Ladgerdelete"><i class="fa fa-trash" title="Delete"></i></a>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td data-label="S.No">5</td>
+                                            <td data-label="Customer Name">John Doe</td>
+                                            <td data-label="State">California</td>
+                                            <td data-label="Moile No">+1234567890</td>
+                                            <td data-label="GST No">GST123456</td>
+                                            <td data-label="We Site">www.johndoe.com</td>
+                                            <td data-label="Invoice Amount">$500.00</td>
+                                            <td data-label="Due Amount">$50.00</td>
+                                            <td data-label="Action">
+                                                <div class="icon-container">
+                                                    <a href="#" id="InvoiceopenModal-124" class="InvoiceopenModal"><i class="fa fa-book" title="Ledger Book"></i> </a>
+                                                    <a href="#" id="Ledgerprint-123" class="Ledgerprint"><i class="fa fa-print" title="Print"></i></a>
+                                                    <a href="../editclients.html" id="edit-123" class="Ladgeredit"><i class="fa fa-edit" title="Edit"></i></a>
+                                                    <a href="#" id="delete-123" class="Ladgerdelete"><i class="fa fa-trash" title="Delete"></i></a>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td data-label="S.No">6</td>
+                                            <td data-label="Customer Name">Jane Smith</td>
+                                            <td data-label="State">Texas</td>
+                                            <td data-label="Moile No">+1234567891</td>
+                                            <td data-label="GST No">GST123457</td>
+                                            <td data-label="We Site">www.janesmith.com</td>
+                                            <td data-label="Invoice Amount">$700.00</td>
+                                            <td data-label="Due Amount">$100.00</td>
+                                            <td data-label="Action">
+                                                <div class="icon-container">
+                                                    <a href="#" id="InvoiceopenModal-124" class="InvoiceopenModal"><i class="fa fa-book" title="Ledger Book"></i> </a>
+                                                    <a href="#" id="Ledgerprint-123" class="Ledgerprint"><i class="fa fa-print" title="Print"></i></a>
+                                                    <a href="../editclients.html" id="edit-123" class="Ladgeredit"><i class="fa fa-edit" title="Edit"></i></a>
+                                                    <a href="#" id="delete-123" class="Ladgerdelete"><i class="fa fa-trash" title="Delete"></i></a>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td data-label="S.No">7</td>
+                                            <td data-label="Customer Name">John Doe</td>
+                                            <td data-label="State">California</td>
+                                            <td data-label="Moile No">+1234567890</td>
+                                            <td data-label="GST No">GST123456</td>
+                                            <td data-label="We Site">www.johndoe.com</td>
+                                            <td data-label="Invoice Amount">$500.00</td>
+                                            <td data-label="Due Amount">$50.00</td>
+                                            <td data-label="Action">
+                                                <div class="icon-container">
+                                                    <a href="#" id="InvoiceopenModal-124" class="InvoiceopenModal"><i class="fa fa-book" title="Ledger Book"></i> </a>
+                                                    <a href="#" id="Ledgerprint-123" class="Ledgerprint"><i class="fa fa-print" title="Print"></i></a>
+                                                    <a href="../editclients.html" id="edit-123" class="Ladgeredit"><i class="fa fa-edit" title="Edit"></i></a>
+                                                    <a href="#" id="delete-123" class="Ladgerdelete"><i class="fa fa-trash" title="Delete"></i></a>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+
+                                <div class="pagination-container">
+                                    <div id="pagination"></div>
+                                </div>
+
+                                <script>
+                                    $(document).ready(function () {
+                                        let itemsPerPage = 10;
+                                        let $tableRows = $("#tbleffect tbody tr");
+
+                                        function showPage(page) {
+                                            let start = (page - 1) * itemsPerPage;
+                                            let end = start + itemsPerPage;
+                                            $tableRows.hide().slice(start, end).show();
+                                        }
+
+                                        $("#pagination").pagination({
+                                            items: $tableRows.length,
+                                            itemsOnPage: itemsPerPage,
+                                            cssStyle: "light-theme",
+                                            onPageClick: function (pageNumber) {
+                                                showPage(pageNumber);
+                                            }
+                                        });
+
+                                        showPage(1);
+
+                                        $(".filter-input").on("keyup", function () {
+                                            let columnIndex = $(this).data("column");
+                                            let filterValue = $(this).val().toLowerCase();
+
+                                            $tableRows.each(function () {
+                                                let cellText = $(this).find("td").eq(columnIndex).text().toLowerCase();
+                                                $(this).toggle(cellText.includes(filterValue));
+                                            });
+
+                                            $("#pagination").pagination("updateItems", $("#tbleffect tbody tr:visible").length);
+                                            showPage(1);
+                                        });
+
+                                        $("th").click(function () {
+                                            let columnIndex = $(this).data("column");
+                                            let rows = $tableRows.get();
+                                            let isAscending = $(this).hasClass("sorted-asc");
+
+                                            rows.sort((a, b) => {
+                                                let valA = $(a).find("td").eq(columnIndex).text().toLowerCase();
+                                                let valB = $(b).find("td").eq(columnIndex).text().toLowerCase();
+                                                return isAscending ? valA.localeCompare(valB, undefined, { numeric: true }) : valB.localeCompare(valA, undefined, { numeric: true });
+                                            });
+
+                                            $(this).toggleClass("sorted-asc", !isAscending).toggleClass("sorted-desc", isAscending);
+                                            $(this).siblings().removeClass("sorted-asc sorted-desc");
+
+                                            $.each(rows, (i, row) => $("#tbleffect tbody").append(row));
+                                            showPage(1);
+                                        });
+                                    });
+                                </script>
+
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div>
+
+            </form>
+
+        </div>
+
+
+
+    </div>
+
+
+    <footer class="footer">
+        <div class="footer-left">
+            <p>Powered By inRGB Solutions | Version : 1.1</p>
+            <p>&copy; 2025 All Rights Reserved</p>
+        </div>
+        <div class="footer-right">
+            <div class="social-icons">
+                <i class="fab fa-facebook"></i>
+                <i class="fab fa-youtube"></i>
+                <i class="fab fa-instagram"></i>
+            </div>
+            <div class="payment-icons">
+                <i class="fab fa-cc-visa"></i>
+                <i class="fab fa-cc-mastercard"></i>
+                <i class="fab fa-cc-paypal"></i>
+            </div>
+        </div>
+    </footer>
+
+
+    <script>
+        const countries = [
+            "United States", "United Kingdom", "Canada", "Australia", "Germany",
+            "France", "Italy", "India", "Japan", "China", "Mexico", "Brazil",
+            "Russia", "South Korea", "Spain", "Netherlands", "Sweden", "Switzerland"
+        ];
+
+        const input = document.getElementById("autocompleteInput");
+        const list = document.getElementById("autocompleteList");
+
+        function updateList(filterValue = "") {
+            list.innerHTML = "";
+
+            let matches = [];
+            if (filterValue) {
+                matches = countries.filter(country => country.toLowerCase().includes(filterValue.toLowerCase())).slice(0, 5);
+            }
+
+            matches.forEach(match => {
+                const item = document.createElement("li");
+                item.classList.add("dropdown-item");
+                item.textContent = match;
+                item.onclick = function () {
+                    input.value = match;
+                    list.classList.remove("show");
+                };
+                list.appendChild(item);
+            });
+
+            if (matches.length > 0) {
+                list.classList.add("show");
+            } else {
+                list.classList.remove("show");
+            }
+        }
+
+        input.addEventListener("input", function () {
+            updateList(this.value);
+        });
+
+        input.addEventListener("click", function () {
+            // The list won't show on first click if there is no input yet
+            list.classList.remove("show");
+        });
+
+        document.addEventListener("click", function (e) {
+            if (!input.contains(e.target) && !list.contains(e.target)) {
+                list.classList.remove("show");
+            }
+        });
+    </script>
+
+
+</body>
+
+</html>

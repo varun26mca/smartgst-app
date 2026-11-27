@@ -1,0 +1,895 @@
+﻿/* =========================================================
+   BREAKPOINT: max-width 767.98px  (mobile — account/profile page)
+========================================================= */
+@media (max-width: 767.98px) {
+
+    .row.gx-3 > [class*="col-"].no-padding-right {
+        padding-right: var(--bs-gutter-x, 0.75rem);
+    }
+
+    .row.gx-3 > [class*="col-"] {
+        padding-left: var(--bs-gutter-x, 0.75rem);
+        padding-right: var(--bs-gutter-x, 0.75rem);
+    }
+
+    .form-label,
+    
+    label {
+        text-align: left;
+        display: block;
+        width: 100%;
+        margin-bottom: 6px;
+        font-size: 13px;
+    }
+
+    /* Tabs: 2-column grid, no wrap issues */
+    .acp-tabs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        flex-wrap: unset;
+        overflow-x: unset;
+        margin-bottom: 16px;
+    }
+
+    .acp-tab-btn {
+        flex: unset;
+        width: 100%;
+        justify-content: center;
+        border-radius: 6px;
+        border-bottom: 1px solid #e4e6e9;
+        padding: 10px 6px;
+        font-size: 12.5px;
+        text-align: center;
+    }
+
+        .acp-tab-btn:nth-child(3) {
+            grid-column: 1 / -1;
+        }
+
+    /* Logo actions: stack to prevent overflow/cutoff */
+    .logo-actions {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        gap: 8px;
+    }
+
+
+    .acp-profile-img-col {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        margin-bottom: 16px;
+    }
+
+    .logo-preview {
+        margin: 0 auto 12px;
+    }
+
+    .acp-profile-layout {
+        align-items: stretch;
+    }
+
+    .acp-profile-fields-col {
+        justify-content: flex-start;
+    }
+
+    /* Save / Cancel buttons: equal width */
+    .acp-actions {
+        flex-direction: row;
+        justify-content: flex-start;
+        gap: 12px;
+        margin-top: 20px;
+    }
+
+        .acp-actions .btn,
+        .btn-cancel,
+        .btn-save {
+            background-color: #FF1232;
+            border: none;
+            padding: 5px 10px;
+            font-size: 15px;
+            border-radius: 8px;
+            color: white;
+            margin-bottom: 10px;
+            margin-top: 10px;
+        }
+           
+
+            .card-body {
+        padding: 16px;
+    }
+
+    .form-control {
+        padding: 10px 12px;
+        font-size: 14px;
+    }
+
+    .logo-section-title {
+        font-size: 12px;
+        margin-bottom: 14px;
+    }
+
+    /* Account dropdown: widen and keep fully on-screen */
+    .top-submenu {
+        width: 180px;
+        left: auto;
+        right: 0;
+    }
+}
+
+/* =========================================================
+   BREAKPOINT: max-width 767.98px  (mobile — Add Product form)
+   2-column grid for Product Code through Discount % (the left
+   column of #complaintForm on addproduct.html). The three
+   .row.gx-3 wrappers inside that column are flattened with
+   display:contents so all 8 fields flow into one 2-col grid,
+   pairing sequentially: Product Code+HSN, Serial+Unit Price,
+   GST+Stock Qty, Product Name+Discount %. Product Description
+   stays full width below, spanning both columns.
+========================================================= */
+@media (max-width: 767.98px) {
+
+    #complaintForm .row.mt-4.gx-4.gy-3 > .col-md-6.col-12:first-child {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr;
+        column-gap: 12px;
+        row-gap: 10px;
+    }
+
+        #complaintForm .row.mt-4.gx-4.gy-3 > .col-md-6.col-12:first-child > .row.gx-3 {
+            display: contents;
+        }
+
+        #complaintForm .row.mt-4.gx-4.gy-3 > .col-md-6.col-12:first-child .row.gx-3 > [class*="col-"] {
+            width: 100% !important;
+            max-width: 100% !important;
+            flex: unset !important;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+            margin-bottom: 0 !important;
+        }
+
+            #complaintForm .row.mt-4.gx-4.gy-3 > .col-md-6.col-12:first-child .row.gx-3 > [class*="col-"] .form-control,
+            #complaintForm .row.mt-4.gx-4.gy-3 > .col-md-6.col-12:first-child .row.gx-3 > [class*="col-"] .dropdown {
+                max-width: 100%;
+            }
+
+        /* Product Description spans both columns, stays full width */
+        #complaintForm .row.mt-4.gx-4.gy-3 > .col-md-6.col-12:first-child > .mb-3 {
+            grid-column: 1 / -1;
+        }
+}
+
+/* =========================================================
+   BREAKPOINT: max-width 767.98px  (mobile — Add Product form)
+   Make the GST % select box match the same width/height/padding
+   as its sibling text inputs (e.g. Serial Number, Unit Price) in
+   the 2-column grid above. The select was rendering narrower than
+   the input because the .dropdown wrapper around #gst wasn't
+   stretching to fill its grid cell, and the native <select>
+   ignores width/height rules on some mobile browsers unless
+   appearance is reset first.
+   ================================================================= */
+@media (max-width: 767.98px) {
+
+    #complaintForm .row.mt-4.gx-4.gy-3 > .col-md-6.col-12:first-child .row.gx-3 > [class*="col-"] .dropdown {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    #complaintForm .row.mt-4.gx-4.gy-3 > .col-md-6.col-12:first-child #gst.form-control {
+        width: 100%;
+        box-sizing: border-box;
+        height: 38px;
+        padding: 6px 28px 6px 12px; /* right padding clears the chevron icon */
+        font-size: 10pt;
+        /* reset native select rendering so height/padding actually apply */
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+        background-image: none;
+        line-height: normal;
+    }
+
+    #complaintForm .row.mt-4.gx-4.gy-3 > .col-md-6.col-12:first-child .dropdown .fa-chevron-down {
+        right: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 12px;
+        color: #495057;
+    }
+}
+
+/* =========================================================
+   BREAKPOINT: max-width 380px  (very small phones)
+========================================================= */
+@media (max-width: 380px) {
+    .acp-tab-btn {
+        padding: 9px 6px;
+        font-size: 12px;
+    }
+
+    .acp-actions .btn,
+    .btn-cancel,
+    .btn-save {
+        max-width: 130px;
+        font-size: 13px;
+        padding: 9px 0;
+    }
+}
+
+/* =========================================================
+   BREAKPOINT: max-width 768px  (site-wide layout — invoice/dashboard)
+========================================================= */
+@media (max-width: 768px) {
+
+    #tbltaxeffect {
+        display: none;
+    }
+
+    .invoice-summary {
+        text-align: center;
+        margin: 5px auto;
+        padding: 5px;
+    }
+
+    .invoice-row {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .invoice-label, .invoice-value {
+        text-align: center;
+        font-size: 12px;
+    }
+
+    .col-12 {
+        padding: 0px;
+    }
+
+    .add-cart-group {
+        padding: 10px;
+        margin-bottom: 5px;
+    }
+
+    .add-cart-group-prodcode {
+        width: 100% !important;
+    }
+
+    .add-cart-group-50 {
+        width: 50% !important;
+    }
+
+    #txtproductcode {
+        width: 100% !important;
+    }
+
+    #txtunitprice, #txtqty {
+        width: 100% !important;
+    }
+
+    .chzn-select, .classname {
+        width: 100% !important;
+    }
+
+    #ProductAjaxPanel {
+        display: block;
+    }
+
+        #ProductAjaxPanel > div {
+            width: 100%;
+            margin-bottom: 10px;
+        }
+
+    .custom-form-group label {
+        font-size: 12px;
+    }
+
+    .custom-form-group select,
+    .custom-form-group input {
+        font-size: 14px;
+        padding: 12px;
+    }
+
+    .table-title {
+        text-align: center;
+        color: #000000;
+        font-size: 10pt;
+        font-weight: bold;
+    }
+
+    .invoiceaddnewcusmodel-row-mb-3 {
+        padding: 0px !important;
+    }
+
+    .hyperlink {
+        color: black;
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 11px;
+        cursor: pointer;
+    }
+
+    .custom-excel-btn {
+        background-color: #198754;
+        border: none;
+        padding: 5px 10px;
+        font-size: 10px;
+        font-weight: bold;
+        border-radius: 8px;
+        color: white;
+        margin-bottom: 10px;
+    }
+
+    .custom-creditinvocie-btn {
+        background-color: #0a75c7;
+        border: none;
+        padding: 5px 10px;
+        font-size: 12px;
+        border-radius: 8px;
+        color: white;
+        margin-bottom: 10px;
+    }
+
+        .custom-creditinvocie-btn:hover {
+            background-color: #015392;
+            transform: scale(1.05);
+            color: white;
+        }
+
+        .custom-creditinvocie-btn i {
+            margin-right: 8px;
+        }
+
+    .no-padding-right {
+        padding-right: 0px !important;
+        padding-left: 0px !important;
+    }
+
+ 
+
+    .col {
+        width: 50%;
+    }
+
+    .dashboard-card h4 {
+        font-size: 15px !important;
+        font-weight: bold;
+    }
+
+    .icon-container {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+    }
+
+        .icon-container a img {
+            transition: box-shadow 0.3s ease;
+        }
+
+            .icon-container a img:hover {
+                box-shadow: 0 0 8px rgba(0, 123, 255, 0.8);
+                border-radius: 5px;
+            }
+
+    .dashboard-card h6 {
+        font-size: 10px !important;
+        margin-bottom: 2px;
+    }
+
+    .icon-box {
+        font-size: 18px !important;
+        padding: 0px !important;
+    }
+
+    #tbldashboardgstcomliance {
+        display: none;
+    }
+
+    .social-icons i,
+    .payment-icons i {
+        font-size: 14px !important;
+        cursor: pointer;
+        text-align: center;
+        align-items: center;
+    }
+
+    .footer {
+        flex-direction: column;
+        text-align: center !important;
+    }
+
+    .footer-left, .footer-right {
+        text-align: center !important;
+        margin-bottom: 12px;
+    }
+
+    .social-icons {
+        text-align: center !important;
+    }
+
+    .footer-right .content-wrapper {
+        align-items: center;
+    }
+
+    .grand-total {
+        background-color: #CCCCCC !important;
+        font-weight: bold;
+    }
+
+    .badge {
+        padding: 5px 10px;
+        border-radius: 5px;
+        font-size: 7pt !important;
+    }
+
+    #tbleffect table th {
+        padding: 2px !important;
+        font-size: 8pt;
+    }
+
+    #tbleffect table td {
+        padding: 2px !important;
+        font-size: 9pt;
+    }
+
+    h2.dashboard-title {
+        font-size: 15px;
+        font-weight: bold;
+        padding-top: 10px;
+        margin-bottom: 10px;
+    }
+
+    h5.dashboard-title {
+        font-size: 11px;
+        font-weight: bold;
+        background-color: #4c4c4c;
+        padding: 5px 10px;
+        color: white;
+        text-align: center;
+        border-radius: 10px;
+    }
+
+    h6.dashboard-title,
+    h7.dashboard-title {
+        font-size: 15px;
+        font-weight: bold;
+    }
+
+    /* =====================================================================
+       NOTE — MOBILE NAV OWNERSHIP:
+       This file previously duplicated the mobile off-canvas nav rules
+       (.mainnav, .mainnav.active, .mainnav ul, .mainnav ul li a,
+       .submenu, .submenu .submenu) here at the 768px breakpoint, using an
+       OLDER drawer system: left:-450px, #383838 background, z-index:1050,
+       and submenus keyed off an ".active" class.
+
+       css/sidebar.css now owns ALL of this — a NEWER system: left:-280px,
+       250px width, z-index:1200/1210, sidebar-backdrop, collapse button,
+       and submenus keyed off an ".open" class (toggled by dashboard.js).
+
+       Because both files targeted the exact same selectors at the exact
+       same breakpoint, the page was getting a mix of old + new rules
+       depending on load order/specificity — wrong drawer width/background,
+       and submenus that sometimes wouldn't open because dashboard.js
+       toggles ".open" while this file's rules only responded to
+       ".active". Those duplicate rules have been REMOVED from this file.
+       Do not re-add .mainnav / .submenu mobile rules here — edit
+       css/sidebar.css instead so there is only one definition.
+       ===================================================================== */
+
+    .menu-toggle {
+        position: fixed;
+        top: 12px;
+        left: 15px;
+        z-index: 3000;
+        background: rgba(0, 0, 0, 0.7);
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        cursor: pointer;
+        font-size: 16px;
+        color: white;
+        padding: 10px;
+        text-align: center;
+        border: none;
+    }
+
+
+    header {
+        flex-direction: row;
+        flex-wrap: nowrap;
+        align-items: center;
+        justify-content: space-between;
+        height: auto;
+        text-align: left;
+        padding: 8px 12px 8px 55px; /* left padding clears the fixed hamburger button so the logo doesn't sit behind it */
+    }
+
+    /* Logo: was clipped/overlapped by the hamburger button because the
+       HTML width="200" attribute forced it wider than the mobile header
+       could show. width:auto + max-width lets it scale down to its full,
+       un-clipped shape at the smaller mobile height, and centering it in
+       the remaining header space (after the hamburger and profile/FY
+       area) keeps it clear of both. */
+    .header-left {
+        flex: 1;
+        width: auto;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+        .header-left img {
+            height: 40px;
+            width: auto;
+            max-width: 100%;
+            margin: 0;
+        }
+
+    header h1 {
+        font-size: 18px;
+    }
+
+    .logout, select {
+        font-size: 14px;
+    }
+
+    /* Financial Year selector + round profile icon: sit inline, top-right,
+       directly beside the logo (same row — mobile only; see the
+       min-width:768px rule in styles.css that hides this on desktop). */
+    .header-right {
+        width: auto;
+        margin-left: auto;
+        align-items: center;
+        text-align: right;
+        flex-direction: row;
+        justify-content: flex-end;
+        flex-wrap: nowrap;
+        gap: 8px;
+        margin-top: 0;
+    }
+
+        .header-right .row {
+            justify-content: flex-end;
+        }
+
+    .header-fy-inline {
+        font-size: 10.5px;
+        gap: 4px;
+    }
+
+        .header-fy-inline label {
+            font-size: 10.5px;
+            white-space: nowrap;
+        }
+
+        .header-fy-inline select {
+            font-size: 10.5px;
+            padding: 3px 5px;
+        }
+
+    .header-icon-btn {
+        width: 28px;
+        height: 28px;
+        font-size: 35px;
+        padding: 2px;
+        margin-bottom: 50%;
+    }
+
+    /* Keep the dropdown fully on-screen under the icon instead of
+       overflowing past the right edge of a narrow viewport */
+    .header-profile-menu {
+        left: auto;
+        right: 0;
+        width: 175px;
+    }
+}
+
+/* =========================================================
+   Very small phones — shrink the Financial Year label further so
+   it doesn't crowd the logo/profile icon on the same row.
+========================================================= */
+@media (max-width: 360px) {
+    .header-fy-inline label {
+        display: none;
+    }
+}
+
+/* =========================================================
+   BREAKPOINT: max-width 992px  (tablets — dashboard/nav)
+========================================================= */
+@media (max-width: 992px) {
+
+    .table-title {
+        text-align: center;
+        color: #000000;
+        font-size: 11pt;
+        font-weight: bold;
+    }
+
+    .invoiceaddnewcusmodel-row-mb-3 {
+        padding: 0px !important;
+    }
+
+    .form-label {
+        font-size: 8pt;
+    }
+
+    .hyperlink {
+        color: black;
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 8pt;
+        cursor: pointer;
+    }
+
+    .invoicerightcol-md-4col-12mb-3 {
+        padding: 0px !important;
+    }
+
+    .logout-item {
+        background-color: white !important;
+        color: black !important;
+    }
+
+        .logout-item:hover {
+            background-color: #cc0000 !important;
+        }
+
+    .top-submenu li a i {
+        padding-right: 0px;
+        font-size: 13px;
+        color: #333;
+        width: 16px;
+        text-align: center;
+    }
+
+    /* NOTE: sidebar-nav-link font-size/padding for .mainnav ul li a is
+       now owned by css/sidebar.css (13.5px !important) — removed the
+       duplicate 13px/7px-8px rule that used to live here to avoid a
+       second conflicting source for the same selector. */
+
+    .top-menu {
+        display: flex;
+        justify-content: flex-end;
+        background: #ffffff;
+        position: relative;
+        border-bottom: solid 1px #ffffff;
+        align-items: center;
+        text-align: center;
+        padding: 2px;
+        font-size: 13px;
+    }
+
+
+
+    /* Account dropdown: widen + keep on-screen on tablets too */
+    .top-submenu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        right: 0;
+        left: auto;
+        background: #ffffff;
+        list-style: none;
+        width: 180px;
+        box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.2);
+        padding: 5px;
+        margin: 0;
+        overflow: visible;
+    }
+
+        .top-submenu li a {
+            color: #000000;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 11px;
+            text-align: left;
+            padding: 2px 0px;
+        }
+
+    .row {
+        width: 100% !important;
+        margin: 0 !important;
+        padding-bottom: 15px;
+    }
+
+    .col {
+        width: 50%;
+        padding-bottom: 0px !important;
+        margin-bottom: -7px;
+    }
+
+    .dashboard-card h4 {
+        font-size: 15px !important;
+        font-weight: bold;
+    }
+
+    .dashboard-card h6 {
+        font-size: 8px !important;
+        margin-bottom: 2px;
+    }
+
+    .icon-box {
+        font-size: 14px !important;
+        padding: 0px !important;
+    }
+
+    #tbldashboardgstcomliance {
+        display: none;
+    }
+
+    .social-icons i,
+    .payment-icons i {
+        font-size: 14px !important;
+        cursor: pointer;
+        text-align: center;
+        align-items: center;
+    }
+
+    .footer {
+        flex-direction: column;
+        text-align: center !important;
+        display: none;
+    }
+
+    .footer-left, .footer-right {
+        text-align: center !important;
+        margin-bottom: 12px;
+    }
+
+    .social-icons {
+        text-align: center !important;
+    }
+
+    .footer-right .content-wrapper {
+        align-items: center;
+    }
+
+    #tbleffect table, #tbleffect thead, #tbleffect tbody,
+    #tbleffect th, #tbleffect td, #tbleffect tr {
+        display: block;
+    }
+
+    #tbleffect thead {
+        display: none;
+    }
+
+    #tbleffect tr {
+        margin-bottom: 10px;
+        border: 2px solid white;
+        padding: 10px;
+        background: #DDDDDD;
+        font-size: 9pt;
+        padding-left: 10px;
+    }
+
+    #tbleffect td {
+        border: none;
+        display: flex;
+        justify-content: space-between;
+        padding: 2px;
+        font-size: 9pt;
+        padding-left: 10px;
+    }
+
+        #tbleffect td::before {
+            content: attr(data-label);
+            font-weight: bold;
+            text-transform: capitalize;
+        }
+
+    #tbleffect tr:nth-child(odd) {
+        background-color: #f2f2f2;
+        border-radius: 10px;
+    }
+
+    #tbleffect tr:nth-child(even) {
+        background-color: rgb(0 0 0 / 2%);
+        border-radius: 10px;
+    }
+
+    #tbleffect tr:hover {
+        background-color: #00AEEF !important;
+        color: white;
+    }
+
+    .grand-total {
+        background-color: #CCCCCC !important;
+        font-weight: bold;
+    }
+
+    .badge {
+        padding: 5px 10px;
+        border-radius: 5px;
+        font-size: 7pt !important;
+    }
+
+    #tbleffect table th {
+        padding: 2px !important;
+        font-size: 8pt;
+    }
+
+    #tbleffect table td {
+        padding: 2px !important;
+        font-size: 9pt;
+    }
+
+    h2.dashboard-title {
+        font-size: 15px;
+        font-weight: bold;
+        padding-top: 10px;
+        margin-bottom: 10px;
+    }
+
+    h5.dashboard-title {
+        font-size: 11px;
+        font-weight: bold;
+        background-color: #0dcaf0;
+        padding: 5px 10px;
+        color: white;
+        text-align: center;
+        border-radius: 10px;
+    }
+
+    h6.dashboard-title,
+    h7.dashboard-title {
+        font-size: 15px;
+        font-weight: bold;
+    }
+
+    header {
+        flex-direction: row;
+        flex-wrap: nowrap;
+        align-items: center;
+        justify-content: space-between;
+        height: auto;
+        text-align: left;
+        padding: 12px 20px;
+    }
+
+    .header-left {
+        width: auto;
+        justify-content: flex-start;
+    }
+
+        .header-left img {
+            height: 40px;
+            width: auto;
+            max-width: 100%;
+            margin-left: 50px;
+        }
+
+    header h1 {
+        font-size: 18px;
+    }
+
+    .logout, select {
+        font-size: 14px;
+    }
+
+
+    .header-right {
+        width: auto;
+        margin-left: auto;
+        align-items: center;
+        text-align: right;
+        flex-direction: row;
+        justify-content: flex-end;
+        flex-wrap: nowrap;
+    }
+
+        .header-right .row {
+            justify-content: flex-end;
+        }
+}

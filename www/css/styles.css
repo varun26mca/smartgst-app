@@ -1,0 +1,3448 @@
+﻿@import url("gloaltablestyles.css");
+@import url("responsive.css");
+@import url("datepicker.css");
+@import url("popupmodel.css");
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.input-group {
+    flex-wrap: nowrap !important;
+}
+
+    .input-group > input.form-control,
+    .input-group > .form-control {
+        width: 1% !important;
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+    }
+
+    .input-group > .input-group-text {
+        flex: 0 0 auto !important;
+        white-space: nowrap !important;
+    }
+
+.bg-primary {
+    background-color: rgb(1 49 114) !important;
+}
+
+.btn-primary {
+    margin-top: 10px !important;
+    margin-bottom: 4px !important;
+    height: 35px;
+    font-size: 12px;
+}
+
+.bg-danger {
+    background-color: rgb(226 66 82) !important;
+}
+
+.bg-success {
+    background-color: rgb(2 61 34) !important;
+}
+
+.header-left img {
+    margin: 10px 0;
+    display: block;
+}
+
+.add-cart-button-group {
+    font-family: Arial, sans-serif;
+    margin-bottom: 12px;
+    border-radius: 10px;
+}
+
+.invoice-summary {
+    margin: 20px auto;
+    padding: 15px;
+}
+
+.invoice-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 9px;
+}
+
+.invoice-label {
+    font-family: Verdana, sans-serif;
+    font-size: 12pt;
+    font-weight: 700;
+    text-align: right;
+    flex: 1;
+}
+
+.invoice-value {
+    font-family: Verdana, sans-serif;
+    font-size: 12pt;
+    font-weight: 700;
+    text-align: right;
+    flex: 1;
+}
+
+.red-text {
+    color: red;
+    font-size: 20pt;
+}
+
+.total .invoice-label {
+    font-size: 20pt;
+}
+
+.total .invoice-value {
+    font-size: 20pt;
+}
+
+.product-box {
+    font-family: Arial, sans-serif;
+    background-color: #2626262b;
+    border-radius: 10px;
+    display: flex;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+    margin-top: 10px;
+}
+
+.button-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.add-cart-group {
+    font-family: Arial, sans-serif;
+    margin-bottom: 12px;
+    border-radius: 10px;
+    padding: 15px;
+}
+
+    .add-cart-group label {
+        font-size: 14px;
+        font-weight: bold;
+        color: #333;
+        display: block;
+        margin-bottom: 8px;
+    }
+
+    .add-cart-group select,
+    .add-cart-group input {
+        width: 100%;
+        padding: 8px;
+        font-size: 14px;
+        border: 1px solid #cccccc6b;
+        border-radius: 5px;
+        box-sizing: border-box;
+    }
+
+        .add-cart-group input:focus,
+        .add-cart-group select:focus {
+            border-color: #007bff;
+            outline: none;
+        }
+
+        .add-cart-group input::placeholder {
+            color: #aaa;
+        }
+
+.product-box .add-cart-group:last-child {
+    text-align: center;
+}
+
+.btn-add:hover {
+    background-color: #0056b3;
+}
+
+.btn-add {
+    background-color: #0000ad;
+    color: white;
+    padding: 8px 15px;
+    border: none;
+    cursor: pointer;
+    font-size: 10pt;
+    border-radius: 5px;
+    margin-left: 2.4%; /* Right-align */
+    align-self: flex-end;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.finalbtn-add {
+    background-color: #0000ad;
+    color: white;
+    padding: 8px 15px;
+    border: none;
+    cursor: pointer;
+    font-size: 9pt;
+    border-radius: 5px;
+    margin-left: auto; /* Right-align */
+    align-self: flex-end;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.final1btn-add {
+    background-color: #0000ad;
+    color: white;
+    padding: 8px 15px;
+    border: none;
+    cursor: pointer;
+    font-size: 10pt;
+    border-radius: 5px;
+    margin-left: 1.2%; /* Right-align */
+    align-self: flex-end;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+#txtproductcode {
+    width: 400px;
+}
+
+#txtunitprice {
+    width: 140px;
+}
+
+#txtqty {
+    width: 120px;
+}
+
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 10px;
+}
+
+.custom-addcart-width {
+    width: 70%;
+}
+
+.mb-3 {
+    margin-bottom: 2px !important;
+}
+
+.custom-label {
+    font-family: 'Arial', sans-serif;
+    font-size: 12px;
+    font-weight: bold;
+    color: #333;
+}
+
+.prod-code-col {
+    flex: 0 0 30%; /* 30% width */
+    max-width: 30%;
+}
+
+.flex-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px; /* Spacing between fields */
+}
+
+.flex-item {
+    flex: 1; /* Distribute remaining space equally */
+    min-width: 120px; /* Prevents shrinking too much on small screens */
+}
+
+.addcart-buy-details {
+    font-family: Arial, sans-serif;
+    margin-bottom: 12px;
+    background-color: #fafafa;
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 10px;
+}
+
+.addinvocie-buy-details {
+    font-family: Arial, sans-serif;
+    margin-bottom: 12px;
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 20px;
+}
+
+    .addinvocie-buy-details h3 {
+        font-size: 12pt;
+        color: #00457b;
+        text-align: left;
+        font-weight: bold;
+        margin: 0px;
+    }
+
+    .addinvocie-buy-details p {
+        font-size: 10pt;
+        color: #00457b;
+        text-align: left;
+        margin: 0px;
+    }
+
+.invoicerightcol-md-4col-12mb-3 {
+    padding: 5px !important;
+}
+
+.hyperlink {
+    color: black;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+    .hyperlink:hover {
+        color: #0a75c7;
+    }
+
+.tox .tox-toolbar .tox-toolbar-button {
+    font-size: 9px;
+}
+
+.custom-stockadjustment-btn {
+    background-color: #f44336;
+    border: none;
+    padding: 3px 7px;
+    font-size: 10px;
+    border-radius: 8px;
+    color: white;
+}
+
+    .custom-stockadjustment-btn:hover {
+        background-color: white;
+        transform: scale(1.05);
+        color: black;
+    }
+
+.custom-excel-btn {
+    background-color: #198754;
+    border: none;
+    padding: 5px 10px;
+    font-size: 14px;
+    border-radius: 8px;
+    color: white;
+}
+
+    .custom-excel-btn:hover {
+        background-color: #218838;
+        transform: scale(1.05);
+        color: white;
+    }
+
+    .custom-excel-btn i {
+        margin-right: 8px;
+    }
+
+.btn-success {
+    background-color: #0000ad;
+    border: none;
+    padding: 5px 10px;
+    font-size: 15px;
+    border-radius: 8px;
+    color: white;
+    margin-bottom: 10px;
+    margin-top: 10px;
+}
+
+/* ---- Cancel button ---- */
+.btn-cancel {
+    background-color: #ff1232;
+    border: none;
+    padding: 5px 10px;
+    font-size: 15px;
+    border-radius: 8px;
+    color: white;
+    margin-bottom: 10px;
+    margin-top: 10px;
+}
+
+.custom-creditinvocie-btn {
+    background-color: #0000ad;
+    border: none;
+    padding: 5px 10px;
+    font-size: 14px;
+    border-radius: 8px;
+    color: white;
+}
+
+    .custom-creditinvocie-btn:hover {
+        background-color: #015392;
+        transform: scale(1.05);
+        color: white;
+    }
+
+    .custom-creditinvocie-btn i {
+        margin-right: 8px;
+    }
+
+.dashboard-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    color: white;
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    z-index: 1; /* Lower than submenu */
+}
+
+    .dashboard-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .dashboard-card h6 {
+        font-size: 16px;
+        margin-bottom: 2px;
+    }
+
+    .dashboard-card h4 {
+        font-size: 20px;
+        font-weight: bold;
+    }
+
+.bg-icon {
+    position: absolute;
+    right: -20px;
+    bottom: -20px;
+    font-size: 140px;
+    color: rgba(255, 255, 255, 0.2);
+    transform: rotate(-14deg);
+}
+
+.icon-container {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+}
+
+    .icon-container a {
+        text-decoration: none;
+        color: #333;
+        font-size: 15px;
+        border-radius: 5px;
+        transition: all 0.3s ease;
+    }
+
+        .icon-container a i {
+            transition: transform 0.2s ease-in-out;
+        }
+
+        .icon-container a:hover i {
+            transform: scale(1.2);
+        }
+
+    /* Specific Icon Colors */
+    .icon-container .InvoiceopenModal {
+        color: #ff9800;
+    }
+
+    .icon-container .Ledgerprint {
+        color: #4caf50;
+    }
+
+    .icon-container .Ladgeredit {
+        color: #2196f3;
+    }
+
+    .icon-container .Ladgerdelete {
+        color: #f44336;
+    }
+
+#autocompleteList .dropdown-item {
+    font-size: 13px;
+}
+
+.autocomplete-dropdown {
+    position: absolute;
+    z-index: 1000;
+    background: white;
+    width: 100%;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    max-height: 200px;
+    overflow-y: auto;
+    font-size: 13px;
+}
+
+.autocomplete-item {
+    padding: 5px;
+    cursor: pointer;
+    font-size: 10pt;
+}
+
+    .autocomplete-item:hover {
+        background-color: #f8f9fa;
+    }
+
+.no-results {
+    padding: 8px;
+    color: #999;
+    background: #f8f9fa;
+    text-align: center;
+}
+
+.input-group .fa-caret-down {
+    cursor: pointer;
+}
+
+/* Custom Scrollbar Styling */
+.autocomplete-dropdown::-webkit-scrollbar {
+    width: 8px;
+}
+
+.dropdown-results {
+    position: absolute;
+    z-index: 1000;
+    background: white;
+    width: 100%;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    max-height: 200px;
+    overflow-y: auto;
+    display: none;
+}
+
+/* Custom Dropdown Styling */
+.custom-dropdown {
+    background: #f0f0f0;
+    border: 1px solid #1e1e1e;
+    border-radius: 10px;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.pagination {
+    text-align: center;
+    margin-top: 20px;
+}
+
+    .pagination ul {
+        list-style-type: none;
+        padding: 0;
+        display: inline-flex;
+        gap: 10px;
+    }
+
+    .pagination li {
+        display: inline-block;
+    }
+
+.page-link {
+    display: block;
+    padding: 10px 15px;
+    color: #007bff;
+    text-decoration: none;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+    .page-link:hover {
+        background-color: #f0f0f0;
+        color: #0056b3;
+    }
+
+.page-item.disabled .page-link {
+    color: #ccc;
+    pointer-events: none;
+}
+
+.page-item.active .page-link {
+    background-color: #007bff;
+    color: white;
+}
+
+.pagination-container {
+    margin-top: 20px;
+    text-align: center;
+}
+
+input.filter-input {
+    width: 90%;
+    padding: 5px;
+    margin: 5px 0;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+.sort-icon {
+    margin-left: 5px;
+    color: #888;
+}
+
+th.sorted-asc .sort-icon,
+th.sorted-desc .sort-icon {
+    color: black;
+}
+
+.ledger-icons i {
+    cursor: pointer;
+    margin: 0 5px;
+    font-size: 1.2em;
+    color: #0B1E59;
+}
+
+    .ledger-icons i:hover {
+        color: #0B1E59;
+    }
+
+.card {
+    margin-bottom: 0px;
+    border: 0px solid #b0b0b01c;
+}
+
+.no-padding-right {
+    padding-left: 0px !important;
+}
+
+::placeholder {
+    color: #6c757d;
+    opacity: .5;
+}
+
+.form-label {
+    font-size: 9pt;
+    margin-bottom: 2px;
+}
+
+.form-control {
+    font-size: 10pt !important;
+    background-color: #fffefe;
+}
+
+    .form-control:focus {
+        border-color: #007bff;
+        box-shadow: 0 0 0 0.2rem rgba(38, 143, 255, 0.25);
+        outline: none;
+    }
+
+input.form-control:focus,
+textarea.form-control:focus,
+select.form-control:focus {
+    border-color: #28a745;
+    box-shadow: 0 0 0 0.2rem rgba(40, 167, 69, 0.25);
+}
+
+.form-control-addcart {
+    font-size: 10pt !important;
+    background-color: white !important;
+    color: black !important;
+    -webkit-appearance: none;
+}
+
+    .form-control-addcart select {
+        font-size: 10pt !important;
+        background-color: white !important;
+        color: black !important;
+        -webkit-appearance: none;
+    }
+
+    .form-control-addcart::placeholder {
+        color: black;
+        font-size: 13px;
+    }
+
+/* Ensure the custom Font Awesome arrow is positioned correctly */
+.dropdown {
+    position: relative;
+}
+
+    .dropdown .fa-chevron-down {
+        position: absolute;
+        right: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        pointer-events: none;
+    }
+
+.modal-backdrop.show {
+    display: none !important;
+}
+
+.table-container {
+    width: 100%;
+    border-collapse: collapse;
+    border-spacing: 0;
+    background-color: #fff;
+    overflow-x: auto;
+}
+
+.grand-total {
+    background-color: #CCCCCC !important;
+    font-weight: bold;
+}
+
+#salesChart {
+    width: 100% !important;
+    height: 205px !important;
+}
+
+h2.dashboard-title {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.dashboard-page h5.dashboard-title {
+    font-size: 12px;
+    font-weight: bold;
+    margin: 0;
+    padding-top: 20px;
+}
+
+h5.dashboard-title {
+    font-size: 12px;
+    font-weight: bold;
+    margin: 0px;
+}
+
+h6.dashboard-title {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+h7.dashboard-title {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.table td, .table th {
+    padding: 5px !important;
+    font-size: 10pt;
+}
+
+.menu-toggle {
+    display: none;
+    background: #444;
+    color: white;
+    padding: 10px;
+    text-align: center;
+    cursor: pointer;
+    border: none;
+    font-size: 18px;
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 1000;
+}
+
+.mainnav {
+    background: #1e1e1e;
+    display: flex;
+    justify-content: flex-start;
+    border-bottom: solid 1px #ffffff;
+}
+
+    .mainnav ul {
+        list-style: none;
+        display: flex;
+        padding: 0;
+        margin: 0;
+    }
+
+        .mainnav ul li {
+            position: relative;
+            border-left: solid 1px #ffffff;
+        }
+
+            .mainnav ul li a {
+                color: white;
+                text-decoration: none;
+                font-size: 13px;
+                display: block;
+                padding: 7px 10px;
+            }
+
+            .mainnav ul li:hover, .mainnav ul li:hover > a {
+                background: #666;
+            }
+
+                .mainnav ul li:hover > .submenu,
+                .mainnav ul li.active > .submenu {
+                    display: block;
+                }
+
+                .mainnav ul li:hover > .submenu {
+                    display: block !important;
+                }
+
+.submenu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: #555;
+    list-style: none;
+    padding: 0;
+    z-index: 1000;
+    width: 200px;
+}
+
+/* .top-submenu: consolidated into ONE rule (final winning values kept) */
+.submenu,
+.top-submenu {
+    display: none !important;
+}
+
+.top-submenu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: -102px;
+    width: 200px;
+    z-index: 1000;
+    background-color: #ffffff;
+    list-style: none;
+    box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.2);
+    padding: 5px;
+    margin: 0;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    width: 98%;
+    margin: 0 auto;
+    font-family: Verdana, Geneva, Tahoma, sans-serifd;
+}
+
+.container {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 10px;
+    background-color: #ffffff;
+}
+
+    .container h2 {
+        text-align: left;
+        font-size: 20px;
+        font-weight: bold;
+        color: #333;
+        padding-left: 15px;
+        padding-top: 15px;
+        padding-bottom: 15px;
+    }
+
+.row {
+    width: 100% !important;
+    margin: 0 !important;
+}
+
+.hover_row {
+    background-color: #00AEEF;
+}
+
+/* Target only the Logout item */
+.logout-item {
+    background-color: #ff4d4d !important;
+    color: white !important;
+}
+
+    .logout-item:hover {
+        background-color: #cc0000 !important;
+    }
+
+.top-menu-item:hover .top-submenu {
+    display: block !important;
+}
+
+.top-submenu li a i {
+    padding-right: 20px;
+    font-size: 13px;
+    color: #333;
+    width: 16px;
+    text-align: center;
+}
+
+.top-submenu li a:hover i {
+    color: #007bff;
+}
+
+.column {
+    flex: 1;
+    min-width: 300px;
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.chart-container {
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+}
+
+.top-row {
+    width: 100%;
+    height: 60px;
+    background-color: #f0f0f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: bold;
+    border-bottom: 2px solid gray;
+}
+
+header {
+    background: white;
+    border-bottom: solid 1px #ccc;
+    color: black;
+    padding: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    z-index: 1100; /* stays above .mainnav (1050) and .overlay (999) when the mobile menu is expanded */
+}
+
+.header-right h1,
+.header-right a {
+    color: black;
+}
+
+.logout {
+    background: #ff4444;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+    .logout:hover {
+        background: #cc0000;
+    }
+
+/* Financial Year selector + profile icon sit inline, top-right, beside the logo */
+.header-left {
+    width: auto;
+    display: flex;
+    align-items: center;
+}
+
+.header-right {
+    width: auto;
+    margin-left: auto;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: nowrap;
+    gap: 15px;
+    text-align: right;
+    position: relative;
+}
+
+    .header-right .row {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 0;
+    }
+
+/* Overlay for full-screen background */
+.overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, .50);
+    /* above the white <header> (1100); only My Account (.top-menu-item) and the sidebar (.mainnav, see sidebar.css) stay bright */
+    z-index: 1150;
+    pointer-events: none;
+    transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+}
+
+.top-menu-item {
+    position: relative;
+    display: inline-block;
+}
+
+.top-submenu li {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+    .top-submenu li a {
+        color: #000000;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        text-align: left;
+        padding: 5px 10px;
+    }
+
+    .top-submenu li:nth-child(2) {
+        margin-bottom: 10px;
+    }
+
+    .top-submenu li:nth-child(5) {
+        margin-bottom: 15px;
+    }
+
+    .top-submenu li:hover {
+        background: #d6d6d6;
+    }
+
+.top-menu-item:hover .top-submenu + .overlay {
+    display: block;
+    pointer-events: auto;
+}
+
+.top-menu-item:hover + .overlay {
+    display: block;
+    pointer-events: auto;
+}
+
+.top-menu {
+    display: flex;
+    justify-content: space-between;
+    background: #0a75c7;
+    position: relative;
+    border-bottom: solid 1px #ffffff;
+    align-items: center;
+    text-align: center;
+    padding: 10px;
+    font-size: 13px;
+}
+
+    .top-menu a {
+        color: white;
+        text-decoration: none;
+        font-size: 13px;
+        position: relative;
+        margin-right: 10px;
+        margin-left: 10px;
+    }
+
+/* Financial Year lives only in the header, so hide the duplicate in the blue bar */
+.top-menu-fy {
+    display: none !important;
+}
+
+.top-submenu a {
+    margin: 0;
+}
+
+.submenu li {
+    width: 100%;
+    padding: 0;
+    position: relative;
+}
+
+    .submenu li a {
+        color: white;
+        text-decoration: none;
+        display: block;
+        padding: 10px;
+        white-space: nowrap;
+    }
+
+    .submenu li:hover, .submenu li:hover > a {
+        background: #666;
+    }
+
+.submenu .submenu {
+    position: absolute;
+    left: 100%;
+    top: 0;
+    background: #666;
+    width: 200px;
+    display: none;
+}
+
+.submenu li:hover > .submenu {
+    display: none;
+}
+
+select {
+    background: #444;
+    color: white;
+    border: 1px solid #fff;
+    padding: 8px;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+    select:focus {
+        outline: none;
+        border-color: #ddd;
+    }
+
+header h1 {
+    font-size: 20px;
+}
+
+/* =================================================================
+   HEADER: Financial Year selector + Account/Profile dropdown
+   ================================================================= */
+.header-fy-inline {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+    .header-fy-inline label {
+        margin: 0;
+        font-size: 12px;
+        color: #333;
+        white-space: nowrap;
+    }
+
+    .header-fy-inline select {
+        font-size: 12px;
+        padding: 4px 8px;
+        height: auto;
+    }
+
+.header-profile-wrap {
+    position: relative;
+    display: inline-flex;
+}
+
+/* Header profile icon is hidden on desktop ("My Account" in the blue bar covers it); visible on mobile */
+@media (min-width: 768px) {
+    .header-profile-wrap {
+        display: none !important;
+    }
+}
+
+.header-icon-btn {
+    background: transparent;
+    border: none;
+    color: #22303f;
+    font-size: 24px;
+    line-height: 1;
+    padding: 4px 6px;
+    cursor: pointer;
+}
+
+    .header-icon-btn:hover,
+    .header-icon-btn:focus {
+        color: #0a75c7;
+        outline: none;
+    }
+
+.header-profile-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    margin: 6px 0 0;
+    padding: 6px 0;
+    list-style: none;
+    width: 190px;
+    max-width: calc(100vw - 20px);
+    background: #ffffff;
+    border-radius: 6px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+    z-index: 1100;
+    text-align: left;
+}
+
+    .header-profile-menu.show,
+    .header-profile-wrap:focus-within .header-profile-menu {
+        display: block;
+    }
+
+    .header-profile-menu li a {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 14px;
+        color: #1f2733;
+        text-decoration: none;
+        font-size: 13px;
+        white-space: nowrap;
+    }
+
+        .header-profile-menu li a:hover {
+            background: #f0f2f5;
+            color: #0a75c7;
+        }
+
+main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0px 0px;
+    background: #ffffff;
+    border-left: 3px solid gray;
+    border-right: 3px solid gray;
+}
+
+.modal-dialog {
+    margin-top: 50px !important;
+}
+
+.card-body {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.text-content {
+    text-align: left;
+}
+
+.icon-box {
+    font-size: 35px;
+}
+
+.table-responsive {
+    overflow-x: auto;
+    border-radius: 10px;
+    margin-top: 10px;
+    margin-bottom: 20px;
+}
+
+.table thead th {
+    background: #535353;
+    color: white;
+}
+
+.badge {
+    padding: 4px 5px !important;
+    border-radius: 3px !important;
+    font-size: 8pt !important;
+    margin: 2px;
+}
+
+    .badge.bg-success {
+        background: #28a745;
+    }
+
+    .badge.bg-warning {
+        background: #ffc107;
+    }
+
+    .badge.bg-danger {
+        background: #dc3545;
+    }
+
+.grid-box {
+    padding: 20px;
+    text-align: center;
+    color: white;
+    border: 1px solid #fff;
+}
+
+@keyframes slideIn {
+    0% {
+        left: -100%;
+        opacity: 0;
+    }
+
+    100% {
+        left: 0;
+        opacity: 1;
+    }
+}
+
+.mainnav.active {
+    animation: slideIn 0.5s ease-in-out;
+}
+
+.center-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 50px;
+}
+
+/* Modal styles */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1100 !important;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.4);
+    padding-top: 60px;
+}
+
+.modal-content {
+    background-color: #fff;
+    margin: 5% auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 65%;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+    position: relative;
+}
+
+.modal-invoice {
+    width: 100%;
+    max-width: 100%;
+    padding: 5px;
+}
+
+.close-btn {
+    color: #aaa;
+    font-size: 28px;
+    font-weight: bold;
+    position: absolute;
+    top: 10px;
+    right: 8px;
+    cursor: pointer;
+}
+
+    .close-btn:hover {
+        color: black;
+    }
+
+.alert {
+    display: none;
+}
+
+/* Password field wrapper */
+.password-wrapper {
+    position: relative;
+}
+
+    .password-wrapper input {
+        padding-right: 40px;
+    }
+
+    .password-wrapper .toggle-password {
+        position: absolute;
+        right: 10px;
+        top: 55%;
+        transform: translateY(-50%);
+        cursor: pointer;
+        color: #888;
+    }
+
+        .password-wrapper .toggle-password:hover {
+            color: #000;
+        }
+
+.footer {
+    background-color: #dfdfdf;
+    color: #686868;
+    padding: 5px 15px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.footer-left {
+    flex: 1;
+    text-align: left;
+    padding: 0px !important;
+    font-size: 10pt;
+}
+
+    .footer-left p {
+        margin-bottom: 0px;
+    }
+
+.footer-right {
+    flex: 1;
+    text-align: right;
+}
+
+    .footer-right .content-wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 20px;
+    }
+
+.social-icons, .payment-icons {
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 5px;
+    align-items: center;
+    font-size: 10pt;
+}
+
+    .social-icons i {
+        font-size: 18px;
+        cursor: pointer;
+        padding-left: 3px;
+    }
+
+    .payment-icons i {
+        font-size: 18px;
+    }
+
+    .social-icons i:hover {
+        color: #383838;
+    }
+
+.subpage-button {
+    padding: 1px 5px;
+    background: #DADADA;
+    color: #121211;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.subpage-button-2 {
+    padding: 1px 5px;
+    background: #DADADA;
+    color: #121211;
+    border: none;
+    cursor: pointer;
+    font-size: 10px;
+    margin-bottom: 5px;
+}
+
+.btn.btn-primary-ac {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: #0d6efd;
+    --bs-btn-border-color: #0d6efd;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #0b5ed7;
+    --bs-btn-hover-border-color: #0a58ca;
+    --bs-btn-focus-shadow-rgb: 49, 132, 253;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: #0a58ca;
+    --bs-btn-active-border-color: #0a53be;
+    --bs-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
+    --bs-btn-disabled-color: #000000;
+    --bs-btn-disabled-bg: #0d6efd;
+    --bs-btn-disabled-border-color: #0d6efd;
+    margin-left: 20px;
+}
+
+.powered-by a {
+    color: #686868;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+    .powered-by a:hover {
+        color: #686868;
+        text-decoration: none;
+    }
+
+table.w-100 {
+    border-collapse: collapse;
+    border-spacing: 0;
+    border: none;
+    width: 100%;
+}
+
+    table.w-100 td {
+        border: none;
+    }
+
+/* ---- Mark as fully paid checkbox ---- */
+.checkB {
+    -webkit-appearance: checkbox !important;
+    -moz-appearance: checkbox !important;
+    appearance: checkbox !important;
+    display: inline-block !important;
+    width: 16px !important;
+    height: 16px !important;
+    min-width: 16px;
+    opacity: 1 !important;
+    visibility: visible !important;
+    position: static !important;
+    vertical-align: middle;
+    margin: 0 6px 0 0;
+    cursor: pointer;
+    accent-color: #1a2a5e;
+}
+
+/* =================================================================
+   PAYMENT BOX
+   ================================================================= */
+.payment-box {
+    font-family: Verdana, sans-serif;
+    background-color: lightgray;
+    border-radius: 10px;
+    padding: 15px 20px 20px;
+    margin-top: 10px;
+}
+
+.payment-box-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.payment-box-title {
+    font-size: 9pt;
+    font-weight: 700;
+    margin: 0;
+    color: #1e1e1e;
+}
+
+.payment-fullypaid-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 8pt;
+    font-weight: 700;
+    color: #000;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.payment-fields-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.payment-field {
+    flex: 1 1 160px;
+    min-width: 140px;
+}
+
+.payment-field--wide {
+    flex: 1 1 220px;
+}
+
+.payment-field label {
+    display: block;
+    font-size: 8pt;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: #1e1e1e;
+}
+
+.payment-select {
+    width: 100%;
+    background: #ffffff;
+    color: #1e1e1e;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 13px;
+    cursor: pointer;
+    height: auto;
+    margin: 0;
+}
+
+    .payment-select:focus {
+        outline: none;
+        border-color: #1a2a5e;
+        box-shadow: 0 0 0 2px rgba(26, 42, 94, 0.15);
+    }
+
+.payment-input {
+    font-family: Verdana;
+    font-size: 9pt;
+    width: 100%;
+    min-height: 34px;
+    background-color: #ffffff;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    box-sizing: border-box;
+    padding: 6px 10px;
+    margin: 0;
+}
+
+    .payment-input:focus {
+        outline: none;
+        border-color: #1a2a5e;
+        box-shadow: 0 0 0 2px rgba(26, 42, 94, 0.15);
+    }
+
+    .payment-input[readonly] {
+        background-color: #eeeeee !important;
+        cursor: not-allowed;
+    }
+
+.payment-input--ref {
+    font-size: 10pt;
+}
+
+.payment-field .datepickerpay {
+    border: 1px solid #cccccc !important;
+    border-radius: 6px !important;
+    box-sizing: border-box;
+    padding: 6px 10px;
+    background-color: #ffffff;
+}
+
+    .payment-field .datepickerpay:focus {
+        outline: none;
+        border-color: #1a2a5e !important;
+        box-shadow: 0 0 0 2px rgba(26, 42, 94, 0.15);
+    }
+
+.payment-totals-row {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px 30px;
+    margin-top: 18px;
+}
+
+.payment-balance {
+    font-size: 10pt;
+    font-weight: 700;
+    color: #ff6b6b;
+}
+
+.payment-total {
+    font-size: 10pt;
+    font-weight: 700;
+    color: #333;
+}
+
+#spnTotalAmountDisplay {
+    color: #333333;
+}
+
+#spnBalanceAmountDisplay {
+    color: #ff6b6b;
+}
+
+@media (max-width: 767.98px) {
+    .payment-box-header {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .payment-box-title {
+        font-size: 9pt;
+        line-height: 1.3;
+    }
+
+    .payment-fullypaid-label {
+        justify-self: auto;
+        text-align: left;
+        white-space: nowrap;
+        font-size: 8pt;
+        line-height: 1.3;
+    }
+
+    .payment-fields-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px 10px;
+    }
+
+    .payment-field,
+    .payment-field--wide {
+        flex: unset;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .payment-totals-row {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 14px;
+    }
+
+    .btn-cancel {
+        flex: 1 1 0;
+        max-width: 140px;
+        padding: 10px 0;
+        font-size: 14px;
+        text-align: center;
+    }
+}
+
+@media (max-width: 380px) {
+    .btn-cancel {
+        max-width: 130px;
+        font-size: 13px;
+        padding: 9px 0;
+    }
+}
+
+/* ---- jQuery UI datepicker: keep it above modals/overlays ---- */
+.ui-datepicker {
+    font-family: Verdana, sans-serif;
+    font-size: 9pt;
+    z-index: 99999 !important;
+}
+
+.site-footer {
+    position: relative;
+    z-index: 1;
+}
+
+/* Datepicker calendar popup: keep page content from showing through */
+.datepicker.dropdown-menu1 {
+    z-index: 99999 !important;
+    background-color: #ffffff !important;
+    border: 1px solid #ccc !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25) !important;
+    top: 796px !important;
+}
+
+.datepicker.dropdown-menu table,
+.datepicker.dropdown-menu td,
+.datepicker.dropdown-menu th {
+    background-color: #ffffff !important;
+}
+
+.text-edit-toolbar {
+    display: flex;
+    gap: 4px;
+    border: 1px solid #ccc;
+    border-bottom: none;
+    border-radius: 5px 5px 0 0;
+    padding: 6px;
+    background: #f5f5f5;
+}
+
+.text-edit-btn {
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    padding: 5px 9px;
+    cursor: pointer;
+    font-size: 9pt;
+}
+
+    .text-edit-btn:hover {
+        background: #e6e6e6;
+    }
+
+.additional-description-editor {
+    min-height: 100px;
+    width: 94%;
+    border-radius: 0 0 5px 5px;
+    padding: 10px;
+    overflow-y: auto;
+    margin-left: 25px;
+    margin-top: 10px;
+}
+
+    .additional-description-editor:empty:before {
+        content: attr(data-placeholder);
+        color: #999;
+    }
+
+.signature-toggle-row {
+    margin-top: 16px;
+    padding: 10px 20px 0 20px;
+    text-align: right;
+}
+
+.signature-toggle-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: Verdana, sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #333;
+    cursor: pointer;
+}
+
+    .signature-toggle-label input[type="checkbox"] {
+        width: 15px;
+        height: 15px;
+        cursor: pointer;
+    }
+
+.signature-section {
+    min-height: 140px;
+    padding: 20px;
+    text-align: right;
+    visibility: visible;
+}
+
+    .signature-section .signature-image {
+        max-width: 180px;
+        max-height: 80px;
+        display: inline-block;
+    }
+
+    .signature-section .signature-line {
+        width: 180px;
+        margin-left: auto;
+        margin-top: 4px;
+        padding-top: 4px;
+        border-top: 1px solid #333;
+        font-family: Verdana, sans-serif;
+        font-size: 8pt;
+        color: #555;
+        text-align: center;
+    }
+
+    .signature-section.signature-hidden {
+        visibility: hidden;
+    }
+
+@media print {
+    .signature-toggle-row {
+        display: none;
+    }
+}
+
+/* =================================================================
+   MOBILE TOP-MENU LAYOUT
+   ================================================================= */
+@media (max-width: 767.98px) {
+    .top-menu {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 10px;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        white-space: nowrap;
+        text-align: left;
+    }
+
+    .top-menu-page-title {
+        font-size: 13px;
+        margin: 0;
+        order: 1;
+        flex-shrink: 0;
+        white-space: nowrap;
+    }
+
+    /* Logout and "My Account" are hidden on mobile; the header profile icon covers them */
+    .top-menu-right {
+        display: none !important;
+    }
+
+    #logoutBtn {
+        display: none !important;
+    }
+}
+
+/* =================================================================
+   MOBILE SIDEBAR (nav bar)
+   ================================================================= */
+@media (max-width: 767.98px) {
+    .company-profile {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        width: 100%;
+    }
+
+    .company-logo {
+        margin: 0 auto;
+        display: flex;
+        justify-content: center;
+    }
+
+    .company-name {
+        text-align: center;
+        width: 100%;
+        margin-top: 4px;
+    }
+}
+
+/* Profile / Change Password modals: shown via a `.show` class */
+#profileModal,
+#changePasswordModal {
+    display: none;
+    z-index: 1300 !important;
+}
+
+    #profileModal.show,
+    #changePasswordModal.show {
+        display: block;
+    }
+
+/* SweetAlert2 popups must render ABOVE our modals (z-index 1300) */
+.swal2-container {
+    z-index: 1400 !important;
+}
+
+/* Change Password / Profile popup - mobile view (centered card over a dark backdrop) */
+@media (max-width: 768px) {
+    #profileModal,
+    #changePasswordModal {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.55);
+        justify-content: center;
+        padding: 16px;
+    }
+
+        #profileModal.show,
+        #changePasswordModal.show {
+            display: flex;
+            align-items: center;
+        }
+
+        #profileModal .modal-content,
+        #changePasswordModal .modal-content {
+            width: 100%;
+            max-width: 380px;
+            max-height: 85vh;
+            overflow-y: auto;
+            margin: 0;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+        }
+
+            #profileModal .modal-content h2,
+            #changePasswordModal .modal-content h2 {
+                font-size: 18px;
+                margin-bottom: 14px;
+            }
+
+    .password-wrapper {
+        position: relative;
+    }
+
+        .password-wrapper .toggle-password {
+            position: absolute;
+            right: 12px;
+            top: 38px;
+            cursor: pointer;
+        }
+}
+
+/* Password field live validation (neutral look for valid / invalid) */
+#changePasswordForm .password-wrapper input.form-control {
+    border: 1px solid #ced4da;
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+/* Hide the browser's own password-reveal icon so it doesn't double our eye icon */
+#changePasswordForm .password-wrapper input[type="password"]::-ms-reveal,
+#changePasswordForm .password-wrapper input[type="password"]::-ms-clear {
+    display: none;
+    width: 0;
+    height: 0;
+}
+
+#changePasswordForm .password-wrapper input.form-control:focus {
+    box-shadow: none;
+}
+
+#changePasswordForm .password-wrapper.pw-valid input.form-control {
+    border-color: #ced4da;
+}
+
+    #changePasswordForm .password-wrapper.pw-valid input.form-control:focus {
+        box-shadow: none;
+    }
+
+#changePasswordForm .password-wrapper.pw-valid .toggle-password {
+    color: inherit;
+}
+
+#changePasswordForm .password-wrapper.pw-invalid input.form-control {
+    border-color: #ced4da;
+}
+
+    #changePasswordForm .password-wrapper.pw-invalid input.form-control:focus {
+        box-shadow: none;
+    }
+
+#changePasswordForm .password-wrapper.pw-invalid .toggle-password {
+    color: inherit;
+}
+
+/* Small inline hint text shown under New Password / Confirm Password */
+#changePasswordForm .pw-hint {
+    display: block;
+    font-size: 12px;
+    margin-top: 4px;
+    min-height: 16px;
+}
+
+#changePasswordForm .password-wrapper.pw-valid .pw-hint {
+    color: #6c757d;
+}
+
+#changePasswordForm .password-wrapper.pw-invalid .pw-hint {
+    color: #6c757d;
+}
+
+/* Grey textbox styling to match addemployee's Employee Details card */
+.card .form-control,
+.card select.form-control {
+    background-color: #e9e9e9;
+    border: 1px solid #ced4da;
+    color: #495057;
+}
+
+    .card .form-control::placeholder {
+        color: #8a8a8a;
+    }
+
+    .card .form-control:focus {
+        background-color: #ffffff;
+        border-color: #86b7fe;
+        box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
+    }
+
+/* Uniform textbox sizing */
+.card input.form-control,
+.card select.form-control,
+#companyaddress,
+#deliveryaddress {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 6px 12px;
+    line-height: 1.4;
+    font-size: 0.875rem;
+}
+
+.card input.form-control,
+.card select.form-control {
+    height: 30px;
+}
+
+/* State <select> sizing: strip native appearance so it matches the text inputs */
+.card select.form-control {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    padding-right: 28px;
+    background-image: none;
+    line-height: normal;
+}
+
+.card .dropdown {
+    position: relative;
+}
+
+    .card .dropdown .fa-chevron-down {
+        position: absolute;
+        right: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        pointer-events: none;
+        font-size: 12px;
+        color: #495057;
+    }
+
+.card textarea.form-control {
+    box-sizing: border-box;
+    height: 30px;
+    padding: 6px 12px;
+    font-size: 0.875rem;
+    resize: vertical;
+}
+
+.card textarea.address-text {
+    font-size: 0.8rem;
+}
+
+/* Mobile alignment fix: even spacing on stacked form columns, left-aligned labels */
+@media (max-width: 767.98px) {
+    .row.gx-3 > [class*="col-"].no-padding-right {
+        padding-right: var(--bs-gutter-x, 0.75rem);
+    }
+
+    .row.gx-3 > [class*="col-"] {
+        padding-left: var(--bs-gutter-x, 0.75rem);
+        padding-right: var(--bs-gutter-x, 0.75rem);
+    }
+
+    .form-label,
+    .card-body label {
+        text-align: left;
+        display: block;
+        width: 100%;
+    }
+
+    .card input.form-control,
+    .card select.form-control {
+        max-width: 100%;
+    }
+
+    .card .dropdown {
+        max-width: 100%;
+    }
+
+    #complaintForm .card select.form-control {
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+        padding-right: 24px;
+    }
+}
+
+/* ===== Compact layout: fit the whole form on one page, no scroll ===== */
+.container .row.mt-4 {
+    margin-top: 0.5rem !important;
+}
+
+.card.h-auto {
+    margin-top: -0.5rem !important;
+}
+
+.card-header {
+    padding: 6px 15px !important;
+}
+
+    .card-header .dashboard-title {
+        font-size: 1rem;
+    }
+
+.card .row.mt-4 {
+    margin-top: -1rem !important;
+}
+
+.card .mb-3 {
+    margin-bottom: 0.5rem !important;
+}
+
+.form-label {
+    margin-bottom: 2px;
+    font-size: 0.85rem;
+}
+
+.card textarea.form-control {
+    height: 30px;
+}
+
+.card-body {
+    padding: 10px 15px !important;
+}
+
+/* State dropdown wrapper = full column width, like its sibling fields */
+.card .dropdown {
+    width: 100%;
+}
+
+/* =========================================================
+   Mobile: 2-column grid for Company/Customer Details fields
+   ========================================================= */
+@media (max-width: 767.98px) {
+
+    /* Company / Customer Details header - gradient bar (mobile only) */
+    #complaintForm .card-header.bg-secondary {
+        background: linear-gradient(90deg, #1f6feb 0%, #17b978 100%) !important;
+        border-bottom: none;
+    }
+
+        #complaintForm .card-header.bg-secondary h5.dashboard-title,
+        #complaintForm .card-header.bg-secondary .dashboard-title {
+            background: transparent !important;
+            color: #ffffff !important;
+            font-size: 0.95rem !important;
+            font-weight: 700 !important;
+            text-align: left !important;
+            padding: 0 !important;
+            border-radius: 0 !important;
+            margin: 0 !important;
+        }
+
+    #complaintForm .card-body .row.gx-4.gy-3 {
+        row-gap: 16px;
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+        #complaintForm .card-body .row.gx-4.gy-3 > [class*="col-"] {
+            width: 50%;
+            flex: 0 0 50%;
+            max-width: 50%;
+            padding-left: 22px;
+            padding-right: 10px;
+            box-sizing: border-box;
+        }
+
+            #complaintForm .card-body .row.gx-4.gy-3 > [class*="col-"]:nth-child(odd) {
+                padding-left: 0;
+            }
+
+            #complaintForm .card-body .row.gx-4.gy-3 > [class*="col-"]:nth-child(even) {
+                padding-right: 18px;
+            }
+
+    #complaintForm .card-body label.form-label {
+        font-size: 0.72rem;
+        line-height: 1.2;
+        min-height: 28px;
+        margin-bottom: 4px;
+    }
+
+    #complaintForm .card .form-control,
+    #complaintForm .card select.form-control {
+        max-width: 100%;
+        font-size: 0.72rem;
+        padding: 6px 8px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    #complaintForm .card textarea.form-control,
+    #complaintForm #companyaddress,
+    #complaintForm #deliveryaddress {
+        max-width: 100%;
+        height: 40px;
+        font-size: 0.72rem;
+        padding: 6px 8px;
+        overflow-y: auto;
+        overflow-x: hidden;
+        white-space: normal;
+        resize: none;
+    }
+
+    #complaintForm .card-body .row.gx-4.gy-3 > [class*="col-"] .d-flex.align-items-center.gap-3 {
+        height: auto;
+        flex-wrap: wrap;
+    }
+
+    #complaintForm .card .dropdown {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 767.98px) {
+
+    #complaintForm .row.gx-3 > .col-6.mb-0 {
+        width: 100%;
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+
+        #complaintForm .row.gx-3 > .col-6.mb-0 .input-group {
+            flex-wrap: nowrap;
+        }
+
+    #complaintForm .row.mt-4.gx-4.gy-3.align-items-center > .col-md-8.col-12 {
+        margin-bottom: 24px;
+    }
+
+    /* Invoice meta fields: 2 columns with a visible gap (mobile only) */
+    #complaintForm .row.mt-4.gx-4.gy-3.align-items-center > .col-md-4.col-12 {
+        display: flex;
+        flex-wrap: wrap;
+        column-gap: 16px;
+        row-gap: 12px;
+    }
+
+        #complaintForm .row.mt-4.gx-4.gy-3.align-items-center > .col-md-4.col-12 > .row {
+            display: contents;
+        }
+
+        #complaintForm .row.mt-4.gx-4.gy-3.align-items-center > .col-md-4.col-12 .invoicerightcol-md-4col-12mb-3 {
+            width: calc(50% - 8px);
+            flex: 0 0 calc(50% - 8px);
+            max-width: calc(50% - 8px);
+            min-width: 0;
+            box-sizing: border-box;
+            padding: 0 !important;
+            margin: 0 !important;
+            display: flex;
+            flex-direction: column;
+        }
+
+            #complaintForm .row.mt-4.gx-4.gy-3.align-items-center > .col-md-4.col-12 .invoicerightcol-md-4col-12mb-3 .form-label {
+                font-size: 0.72rem;
+                line-height: 1.2;
+                margin-bottom: 4px;
+                min-height: 18px;
+            }
+
+            #complaintForm .row.mt-4.gx-4.gy-3.align-items-center > .col-md-4.col-12 .invoicerightcol-md-4col-12mb-3 .form-control,
+            #complaintForm .row.mt-4.gx-4.gy-3.align-items-center > .col-md-4.col-12 .invoicerightcol-md-4col-12mb-3 select.form-control {
+                font-size: 0.72rem;
+                padding: 6px 8px;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            #complaintForm .row.mt-4.gx-4.gy-3.align-items-center > .col-md-4.col-12 .invoicerightcol-md-4col-12mb-3 .dropdown {
+                max-width: 100%;
+            }
+
+            #complaintForm .row.mt-4.gx-4.gy-3.align-items-center > .col-md-4.col-12 .invoicerightcol-md-4col-12mb-3 .input-group {
+                max-width: 100%;
+                flex-wrap: nowrap;
+            }
+
+            #complaintForm .row.mt-4.gx-4.gy-3.align-items-center > .col-md-4.col-12 .invoicerightcol-md-4col-12mb-3 .input-group-text {
+                padding: 6px 8px;
+                font-size: 0.72rem;
+            }
+
+            /* Sent SMS / Delivery Address switches: fixed height, vertically centered */
+            #complaintForm .row.mt-4.gx-4.gy-3.align-items-center > .col-md-4.col-12 .invoicerightcol-md-4col-12mb-3 .form-check.form-switch {
+                display: flex;
+                align-items: center;
+                min-height: 24px;
+                margin: 0;
+                padding-left: 2.5em;
+            }
+
+            #complaintForm .row.mt-4.gx-4.gy-3.align-items-center > .col-md-4.col-12 .invoicerightcol-md-4col-12mb-3 .form-check-input[role="switch"] {
+                margin: 0;
+                width: 2.5em;
+                height: 1.25em;
+            }
+}
+
+/* =================================================================
+   MOBILE CARD-HEADER GRADIENT for any .card-header.bg-secondary
+   (e.g. "Search Clients", "Search Credit Note")
+   ================================================================= */
+@media (max-width: 767.98px) {
+    .card-header.bg-secondary {
+        background: linear-gradient(90deg, #1f6feb 0%, #17b978 100%) !important;
+        border-bottom: none;
+    }
+
+        .card-header.bg-secondary h5.dashboard-title,
+        .card-header.bg-secondary .dashboard-title {
+            background: transparent !important;
+            color: #ffffff !important;
+            font-size: 0.95rem !important;
+            font-weight: 700 !important;
+            text-align: left !important;
+            padding: 0 !important;
+            border-radius: 0 !important;
+            margin: 0 !important;
+        }
+}
+
+/* =================================================================
+   MOBILE TABLE-TO-CARD LAYOUT: #tbleffect rows become stacked cards.
+   The bold name on the left of each line comes from the cell's
+   data-label attribute (<td data-label="Customer Name">).
+   ================================================================= */
+@media (max-width: 767.98px) {
+
+    #tbleffect thead {
+        display: none;
+    }
+
+    #tbleffect,
+    #tbleffect tbody,
+    #tbleffect tr,
+    #tbleffect td {
+        display: block;
+        width: 100%;
+    }
+
+        #tbleffect tr {
+            margin-bottom: 15px;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 12px 14px;
+            background: #f5f5f5;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+        }
+
+        #tbleffect td {
+            border: none;
+            padding: 4px 0 !important;
+            text-align: left;
+            font-size: 10pt;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+            #tbleffect td::before {
+                content: attr(data-label);
+                font-weight: bold;
+                color: #333;
+                flex: 0 0 auto;
+                margin-right: 10px;
+            }
+
+            /* Action / More Action cells: no label, icons / button right-aligned */
+            #tbleffect td[data-label="Action"],
+            #tbleffect td[data-label="More Action"] {
+                justify-content: flex-end;
+            }
+
+                #tbleffect td[data-label="Action"]::before,
+                #tbleffect td[data-label="More Action"]::before {
+                    content: "";
+                }
+
+                #tbleffect td[data-label="Action"] .icon-container {
+                    justify-content: flex-end;
+                    width: 100%;
+                }
+
+    .salesdropdown-content {
+        max-width: 200px;
+    }
+}
+
+/* =================================================================
+   STATUS FILTER BUTTONS (All / Pending / Paid / Cancelled / Draft)
+   MOBILE ONLY - all five stay on ONE row; Excel/PDF icons at the right.
+   ================================================================= */
+@media (max-width: 767.98px) {
+
+    .status-actions-row {
+        flex-wrap: wrap;
+        row-gap: 6px;
+    }
+
+    .status-filter-row {
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: center;
+        flex: 1 1 100%;
+        gap: 4px;
+        min-width: 0;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+
+        .status-filter-row::-webkit-scrollbar {
+            display: none;
+        }
+
+        .status-filter-row .finalbtn-add {
+            flex: 1 1 auto;
+            margin: 0 !important;
+            align-self: center;
+            white-space: nowrap;
+            padding: 6px 4px;
+            font-size: 7.5pt;
+            line-height: 1.2;
+            text-align: center;
+        }
+
+            .status-filter-row .finalbtn-add i {
+                margin-right: 3px;
+                font-size: 0.9em;
+            }
+
+            .status-filter-row .finalbtn-add.active {
+                background-color: #FF0000;
+            }
+
+    .export-icons-row {
+        margin-left: auto;
+        white-space: nowrap;
+    }
+
+        .export-icons-row .fa-2x {
+            font-size: 1.5em;
+        }
+}
+
+/* =================================================================
+   SEARCH CARD - MOBILE ONLY (max-width: 767.98px)
+
+       | Customer Name | Invoice ID |
+       | Start Date    | End Date   |
+       |        [   Search   ]      |
+
+   The card becomes a 2-column grid and the Bootstrap .row wrappers use
+   "display: contents", so all fields are direct grid items. All rules
+   are scoped to #searchInvoiceCard.
+   ================================================================= */
+@media (max-width: 767.98px) {
+
+    #searchInvoiceCard {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr;
+        column-gap: 16px;
+        row-gap: 12px;
+        align-items: start;
+        padding: 0 12px 14px;
+    }
+
+        #searchInvoiceCard > .card-header {
+            grid-column: 1 / -1;
+            margin: 0 -12px;
+        }
+
+        #searchInvoiceCard > .row.gx-4 {
+            display: contents !important;
+        }
+
+            #searchInvoiceCard > .row.gx-4 > [class*="col-"] {
+                width: auto !important;
+                max-width: none !important;
+                min-width: 0;
+                flex: none !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+
+        /* Search button (always the LAST field): own full-width line, centered */
+        #searchInvoiceCard > .row:not(.search-row-customer) > [class*="col-"]:last-child {
+            grid-column: 1 / -1;
+            display: flex !important;
+            justify-content: center;
+            align-items: center;
+            padding-top: 4px !important;
+        }
+
+        /* Pages with a Status field: Customer Name takes the full width */
+        #searchInvoiceCard:has(#searchBoxStatus) > .row.search-row-customer > [class*="col-"] {
+            grid-column: 1 / -1;
+        }
+
+        #searchInvoiceCard .form-label {
+            display: block !important;
+            width: 100%;
+            text-align: left;
+            font-size: 0.72rem;
+            line-height: 1.2;
+            min-height: 20px;
+            margin: 0 0 4px 0 !important;
+            padding: 0 !important;
+        }
+
+        #searchInvoiceCard .row.gx-2 {
+            display: block !important;
+            width: 100% !important;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+
+            #searchInvoiceCard .row.gx-2 > * {
+                width: 100% !important;
+                max-width: 100% !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+
+        #searchInvoiceCard .input-group {
+            width: 100%;
+            max-width: 100%;
+            flex-wrap: nowrap;
+        }
+
+        #searchInvoiceCard .form-control,
+        #searchInvoiceCard select.form-control {
+            height: 30px;
+            max-width: 100%;
+            font-size: 0.72rem;
+            padding: 6px 8px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        #searchInvoiceCard .input-group-text {
+            padding: 6px 8px;
+            font-size: 0.72rem;
+        }
+
+        #searchInvoiceCard #btnSearch {
+            width: calc(50% - 8px);
+            height: 32px;
+            margin: 0 auto !important;
+            padding: 0 8px;
+            font-size: 0.8rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+}
+
+/* =================================================================
+   SEARCH CARD - ONE ROW ON DESKTOP (min-width: 768px)
+   Customer Name | (Status) | Invoice ID | Start Date | End Date | Search
+   Between 768px and 991px the fields wrap onto two lines.
+   ================================================================= */
+@media (min-width: 768px) {
+
+    #searchInvoiceCard {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        column-gap: 16px;
+        row-gap: 0px;
+        padding: 0px 16px;
+    }
+
+        /* the Bootstrap .row wrappers vanish; their columns join the card's flex row */
+        #searchInvoiceCard > .row {
+            display: contents !important;
+        }
+
+            #searchInvoiceCard > .row > [class*="col-"] {
+                width: auto !important;
+                max-width: none !important;
+                min-width: 0;
+                flex: 1 1 180px !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+
+            #searchInvoiceCard > .row.search-row-customer > [class*="col-"] {
+                flex: 2 1 280px !important;
+            }
+
+            /* Search button: natural width, at the end of the row */
+            #searchInvoiceCard > .row:not(.search-row-customer) > [class*="col-"]:last-child {
+                flex: 0 0 auto !important;
+            }
+
+        #searchInvoiceCard .form-label {
+            display: block !important;
+            margin: 0 0 4px 0 !important;
+            padding: 0 !important;
+            line-height: 1.2;
+        }
+
+        /* Start/End Date wrap an inner .row; flatten it so they match the other fields */
+        #searchInvoiceCard .row.gx-2 {
+            display: block !important;
+            width: 100% !important;
+            margin: 0 !important;
+        }
+
+            #searchInvoiceCard .row.gx-2 > * {
+                width: 100% !important;
+                max-width: 100% !important;
+                padding: 0 !important;
+            }
+
+        #searchInvoiceCard .input-group {
+            width: 100%;
+        }
+
+        #searchInvoiceCard #btnSearch {
+            height: 30px;
+            margin: 0 !important;
+            padding: 0 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Pages with a "Search ..." header bar: full width of the card */
+        #searchInvoiceCard > .card-header {
+            flex: 0 0 calc(100% + 32px);
+            margin: 0 -16px;
+        }
+}
+
+/* Status buttons + Excel/PDF icons: full-width strip at the bottom of the search card */
+#searchInvoiceCard > .card-status-bar {
+    flex: 0 0 100%;
+    width: 100%;
+    grid-column: 1 / -1;
+    border-top: 1px solid #e3e3e3;
+    margin-top: 15px;
+    padding-top: 10px; /* space ABOVE the icons (below the line) */
+    padding-bottom: 0;
+}
+
+    /* remove the extra line-height around the Excel / PDF icons so the space
+   above and below them is the same (about 10px each side).
+   To change both, adjust "padding-top" above. */
+    #searchInvoiceCard > .card-status-bar a,
+    #searchInvoiceCard > .card-status-bar a i {
+        line-height: 1;
+        vertical-align: top;
+    }
+
+.finalbtn-add-active {
+    background-color: #0000ad;
+    color: white;
+    padding: 8px 15px;
+    border: none;
+    cursor: pointer;
+    font-size: 10pt;
+    border-radius: 5px;
+    margin-left: auto;
+    align-self: flex-end;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.finalbtn-add.active {
+    background-color: #FF0000;
+}
+
+/* =================================================================
+   SUMMARY / REPORT TABLE PAGES (sales summary, credit note, ...)
+   Moved here from each page's inline <style> block.
+   ================================================================= */
+
+/* Hover effect: Edit/Delete icons and Excel/PDF icons grow + dim on mouseover */
+.icon-container a,
+#btnExcel,
+#btnPdf {
+    display: inline-block;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+    .icon-container a:hover,
+    #btnExcel:hover,
+    #btnPdf:hover {
+        transform: scale(1.15);
+        opacity: 0.8;
+    }
+
+    .icon-container a:active,
+    #btnExcel:active,
+    #btnPdf:active {
+        transform: scale(0.9);
+    }
+
+/* Row hover: light blue background while the mouse is over a table row */
+#tbleffect tbody tr:hover {
+    background-color: #9fcdff;
+    cursor: pointer;
+}
+
+#tbleffect .nowrap-col {
+    white-space: nowrap;
+}
+
+.card .input-group {
+    flex-wrap: nowrap;
+}
+
+    .card .input-group .form-control {
+        min-width: 0;
+    }
+
+.more-action-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+.salesdropbtn {
+    font-size: 13px;
+    padding: 2px 10px;
+    border: none;
+    outline: none;
+    color: #ffffff;
+    background-color: #808080;
+    font-family: verdana, inherit;
+    margin: 0;
+    border-radius: 4px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.15s ease;
+}
+
+    .salesdropbtn:hover,
+    .salesdropbtn.active {
+        background-color: #5a6268;
+    }
+
+.salesdropdown-content {
+    display: none;
+    position: fixed; /* escapes .table-responsive clipping */
+    background-color: #f9f9f9;
+    box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+    z-index: 2000;
+    box-sizing: border-box;
+    border-radius: 2px;
+    min-width: 120px;
+    width: max-content;
+    max-width: 240px;
+}
+
+    .salesdropdown-content.show {
+        display: block;
+    }
+
+    .salesdropdown-content a {
+        color: black;
+        padding: 4px 10px;
+        text-decoration: none;
+        display: block;
+        font-size: 11px;
+        text-align: left;
+        white-space: normal;
+        word-break: break-word;
+        box-sizing: border-box;
+        border-bottom: 1px solid #eee;
+    }
+
+        .salesdropdown-content a:last-child {
+            border-bottom: none;
+        }
+
+        .salesdropdown-content a:hover {
+            background-color: #ddd;
+            color: black;
+        }
+
+#tbleffect td {
+    overflow: visible;
+}
+
+/* =================================================================
+   ADD NEW ADDRESS (Delivery Address card, max 5 rows)
+   ================================================================= */
+
+#deliveryAddressContainer {
+    display: block !important;
+}
+
+#deliveryCard .card-header {
+    justify-content: space-between;
+}
+
+.add-address-btn {
+    font-size: 12px;
+    padding: 3px 10px;
+    margin: 0;
+    border-radius: 6px;
+    white-space: nowrap;
+}
+
+    .add-address-btn:disabled {
+        opacity: .6;
+        cursor: not-allowed;
+    }
+
+.delivery-address-block + .delivery-address-block {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px dashed #bbb;
+}
+
+.delivery-address-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 6px;
+}
+
+.btn-remove-address {
+    background: transparent;
+    border: none;
+    color: #f44336;
+    font-size: 14px;
+    cursor: pointer;
+    padding: 0 4px;
+}
+
+    .btn-remove-address:hover {
+        color: #b71c1c;
+    }
+
+/* ONE ROW: Area | Address | City | State | Pincode (large screens only) */
+@media (min-width: 992px) {
+
+    #deliveryAddressContainer .delivery-address-block > .row {
+        display: flex;
+        flex-wrap: nowrap;
+    }
+
+        #deliveryAddressContainer .delivery-address-block > .row > [class*="col-"] {
+            flex: 1 1 0;
+            width: auto;
+            max-width: none;
+            min-width: 0;
+        }
+
+            #deliveryAddressContainer .delivery-address-block > .row > [class*="col-"]:nth-child(2) {
+                flex: 1.4 1 0;
+            }
+}
+
+@media (max-width: 767.98px) {
+    .add-address-btn {
+        font-size: 11px;
+        padding: 3px 8px;
+    }
+
+    #deliveryCard .card-header .dashboard-title {
+        flex: 1 1 auto;
+    }
+}
+
+/* =================================================================
+   DELIVERY ADDRESS - Buyer / Ship-To columns + selection popup
+   (addinvoicing.html)
+   ================================================================= */
+
+.buyer-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: stretch;
+}
+
+    .buyer-wrap > .addinvocie-buy-details {
+        flex: 1 1 280px;
+        margin: 0;
+        min-width: 0;
+    }
+
+.delivery-col h3 {
+    word-break: break-word;
+}
+
+.delivery-col .subpage-button {
+    margin-top: 6px;
+}
+
+#deliveryAddressModal {
+    display: none;
+    z-index: 1300 !important;
+}
+
+    #deliveryAddressModal.show {
+        display: block;
+    }
+
+.delivery-modal-content {
+    width: 92%;
+    max-width: 680px;
+    max-height: 88vh;
+    overflow-y: auto;
+}
+
+.delivery-customer-line {
+    font-size: 10pt;
+    margin-bottom: 10px;
+}
+
+.delivery-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.delivery-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid #d0d0d0;
+    border-radius: 8px;
+    background: #fafafa;
+    cursor: pointer;
+    margin: 0;
+}
+
+    .delivery-option:hover {
+        background: #f0f4ff;
+    }
+
+    .delivery-option.selected {
+        border-color: #0000ad;
+        background: #eef1ff;
+    }
+
+    .delivery-option input[type="radio"] {
+        margin-top: 4px;
+        accent-color: #0000ad;
+        flex: 0 0 auto;
+    }
+
+    .delivery-option .dlv-text {
+        font-size: 10pt;
+        line-height: 1.4;
+        color: #222;
+    }
+
+    .delivery-option .dlv-title {
+        font-weight: 700;
+        color: #00457b;
+        display: block;
+    }
+
+.delivery-empty {
+    padding: 12px;
+    text-align: center;
+    color: #777;
+    font-size: 10pt;
+    background: #f8f9fa;
+    border-radius: 8px;
+}
+
+.delivery-add-form {
+    margin-top: 10px;
+    padding: 12px;
+    border: 1px dashed #aaa;
+    border-radius: 8px;
+    background: #fcfcfc;
+}
+
+    .delivery-add-form .form-label {
+        font-size: 9pt;
+        margin-bottom: 2px;
+    }
+
+.delivery-form-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+    .delivery-form-actions .btn-add,
+    .delivery-form-actions .btn-cancel {
+        margin: 0;
+        font-size: 10pt;
+        padding: 6px 12px;
+    }
+
+.delivery-footer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 14px;
+}
+
+    .delivery-footer .btn-add {
+        margin: 0;
+    }
+
+        .delivery-footer .btn-add:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+
+#btnShowDeliveryForm:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+/* ---- Mobile: centered card popup, stacked columns ---- */
+@media (max-width: 768px) {
+    #deliveryAddressModal {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.55);
+        padding: 16px;
+    }
+
+        #deliveryAddressModal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #deliveryAddressModal .modal-content {
+            margin: 0;
+            width: 100%;
+            max-width: 420px;
+            max-height: 88vh;
+            border-radius: 10px;
+        }
+
+    v .buyer-wrap {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    /* the 280px flex-basis was becoming a 280px HEIGHT in column mode */
+    .buyer-wrap > .addinvocie-buy-details {
+        flex: 0 0 auto;
+        margin-top: 0;
+        margin-bottom: 0;
+        padding: 8px 15px;
+    }
+}
+
+/* Remove extra top space between the "Address N" title and the fields */
+#deliveryAddressContainer .delivery-address-block > .row {
+    margin-top: 0 !important;
+    --bs-gutter-y: 0;
+}
+
+    #deliveryAddressContainer .delivery-address-block > .row > [class*="col-"] {
+        margin-top: 0 !important;
+    }
+
+.delivery-address-title {
+    margin-bottom: 2px;
+}
+
+.delivery-address-block + .delivery-address-block {
+    margin-top: 8px;
+    padding-top: 6px;
+}
+
+/* =================================================================
+   MOBILE TABLE CARDS - FORCE the left-side column name to show and
+   stop the card from being wider than the screen.
+   High-specificity + !important so css/responsive.css (linked AFTER
+   styles.css on every page) cannot hide or move the label.
+   ================================================================= */
+@media (max-width: 767.98px) {
+
+    html body #tblclientdetails,
+    html body #tblclientdetails .col-12,
+    html body #tblclientdetails .table-responsive,
+    html body #tblclientdetails .table-container {
+        max-width: 100% !important;
+        overflow-x: hidden !important;
+    }
+
+    html body #tbleffect,
+    html body #tbleffect tbody,
+    html body #tbleffect tbody tr {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+    }
+
+        html body #tbleffect tbody tr td {
+            display: flex !important;
+            justify-content: space-between !important;
+            align-items: center !important;
+            gap: 10px !important;
+            width: 100% !important;
+            min-width: 0 !important;
+            box-sizing: border-box !important;
+            position: static !important;
+            padding: 4px 0 !important;
+            text-align: right !important;
+            word-break: break-word;
+        }
+
+            html body #tbleffect tbody tr td::before {
+                content: attr(data-label) !important;
+                display: block !important;
+                visibility: visible !important;
+                position: static !important;
+                width: auto !important;
+                flex: 0 0 auto !important;
+                margin: 0 10px 0 0 !important;
+                font-weight: bold;
+                color: #333;
+                text-align: left;
+                text-transform: none;
+            }
+
+            /* Action / More Action: no label, icons / button on the right */
+            html body #tbleffect tbody tr td[data-label="Action"],
+            html body #tbleffect tbody tr td[data-label="More Action"] {
+                justify-content: flex-end !important;
+            }
+
+                html body #tbleffect tbody tr td[data-label="Action"]::before,
+                html body #tbleffect tbody tr td[data-label="More Action"]::before {
+                    content: "" !important;
+                    display: none !important;
+                }
+}
+
+/* Search card WITHOUT a "Search ..." header bar: add a little top space */
+#searchInvoiceCard:not(:has(> .card-header)) {
+    padding-top: 12px;
+}
+
+/* Quotation Summary page: wider "More Action" menu (long items such as "Convert to Proforma Invoice") */
+.quote-page .salesdropdown-content {
+    min-width: 200px;
+}
+
+/* =================================================================
+   Stacked form cards (Customer Details -> Delivery Address ...):
+   the global ".card { margin-bottom: -10px }" pulled the next card
+   up over the bottom of the input boxes. Give the cards real spacing.
+   ================================================================= */
+#complaintForm .card,
+.card:has(+ .card) {
+    margin-bottom: 12px;
+}
+
+#complaintForm .card-body {
+    padding-bottom: 14px !important; /* space under the input boxes */
+}
+
+.card + #deliveryCard,
+#deliveryCard {
+    margin-top: 0;
+}
+
+/* =================================================================
+   EDIT CLIENT / ADD CLIENT - Delivery address table + edit panel
+   (moved here from the page's inline <style> block)
+   ================================================================= */
+#deliveryAddressContainer {
+    display: block !important;
+    padding-top: 6px !important;
+}
+
+#addrTable {
+    margin: 0;
+}
+
+    /* Plain content: no borders, no striping, no background */
+    #addrTable,
+    #addrTable tbody,
+    #addrTable tr,
+    #addrTable td {
+        border: none !important;
+        background: transparent !important;
+        box-shadow: none !important;
+    }
+
+        #addrTable td {
+            vertical-align: middle;
+            font-size: 10pt;
+            padding: 8px 12px 8px 0;
+        }
+
+        #addrTable .addr-empty {
+            text-align: center;
+            color: #777;
+            padding: 14px !important;
+        }
+
+        /* Action icons (same look as the employee table) */
+        #addrTable .icon-container {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+            #addrTable .icon-container a {
+                font-size: 16px;
+                text-decoration: none;
+            }
+
+            #addrTable .icon-container .Ladgeredit {
+                color: #2196f3;
+            }
+
+            #addrTable .icon-container .Ladgerdelete {
+                color: #f44336;
+            }
+
+/* Edit panel (shown below the table) */
+#addrEditPanel {
+    display: none;
+    margin-top: 12px;
+    padding: 0 8px 8px 8px;
+    border: 1px solid #0000AD;
+    border-radius: 6px;
+    background: #f8f9ff;
+}
+
+    #addrEditPanel .delivery-address-title {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 0 0 2px 0 !important;
+        padding: 6px 0 0 0 !important;
+        line-height: 1.2;
+    }
+
+    #addrEditPanel .addr-actions {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+    }
+
+        #addrEditPanel .addr-actions .btn {
+            margin: 0 !important;
+            height: auto !important;
+            padding: 2px 10px !important;
+            font-size: 12px;
+            line-height: 1.4;
+            border-radius: 6px;
+        }
+
+    #addrEditPanel > .row {
+        margin-top: 0 !important;
+        --bs-gutter-y: 0.5rem;
+    }
+
+    #addrEditPanel textarea.address-text {
+        height: 30px;
+        resize: none;
+        overflow: hidden;
+    }
+
+/* Mobile: each address is a plain, easy-to-read block (no borders) */
+@media (max-width: 767.98px) {
+    #addrTable, #addrTable tbody, #addrTable tr, #addrTable td {
+        display: block;
+        width: 100%;
+    }
+
+        #addrTable tr {
+            margin-bottom: 18px;
+            padding: 0;
+        }
+
+        #addrTable td {
+            padding: 2px 0 !important;
+            font-size: 11pt;
+            line-height: 1.4;
+            color: #333;
+        }
+
+            /* S.No hidden on mobile */
+            #addrTable td:nth-child(1) {
+                display: none;
+            }
+
+            /* Area: bold heading line */
+            #addrTable td:nth-child(2) {
+                font-weight: 700;
+                font-size: 12pt;
+                color: #000;
+            }
+
+            /* City, State, Pincode together on one line */
+            #addrTable td:nth-child(4),
+            #addrTable td:nth-child(5),
+            #addrTable td:nth-child(6) {
+                display: inline-block;
+                width: auto;
+                margin-right: 8px;
+            }
+
+            /* Edit / Delete icons under the address */
+            #addrTable td:last-child {
+                display: block;
+                padding-top: 6px !important;
+            }
+
+        #addrTable .icon-container a {
+            font-size: 20px;
+        }
+
+        #addrTable .icon-container {
+            gap: 22px;
+        }
+}
+
+.row .row-cols-1 .row-cols-sm-2 .row-cols-md-4 .g-3 {
+    margin-bottom: 10px
+}
+
+/* =================================================================
+   SALES SUMMARY CARDS (viewquote.html - shown above the filter card)
+   New class names are used on purpose so the global .card and
+   .row { width:100% !important } rules above do not affect them.
+   ================================================================= */
+.sales-summary {
+    /* take the FULL width even if a parent (.container) is a flex row
+       or a multi-column grid (grid-column spans every column) */
+    display: block !important;
+    float: none !important;
+    flex: 0 0 100% !important;
+    grid-column: 1 / -1 !important;
+    justify-self: stretch !important;
+    align-self: stretch !important;
+    width: 100% !important;
+    min-width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box;
+    padding: 10px 10px 0;
+}
+
+.sales-summary-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #222;
+    margin: 0 0 10px;
+}
+
+.sales-summary-grid {
+    display: grid;
+    width: 100%;
+    /* desktop: all 7 cards in one row, sharing the screen width equally */
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.sum-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    background: #fff;
+    border: 1px solid #e3e6ea;
+    border-left: 4px solid #0a75c7;
+    border-radius: 8px;
+    padding: 12px 14px;
+    min-width: 0;
+}
+
+.sum-label {
+    font-size: 12px;
+    color: #555;
+}
+
+.sum-value {
+    /* font scales with the screen so the amount always fits the card */
+    font-size: clamp(12px, 1.15vw, 17px);
+    font-weight: 700;
+    color: #111;
+    white-space: nowrap;
+}
+
+.sum-green {
+    color: #198754;
+}
+
+.sum-red {
+    color: #dc3545;
+}
+
+/* Tablet / small laptop: 4 per row, cards fill the width */
+@media (max-width: 1199.98px) {
+    .sales-summary-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .sum-value {
+        font-size: clamp(13px, 2vw, 17px);
+    }
+}
+
+/* Mobile: 2 per row, auto-fit to the screen width */
+@media (max-width: 767.98px) {
+    .sales-summary {
+        padding: 10px 10px 0;
+    }
+
+    .sales-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .sum-card {
+        padding: 10px;
+        gap: 4px;
+    }
+
+    .sum-label {
+        font-size: 11px;
+    }
+
+    /* the amount stays on ONE line; its font shrinks with the screen width */
+    .sum-value {
+        font-size: clamp(11px, 3.5vw, 15px);
+        white-space: nowrap;
+        overflow-wrap: normal;
+        word-break: normal;
+    }
+
+    /* 7 cards = odd count: the last card (IGST) spans the full row */
+    .sum-card:last-child {
+        grid-column: 1 / -1;
+    }
+}

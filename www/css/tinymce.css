@@ -1,0 +1,42 @@
+﻿.tox .tox-tbtn {
+    background-color: #007bff !important; /* Change button color */
+    color: white !important;
+    border-radius: 4px;
+}
+
+    .tox .tox-tbtn:hover {
+        background-color: #0056b3 !important;
+    }
+
+
+.tox .tox-toolbar__group {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0 0;
+    padding: 0 3px 0 4px;
+}
+
+.tox-tinymce {
+    border: 4px solid #dedede;
+}
+
+.tox .tox-edit-area__iframe {
+    background-color: #dedede;
+    border: 0;
+    box-sizing: border-box;
+    flex: 1;
+    height: 100%;
+    position: absolute;
+    width: 100%;
+}
+
+#proddescription_ifr {
+    background-color: #dedede;
+    border: 0;
+    box-sizing: border-box;
+    flex: 1;
+    height: 100%;
+    position: absolute;
+    width: 100%;
+}

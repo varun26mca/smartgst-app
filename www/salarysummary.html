@@ -1,0 +1,153 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartGST® - Accounting Software | Powered by inRGB® Solutions </title>
+    <link href="../css/popupmodel.css" rel="stylesheet" />
+    <link href="css/loader.css" rel="stylesheet" />
+    <script>
+        function openPrintPage() {
+
+            var printContent = document.getElementById("printArea").innerHTML;
+
+            // Open a new window
+            var printWindow = window.open('', '_blank');
+
+            // Write the content into the new window
+            printWindow.document.write(`
+                        <html>
+                        <head>
+                            <title>Print Page</title>
+                            <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+                            <link href="../css/popupmodel.css" rel="stylesheet" />
+                            <style>
+                            @media screen {
+                                          * {
+                                                -webkit-print-color-adjust: exact;
+                                          }
+                                          }
+
+                                          @media print {
+                                          * {
+                                                -webkit-print-color-adjust: exact;
+                                          }
+                            </style>
+                        </head>
+                        <body>
+                            <div>
+                                ${printContent}
+                            </div>
+                            <script>
+                                window.onload = function() {
+                                    window.print();
+                                    window.close();
+
+                                };
+                            <\/script>
+                        </body>
+                        </html>
+                    `);
+
+            printWindow.document.close(); // Close document writing
+
+            // Remove print area content from the current page
+            //document.getElementById("printArea").innerHTML = "";
+
+            //var modal = bootstrap.Modal.getInstance(document.getElementById('myModal'));
+            //modal.hide();
+        }
+    </script>
+</head>
+<body>
+    <div id="pageLoader" class="page-loader hidden" aria-hidden="true">
+        <img src="images/loading.gif" alt="Loading...">
+    </div>
+    <div id="tableclientleader-container">
+        <div id="printArea">
+            <div class="contact-info">
+                <h3><strong>YESEN Industrial Services LLP.,</strong></h3>
+                <p>4-243 /1, Ayyanthirumaligai, Judge Road,</p>
+                <p>Kannangurichi Post, Pin - 636008, Salem Dt</p>
+                <p>Mobile No: 9789481010, Email: yesen.sm@gmail.com</p>
+
+            </div>
+            <hr class="title-line">
+
+            <div class="table-title">
+                Salary Summary
+            </div>
+
+
+            <div class="buy-details">
+                <h3>Name : <strong>Prahakaran J</strong></h3>
+                <p>20-1 Dasagoundar Nagar, Yerikadu, Meyyanoor</p>
+                <p>Salem, Tamil Nadu 636005, India</p>
+                <p>Mobile No: 9738382759, Email: info@inrbg.com</p>
+
+            </div>
+
+            <table id="tableclientleader">
+                <thead>
+                    <tr>
+                        <th>S. No</th>
+                        <th>Month</th>
+                        <th>Description</th>
+                        <th>Download</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td data-label="S.No">1</td>
+                        <td data-label="Date">Apr 2025</td>
+                        <td data-label="Description">Salary 2025</td>
+                        <td data-label="Action">
+                            <div class="icon-container">
+                                <a href="#" id="delete-123" class="Ladgerdelete"><i class="fas fa-download" title="Delete"></i></a>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td data-label="S.No">2</td>
+                        <td data-label="Date">Mar 2025</td>
+                        <td data-label="Description">Salary 2025</td>
+                        <td data-label="Action">
+                            <div class="icon-container">
+                                <a href="#" id="delete-123" class="Ladgerdelete"><i class="fas fa-download" title="Delete"></i></a>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td data-label="S.No">3</td>
+                        <td data-label="Date">Feb 2025</td>
+                        <td data-label="Transcation Type">Salary 2025</td>
+                        <td data-label="Action">
+                            <div class="icon-container">
+                                <a href="#" id="delete-123" class="Ladgerdelete"><i class="fas fa-download" title="Delete"></i></a>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td data-label="S.No">4</td>
+                        <td data-label="Date">Jan 2025</td>
+                        <td data-label="Description">Salary 2025</td>
+                        <td data-label="Action">
+                            <div class="icon-container">
+                                <a href="#" id="delete-123" class="Ladgerdelete"><i class="fas fa-download" title="Delete"></i></a>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+
+
+        </div>
+
+
+
+    </div>
+    <script src="js/loader.js"></script>
+</body>
+</html>

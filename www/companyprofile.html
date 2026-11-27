@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartGST® - Accounting Software | Powered by inRGB® Solutions </title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap JS, Popper.js -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/smoothness/jquery-ui.css">
+
+    <link href="css/styles.css" rel="stylesheet" />
+    <link href="css/responsive.css" rel="stylesheet" />
+    <link href="css/sidebar.css" rel="stylesheet" />
+    <link href="css/loader.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- Cropper.js: used for the Profile Image / Company Logo / Invoice Logo crop & adjust feature -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.js"></script>
+
+    <style>
+        /* ---- Logo / Crop feature styles (Profile Image, Company Logo, Invoice Logo) ---- */
+        .logo-section-title {
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: .4px;
+            color: #12305e;
+            text-transform: uppercase;
+            border-bottom: 1px solid #e4e6e9;
+            padding-bottom: 6px;
+            margin-bottom: 12px;
+        }
+
+        .logo-preview {
+            width: 150px;
+            height: 150px;
+            border: 1.5px dashed #c9ccd1;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fafbfc;
+            overflow: hidden;
+            position: relative;
+            color: #9aa0a6;
+            font-size: 12px;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+            .logo-preview.rect {
+                width: 200px;
+                height: 50px;
+            }
+
+            .logo-preview.circle {
+                border-radius: 50%;
+            }
+
+            /* QR code: fixed, uncropped preview so the code is never distorted */
+            .logo-preview.qr {
+                width: 130px;
+                height: 130px;
+            }
+
+            /* Signature: previewed at its true export size, 180 x 55 px */
+            .logo-preview.sig {
+                width: 180px;
+                height: 55px;
+            }
+
+            .logo-preview img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                display: block;
+            }
+
+            .logo-preview.qr img,
+            .logo-preview.sig img {
+                object-fit: contain;
+                background: #fff;
+            }
+
+            .logo-preview.clickable {
+                cursor: pointer;
+                transition: border-color .15s ease, background .15s ease;
+            }
+
+                .logo-preview.clickable:hover {
+                    border-color: #12305e;
+                    background: #f0f4fa;
+                }
+
+        .logo-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 6px;
+        }
+
+        .logo-hint {
+            font-size: 11px;
+            color: #8a8f96;
+        }
+
+        .shape-toggle {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 10px;
+        }
+
+            .shape-toggle label {
+                font-size: 12.5px;
+                font-weight: 500;
+                display: flex;
+                align-items: center;
+                gap: 5px;
+                margin-bottom: 0;
+            }
+
+        /* Crop Modal */
+        .crop-modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,.55);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+            .crop-modal-overlay.open {
+                display: flex;
+            }
+
+        .crop-modal-box {
+            background: #fff;
+            width: 520px;
+            max-width: 92vw;
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,.3);
+        }
+
+        .crop-modal-head {
+            background: #4b4b4b;
+            color: #fff;
+            padding: 12px 18px;
+            font-weight: 700;
+            font-size: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+            .crop-modal-head span.close {
+                cursor: pointer;
+                font-size: 18px;
+                line-height: 1;
+            }
+
+        .crop-modal-body {
+            padding: 18px;
+        }
+
+        .crop-img-container {
+            width: 100%;
+            height: 320px;
+            background: #333;
+            overflow: hidden;
+        }
+
+            .crop-img-container img {
+                display: block;
+                max-width: 100%;
+            }
+
+        .crop-modal-controls {
+            display: flex;
+            gap: 8px;
+            margin-top: 14px;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+
+        .crop-modal-foot {
+            padding: 12px 18px;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        /* Content card: no border/shadow around the form section */
+        .acp-card {
+            border: none;
+            box-shadow: none;
+        }
+
+        /* Single wrapper so .card-body only ever has ONE direct child again
+            (matches the original page structure) -- protects this content from
+            any flex/grid rule the site CSS applies to .card-body's children. */
+        .acp-wrap {
+            display: block;
+            width: 100%;
+            flex: 1 1 100%;
+        }
+
+        /* ---- Section Tabs (Your Profile / Company Profile / Bank Information) ----
+            Floating segmented-pill control: rounded track, icon badges, and a
+            gradient "lifted" active state instead of the old flat bordered tabs. */
+        .acp-tabs {
+            display: inline-flex;
+            gap: 4px;
+            background: #eef1f6;
+            border: none;
+            border-radius: 999px;
+            padding: 5px;
+            margin-bottom: 24px;
+            width: fit-content;
+            overflow: visible;
+            box-shadow: inset 0 1px 3px rgba(18, 48, 94, 0.08);
+        }
+
+            .acp-tabs .acp-tab-btn {
+                flex: unset;
+                width: auto;
+                justify-content: center;
+                border: none;
+                border-radius: 999px;
+                background: transparent;
+                color: #5b6472;
+                font-size: 12.5px;
+                font-weight: 700;
+                letter-spacing: .2px;
+                padding: 8px 20px 8px 10px;
+                text-align: center;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                transition: background .25s ease, color .25s ease, box-shadow .25s ease, transform .15s ease;
+            }
+
+                .acp-tabs .acp-tab-btn i {
+                    font-size: 12px;
+                    width: 24px;
+                    height: 24px;
+                    flex-shrink: 0;
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    border-radius: 50%;
+                    background: rgba(18, 48, 94, 0.08);
+                    color: #12305e;
+                    transition: background .25s ease, color .25s ease;
+                }
+
+                .acp-tabs .acp-tab-btn.active {
+                    background: linear-gradient(135deg, #16213e 0%, #0000ad 100%);
+                    color: #fff;
+                    box-shadow: 0 6px 16px rgba(0, 0, 173, 0.28);
+                    transform: translateY(-1px);
+                }
+
+                    .acp-tabs .acp-tab-btn.active i {
+                        background: rgba(255, 255, 255, 0.2);
+                        color: #fff;
+                    }
+
+                .acp-tabs .acp-tab-btn:hover:not(.active) {
+                    background: rgba(18, 48, 94, 0.07);
+                    color: #12305e;
+                }
+
+        .acp-pane {
+            display: none;
+            scroll-margin-top: 90px;
+        }
+
+            .acp-pane.active {
+                display: block;
+                animation: fadeInPane .15s ease;
+            }
+
+        @keyframes fadeInPane {
+            from {
+                opacity: 0;
+                transform: translateY(4px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Your Profile tab: logo fixed to the left, other fields top-aligned
+            and left-aligned in the remaining space. */
+        .acp-profile-layout {
+            align-items: flex-start;
+        }
+
+        .acp-profile-img-col {
+            flex: 0 0 auto;
+        }
+
+        .acp-profile-fields-col {
+            flex: 1 1 320px;
+            display: flex;
+            align-items: flex-start;
+            justify-content: flex-start;
+        }
+
+            .acp-profile-fields-col .row {
+                max-width: 640px;
+                width: 100%;
+            }
+
+        @media (max-width: 767.98px) {
+            .acp-profile-layout {
+                align-items: stretch;
+            }
+
+            .acp-profile-fields-col {
+                justify-content: flex-start;
+            }
+        }
+
+        /* ---- Bank Information tab: suggestion + IFSC lookup ---- */
+        .bank-logo-chip {
+            width: 42px;
+            height: 42px;
+            border-radius: 6px;
+            border: 1px solid #e4e6e9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fff;
+            overflow: hidden;
+            flex-shrink: 0;
+            font-size: 13px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+            .bank-logo-chip img {
+                width: 100%;
+                height: 100%;
+                object-fit: contain;
+            }
+
+        .bank-name-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+            .bank-name-wrap .dropdown {
+                flex: 1 1 auto;
+            }
+
+        .ifsc-status {
+            font-size: 11.5px;
+            margin-top: 4px;
+            min-height: 16px;
+        }
+
+            .ifsc-status.ok {
+                color: #1a7f37;
+            }
+
+            .ifsc-status.err {
+                color: #c0392b;
+            }
+
+            .ifsc-status.busy {
+                color: #8a8f96;
+            }
+
+        .form-control[readonly] {
+            background-color: #f5f7fa;
+        }
+
+       
+
+        /* ============================================================
+               MOBILE OVERRIDES
+               Placed at the END of the stylesheet (after every base/desktop
+               rule above) on purpose: several mobile rules below share the
+               exact same selector specificity as a base rule above (e.g.
+               .acp-tabs, .acp-tab-btn, .logo-actions, .acp-actions). When two
+               rules tie on specificity, the one that appears LATER in the
+               source wins - regardless of whether it's wrapped in a media
+               query. Previously these media blocks sat near the top of the
+               stylesheet, so the later base rules were silently winning on
+               mobile too (tabs stayed in one row instead of stacking/centering,
+               and Save/Cancel stayed right-aligned instead of centered/full
+               width). Keep any new mobile override below this comment.
+               ============================================================ */
+
+        /* Mobile alignment fix: keep even spacing on stacked form columns,
+            regardless of the no-padding-right utility used for desktop grids */
+        @media (max-width: 767.98px) {
+            .row.gx-3 > [class*="col-"].no-padding-right {
+                padding-right: var(--bs-gutter-x, 0.75rem);
+            }
+
+            .row.gx-3 > [class*="col-"] {
+                padding-left: var(--bs-gutter-x, 0.75rem);
+                padding-right: var(--bs-gutter-x, 0.75rem);
+            }
+
+            /* Left-align all form labels on mobile (instead of centered) */
+            .form-label,
+            .card-body label {
+                text-align: left;
+                display: block;
+                width: 100%;
+                margin-bottom: 6px;
+                font-size: 13px;
+            }
+
+            /* ---- Tabs: single-row pill strip on mobile, active tab expands ---- */
+            .acp-tabs {
+                display: flex;
+                flex-wrap: nowrap;
+                gap: 6px;
+                width: 100%;
+                margin: 0 auto 18px;
+                border-radius: 999px;
+                padding: 5px;
+            }
+
+                .acp-tabs .acp-tab-btn {
+                    flex: 1 1 0;
+                    min-width: 0;
+                    width: auto;
+                    border-radius: 999px;
+                    padding: 9px 8px;
+                    justify-content: center;
+                    text-align: center;
+                    font-size: 11px;
+                    gap: 6px;
+                    white-space: nowrap;
+                    overflow: hidden;
+                }
+
+                    .acp-tabs .acp-tab-btn i {
+                        width: 20px;
+                        height: 20px;
+                        font-size: 11px;
+                        flex-shrink: 0;
+                    }
+
+                    .acp-tabs .acp-tab-btn .tab-label {
+                        overflow: hidden;
+                        text-overflow: ellipsis;
+                    }
+
+                    /* Active tab grows and takes more visual weight */
+                    .acp-tabs .acp-tab-btn.active {
+                        flex: 1.5 1 0;
+                    }
+
+            /* ---- Profile image + action buttons: stacked, centered column ---- */
+            .acp-profile-img-col {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                width: 100%;
+                margin-bottom: 16px;
+            }
+
+                /* Force the "Profile Image" row (preview + buttons/hint) to stack
+                and center as a full-width column on mobile. Without this, the
+                buttons only center within their own shrink-wrapped content box,
+                not within the available width, so they visually sit off-center. */
+                .acp-profile-img-col .d-flex.flex-wrap {
+                    flex-direction: column;
+                    align-items: center;
+                    width: 100%;
+                }
+
+                    .acp-profile-img-col .d-flex.flex-wrap > div:last-child {
+                        width: 100%;
+                        display: flex;
+                        flex-direction: column;
+                        align-items: center;
+                        text-align: center;
+                    }
+
+            .logo-preview {
+                margin: 0 auto 12px;
+            }
+
+            .logo-actions {
+                display: flex;
+                flex-direction: row;
+                flex-wrap: nowrap;
+                align-items: center;
+                justify-content: center;
+                width: 100%;
+                max-width: 280px;
+                margin: 0 auto 6px;
+                gap: 8px;
+            }
+
+                .logo-actions .btn {
+                    flex: 1 1 0;
+                    min-width: 0;
+                    white-space: nowrap;
+                    text-overflow: ellipsis;
+                    overflow: hidden;
+                    padding-left: 6px;
+                    padding-right: 6px;
+                }
+
+            /* logo-hint isn't centered anywhere by default on mobile */
+            .logo-hint {
+                text-align: center;
+            }
+
+            /* ---- Save / Cancel: equal, balanced, roomy tap targets, centered ---- */
+            .acp-actions {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                gap: 12px;
+                margin-top: 20px;
+            }
+
+                .acp-actions .btn,
+                .btn-cancel pos,
+                .btn-save {
+                    flex: 1 1 0;
+                    max-width: 160px;
+                    padding: 10px 0;
+                    font-size: 14px;
+                    text-align: center;
+                    margin: 0;
+                }
+
+            /* ---- General spacing cleanup so fields don't feel cramped ---- */
+            .card-body {
+                padding: 16px;
+            }
+
+            .form-control {
+                padding: 10px 12px;
+                font-size: 14px;
+            }
+
+            .logo-section-title {
+                font-size: 12px;
+                margin-bottom: 14px;
+                text-align: center;
+            }
+        }
+
+        /* Extra breakpoint for very small phones (<380px) */
+        @media (max-width: 380px) {
+            .acp-tabs .acp-tab-btn {
+                padding: 8px 4px;
+                font-size: 10px;
+            }
+
+                .acp-tabs .acp-tab-btn i {
+                    width: 18px;
+                    height: 18px;
+                    font-size: 10px;
+                }
+
+            .acp-actions .btn,
+            .btn-cancel pos,
+            .btn-save {
+                max-width: 130px;
+                font-size: 13px;
+                padding: 9px 0;
+            }
+        }
+    </style>
+
+</head>
+<body>
+    <div id="pageLoader" class="page-loader hidden" aria-hidden="true">
+        <img src="images/loading.gif" alt="Loading...">
+    </div>
+    <header>
+        <div class="header-left">
+            <img src="images/logo.png" alt="Logo" width="200">
+        </div>
+        <div class="header-right">
+            <div class="header-fy-inline">
+                <label for="headerFinancialYear">Financial Year</label>
+                <select id="headerFinancialYear" name="headerFinancialYear">
+                    <option value="25-26" selected="">25-26</option>
+                    <option value="24-25">24-25</option>
+                    <option value="23-24">23-24</option>
+                </select>
+            </div>
+            <div class="header-profile-wrap">
+                <button type="button" class="header-icon-btn" id="headerProfileBtn" aria-label="Account menu" aria-expanded="false">
+                    <i class="fa-solid fa-circle-user"></i>
+                </button>
+                <ul class="header-profile-menu" id="headerProfileMenu">
+                    <li><a href="companyprofile.html"><i class="fa-solid fa-building"></i> Company Profile</a></li>
+                    <li><a href="#" id="change-password-link1"><i class="fa-solid fa-key"></i> Change Password</a></li>
+                    <li><a href="templete.html"><i class="fa-solid fa-cogs"></i> Template Setting</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <!-- Bootstrap Modal Structure -->
+    <div class="modal fade" id="myModal" tabindex="-1" aria-labelledby="modalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content modal-invoice">
+                <div class="modal-header">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" id="modalBody">
+                    <!-- External HTML content will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="overlay"></div>
+
+    <div class="top-menu">
+        <h2 class="top-menu-page-title">Company Profile</h2>
+        <div class="top-menu-right">
+
+            <a href="login.html?loggedout=1" id="logoutBtn">Logout » </a>
+            <div class="top-menu-item">
+                <a href=""> My Account <i class="fa-solid fa-caret-down"></i>  </a>
+                <ul class="top-submenu">
+                    <li><a href="companyprofile.html"><i class="fa-solid fa-building"></i>Company Profile</a></li>
+                    <li><a href="#" id="change-password-link"><i class="fa-solid fa-key"></i> Change Password</a></li>
+                    <li><a href="templete.html"><i class="fa-solid fa-cogs"></i>Template Setting</a></li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="changePasswordModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Change Password</h2>
+
+            <form id="changePasswordForm">
+                <div class="mb-3 password-wrapper">
+                    <label for="oldPassword" class="form-label">Old Password</label>
+                    <input type="password" class="form-control" id="oldPassword" required>
+                    <i class="fa-solid fa-eye-slash toggle-password" data-target="oldPassword"></i>
+                </div>
+                <div class="mb-3 password-wrapper">
+                    <label for="newPassword" class="form-label">New Password</label>
+                    <input type="password" class="form-control" id="newPassword" required>
+                    <i class="fa-solid fa-eye-slash toggle-password" data-target="newPassword"></i>
+                </div>
+                <div class="mb-3 password-wrapper">
+                    <label for="confirmPassword" class="form-label">Confirm Password</label>
+                    <input type="password" class="form-control" id="confirmPassword" required>
+                    <i class="fa-solid fa-eye-slash toggle-password" data-target="confirmPassword"></i>
+                </div>
+                <button type="submit" class="btn btn-primary">Change Password</button>
+            </form>
+
+            <div id="passwordSuccessAlert" class="alert alert-success mt-3">Password changed successfully!</div>
+            <div id="passwordErrorAlert" class="alert alert-danger mt-3">New and Confirm Passwords do not match!</div>
+        </div>
+    </div>
+
+
+    <div class="menu-toggle" aria-label="Toggle navigation">
+        <span class="hamburger">☰</span>
+    </div>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <nav class="mainnav">
+        <div class="sidebar-head">
+            <span class="sidebar-title">SmartGST™ Software</span>
+            <button class="sidebar-collapse-btn" id="sidebarCollapseBtn" aria-label="Collapse menu">
+                <i class="fa-solid fa-angles-left"></i>
+            </button>
+        </div>
+        <div class="company-profile">
+            <div class="company-logo">
+                <!--<a href="profile.html" class="profile-icon" title="Profile">
+                <i class="fa fa-user"></i>
+                        </a>-->
+                <img src="images/profile.gif" alt="" id="companyLogo">
+            </div>
+            <div class="company-name" id="companyName">inRGB Solution</div>
+        </div>
+        <ul>
+            <li><a href="../index.html"><i class="fa-solid fa-gauge"></i><span class="label">Dashboard</span></a></li>
+            <li>
+                <a href="#" class="has-submenu"><i class="fa-solid fa-users"></i><span class="label">Clients</span> <i class="fa-solid fa-caret-down"></i></a>
+                <ul class="submenu">
+                    <li><a href="../addclient.html">Add Client</a></li>
+                    <li><a href="viewclient.html">Clients Summary</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="#" class="has-submenu"><i class="fa-solid fa-truck"></i><span class="label">Vendors</span> <i class="fa-solid fa-caret-down"></i></a>
+                <ul class="submenu">
+                    <li><a href="../addvendor.html">Add Vendor</a></li>
+                    <li><a href="viewvendor.html">Venor Summary</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="#" class="has-submenu"><i class="fa-solid fa-box"></i><span class="label">Products</span> <i class="fa-solid fa-caret-down"></i></a>
+                <ul class="submenu">
+                    <li><a href="../addproduct.html">Add Product</a></li>
+                    <li><a href="viewproducts.html">Product Summary</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="#" class="has-submenu"><i class="fa-solid fa-cart-shopping"></i><span class="label">Sales</span> <i class="fa-solid fa-caret-down"></i></a>
+                <ul class="submenu">
+                    <li><a href="pos-billing.html">POS Billing</a></li>
+                    <li><a href="../addinvoicing.html">Add Invoice</a></li><li><a href="../addproinvoice.html">Add Proforma Invoice</a></li>
+                    <li><a href="../creditnote.html">Credit Note</a></li>
+                    <li><a href="receivablerpt.html">Receivables/Receipts</a></li>
+                    <li><a href="viewreceipts.html">Receipt Summary</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="#" class="has-submenu"><i class="fa-solid fa-basket-shopping"></i><span class="label">Purchase</span> <i class="fa-solid fa-caret-down"></i></a>
+                <ul class="submenu">
+                    <li><a href="../addpurchase.html">Add Purchase</a></li>
+                    <li><a href="../debitnote.html">Debit Note</a></li>
+                    <li><a href="../payableresipt.html">Payable/Receipts</a></li>
+                    <li><a href="../viewpayments.html">Receipt Summary</a></li>
+
+
+                </ul>
+            </li>
+            <li>
+                <a href="#" class="has-submenu"><i class="fa-solid fa-file-signature"></i><span class="label">Quotation</span> <i class="fa-solid fa-caret-down"></i></a>
+                <ul class="submenu">
+                    <li><a href="../addquote.html">Add Quotation</a></li>
+                    <li><a href="viewquote.html">Quotation Summary</a></li>
+                </ul>
+            </li>
+            <li><a href="viewinventory.html"><i class="fa-solid fa-warehouse"></i><span class="label">Inventory</span></a></li>
+            <li>
+                <a href="#" class="has-submenu">
+                    <i class="fa-solid fa-coins"></i>
+                    <span class="label">Expenses</span>
+                    <i class="fa-solid fa-caret-down"></i>
+                </a>
+                <ul class="submenu">
+                    <li>
+                        <a href="addexpenses.html" class="has-submenu"> Add Expenses  </a>
+
+                    </li>
+                    <li>
+                        <a href="viewexpenses.html" class="has-submenu">Expenses Summary  </a>
+
+                    </li>
+                </ul>
+            </li>
+            <li>
+                <a href="reports.html" class="has-submenu"><i class="fa-solid fa-chart-line"></i><span class="label">Reports</span> </a>
+
+            <li><a href="#"><i class="fa-solid fa-envelope"></i><span class="label">Contact</span></a></li>
+            <li class="mobile-logout-item"><a href="login.html?loggedout=1"><i class="fa-solid fa-right-from-bracket"></i><span class="label">Logout</span></a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+
+        <div class="row mt-4">
+
+            <form id="complaintForm">
+
+                <div class="col-md-12">
+                    <div class="card h-auto acp-card">
+                        <div class="card-body p-3">
+                            <div class="acp-wrap">
+
+                                <!-- ==================== TAB NAV ==================== -->
+                                <div class="acp-tabs" role="tablist">
+                                    <button type="button" class="acp-tab-btn active" data-tab="yourProfile" role="tab" aria-selected="true">
+                                        <i class="fa-solid fa-user"></i> <span class="tab-label">Your Profile</span>
+                                    </button>
+                                    <button type="button" class="acp-tab-btn" data-tab="companyProfile" role="tab" aria-selected="false">
+                                        <i class="fa-solid fa-building"></i> <span class="tab-label">Company Profile</span>
+                                    </button>
+                                    <button type="button" class="acp-tab-btn" data-tab="bankInfo" role="tab" aria-selected="false">
+                                        <i class="fa-solid fa-landmark"></i> <span class="tab-label">Bank Information</span>
+                                    </button>
+                                </div>
+
+                                <!-- ==================== YOUR PROFILE PANE ==================== -->
+                                <div class="acp-pane active" id="pane-yourProfile">
+                                    <div class="d-flex flex-wrap gap-4 acp-profile-layout">
+
+                                        <!-- Profile Image -- fixed to the left -->
+                                        <div class="acp-profile-img-col">
+                                            <div class="logo-section-title">Profile Image</div>
+                                            <div class="d-flex align-items-start gap-3 flex-wrap">
+                                                <div class="logo-preview circle clickable" id="profileImagePreview" title="Click to upload"><i class="fa-solid fa-user" style="font-size:48px;"></i></div>
+                                                <div>
+                                                    <div class="logo-actions">
+                                                        <button type="button" class="btn btn-primary btn-sm" id="btnChooseProfileImage">Select Image</button>
+                                                        <button type="button" class="btn btn-primary btn-sm" id="btnEditProfileImage" disabled>Crop / Adjust</button>
+                                                    </div>
+                                                    <div class="logo-hint">Square crop, exported at 200&times;200 px.</div>
+                                                    <input type="file" id="profileImageInput" accept="image/*" hidden>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Other fields -- top-aligned in the remaining space -->
+                                        <div class="acp-profile-fields-col">
+                                            <div class="row gx-4 gy-3 w-100">
+                                                <div class="col-lg-6 col-md-6 col-12">
+                                                    <label for="profileFullName" class="form-label">Full Name <span class="text-danger">*</span></label>
+                                                    <input type="text" class="form-control" id="profileFullName" name="ProfileFullName" placeholder="Enter your full name" required>
+                                                </div>
+                                                <div class="col-lg-6 col-md-6 col-12">
+                                                    <label for="profileMobile" class="form-label">Mobile Number <span class="text-danger">*</span></label>
+                                                    <input type="tel" class="form-control" id="profileMobile" name="ProfileMobile" placeholder="Enter your mobile number" maxlength="10" inputmode="numeric" pattern="[0-9]*" required>
+                                                </div>
+                                                <div class="col-lg-6 col-md-6 col-12">
+                                                    <label for="profileEmail" class="form-label">Email address</label>
+                                                    <input type="email" class="form-control" id="profileEmail" name="ProfileEmail" placeholder="Enter your email">
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                                <!-- ==================== COMPANY PROFILE PANE ==================== -->
+                                <div class="acp-pane" id="pane-companyProfile">
+                                    <div class="row gx-4 gy-3">
+
+                                        <!-- Company logo lives on the invoice only -- no separate company profile logo -->
+                                        <div class="col-lg-4 col-md-6 col-12">
+                                            <div class="logo-section-title">Logo on Invoice</div>
+                                            <div class="shape-toggle">
+                                                <label><input type="radio" name="invoiceLogoShape" value="square" checked> Square</label>
+                                                <label><input type="radio" name="invoiceLogoShape" value="rectangle"> Rectangle</label>
+                                            </div>
+                                            <div class="d-flex align-items-start gap-3 flex-wrap">
+                                                <div class="logo-preview clickable" id="invoiceLogoPreview" title="Click to upload">No logo selected</div>
+                                                <div>
+                                                    <div class="logo-actions">
+                                                        <button type="button" class="btn btn-primary btn-sm" id="btnChooseInvoiceLogo">Select Image</button>
+                                                        <button type="button" class="btn btn-primary btn-sm" id="btnEditInvoiceLogo" disabled>Crop / Adjust</button>
+                                                    </div>
+                                                    <div class="logo-hint">Choose a shape, then crop the image to fit it. Rectangle exports at 200&times;50 px.</div>
+                                                    <input type="file" id="invoiceLogoInput" accept="image/*" hidden>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- UPI ID + QR code for invoice payments. QR is shown as-is (never cropped)
+                                        so the scannable code isn't distorted. Saved server-side as images/qrcode.jpg -->
+                                        <div class="col-lg-4 col-md-6 col-12">
+                                            <div class="logo-section-title">UPI ID &amp; QR Code</div>
+                                            <div class="mb-2">
+                                                <label for="upiId" class="form-label">UPI ID</label>
+                                                <input type="text" class="form-control" id="upiId" name="UPIId" placeholder="yourname@upi">
+                                            </div>
+                                            <div class="d-flex align-items-start gap-3 flex-wrap">
+                                                <div class="logo-preview qr clickable" id="qrCodePreview" title="Click to upload"><i class="fa-solid fa-qrcode" style="font-size:30px;"></i></div>
+                                                <div>
+                                                    <div class="logo-actions">
+                                                        <button type="button" class="btn btn-primary btn-sm" id="btnChooseQrCode">Select Image</button>
+                                                    </div>
+                                                    <div class="logo-hint">JPG image, shown as uploaded. Saved as qrcode.jpg.</div>
+                                                    <input type="file" id="qrCodeInput" accept="image/jpeg" hidden>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Digital signature, used on invoices/quotations. Fixed export size 180x55 px,
+                                        PNG or JPEG accepted, saved server-side as images/digitalsignature.png -->
+                                        <div class="col-lg-4 col-md-6 col-12">
+                                            <div class="logo-section-title">Digital Signature</div>
+                                            <div class="d-flex align-items-start gap-3 flex-wrap">
+                                                <div class="logo-preview sig clickable" id="signaturePreview" title="Click to upload"><i class="fa-solid fa-signature" style="font-size:20px;"></i></div>
+                                                <div>
+                                                    <div class="logo-actions">
+                                                        <button type="button" class="btn btn-primary btn-sm" id="btnChooseSignature">Select Image</button>
+                                                        <button type="button" class="btn btn-primary btn-sm" id="btnEditSignature" disabled>Crop / Adjust</button>
+                                                    </div>
+                                                    <div class="logo-hint">PNG or JPEG. Crop fits 180&times;55 px, saved as digitalsignature.png.</div>
+                                                    <input type="file" id="signatureInput" accept="image/png,image/jpeg" hidden>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="w-100"></div>
+
+                                        <!-- Row 1: Company Name, Address, City -->
+                                        <div class="col-lg-4 col-md-6 col-12">
+                                            <label for="companyNameField" class="form-label">Company Name <span class="text-danger">*</span></label>
+                                            <input type="text" class="form-control" id="companyNameField" name="CompanyName" placeholder="Enter Company Name" required>
+                                        </div>
+                                        <div class="col-lg-4 col-md-6 col-12">
+                                            <label for="companyaddress" class="form-label">Address</label>
+                                            <textarea class="form-control" placeholder="Enter Company Address" id="companyaddress" name="Address" rows="2"></textarea>
+                                        </div>
+                                        <div class="col-lg-4 col-md-6 col-12">
+                                            <label for="companycity" class="form-label">City</label>
+                                            <input type="text" class="form-control" placeholder="Enter City" id="companycity" name="City">
+                                        </div>
+
+                                        <!-- Row 2: Delivery Address, State, Pin code -->
+                                        <div class="col-lg-4 col-md-6 col-12">
+                                            <label for="deliveryaddress" class="form-label">Delivery Address</label>
+                                            <textarea class="form-control" placeholder="Enter Delivery Address" id="deliveryaddress" name="DeliveryAddress" rows="2"></textarea>
+                                        </div>
+                                        <div class="col-lg-4 col-md-6 col-12">
+                                            <label for="companystate" class="form-label">State</label>
+                                            <div class="dropdown">
+                                                <select class="form-control" id="companystate" name="State">
+                                                    <option value="" disabled selected>Select State</option>
+                                                    <option value="Andhra Pradesh">Andhra Pradesh</option>
+                                                    <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+                                                    <option value="Assam">Assam</option>
+                                                    <option value="Bihar">Bihar</option>
+                                                    <option value="Chhattisgarh">Chhattisgarh</option>
+                                                    <option value="Goa">Goa</option>
+                                                    <option value="Gujarat">Gujarat</option>
+                                                    <option value="Haryana">Haryana</option>
+                                                    <option value="Himachal Pradesh">Himachal Pradesh</option>
+                                                    <option value="Jharkhand">Jharkhand</option>
+                                                    <option value="Karnataka">Karnataka</option>
+                                                    <option value="Kerala">Kerala</option>
+                                                    <option value="Madhya Pradesh">Madhya Pradesh</option>
+                                                    <option value="Maharashtra">Maharashtra</option>
+                                                    <option value="Manipur">Manipur</option>
+                                                    <option value="Meghalaya">Meghalaya</option>
+                                                    <option value="Mizoram">Mizoram</option>
+                                                    <option value="Nagaland">Nagaland</option>
+                                                    <option value="Odisha">Odisha</option>
+                                                    <option value="Punjab">Punjab</option>
+                                                    <option value="Rajasthan">Rajasthan</option>
+                                                    <option value="Sikkim">Sikkim</option>
+                                                    <option value="Tamil Nadu">Tamil Nadu</option>
+                                                    <option value="Telangana">Telangana</option>
+                                                    <option value="Tripura">Tripura</option>
+                                                    <option value="Uttar Pradesh">Uttar Pradesh</option>
+                                                    <option value="Uttarakhand">Uttarakhand</option>
+                                                    <option value="West Bengal">West Bengal</option>
+                                                </select>
+                                                <i class="fas fa-chevron-down dropdown-arrow"></i>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-4 col-md-6 col-12">
+                                            <label for="companypincode" class="form-label">Pin code</label>
+                                            <input type="text" class="form-control" placeholder="Enter Pincode" id="companypincode" name="Pincode" maxlength="6" inputmode="numeric" pattern="[0-9]*">
+                                        </div>
+
+                                        <!-- Row 3: Contact Person, Designation, Contact No. -->
+                                        <div class="col-lg-4 col-md-6 col-12">
+                                            <label for="contactPerson" class="form-label">Contact Person<span class="text-danger">*</span></label>
+                                            <input type="text" class="form-control" placeholder="Enter Contact Person" id="contactPerson" name="ContactPerson" required>
+                                        </div>
+                                        <div class="col-lg-4 col-md-6 col-12">
+                                            <label for="designation" class="form-label">Designation</label>
+                                            <input type="text" class="form-control" placeholder="Enter Designation" id="designation" name="Designation">
+                                        </div>
+                                        <div class="col-lg-4 col-md-6 col-12">
+                                            <label for="contactNumber" class="form-label">Contact No.</label>
+                                            <input type="text" class="form-control" placeholder="Enter Contact Number" id="contactNumber" name="CompanyContactNumber" maxlength="10" inputmode="numeric" pattern="[0-9]*">
+                                        </div>
+
+                                        <!-- Row 4: GST Customer, CIN -->
+                                        <div class="col-lg-4 col-md-6 col-12">
+                                            <label for="gstCustomer" class="form-label">GST Customer</label>
+                                            <div class="dropdown">
+                                                <select class="form-control" id="gstCustomer" name="GSTCustomer">
+                                                    <option value="No" selected>No</option>
+                                                    <option value="Yes">Yes</option>
+                                                </select>
+                                                <i class="fas fa-chevron-down dropdown-arrow"></i>
+                                            </div>
+                                        </div>
+
+
+                                        <!-- Row 5: Party GST No., Website, Financial Year -->
+                                        <div class="col-lg-4 col-md-6 col-12">
+                                            <label for="gstTextBox" class="form-label">Party GST No. <span class="text-danger" id="gstRequiredMark" style="display:none;">*</span></label>
+                                            <input type="text" class="form-control" id="gstTextBox" placeholder="Enter GST details" maxlength="15" disabled>
+                                        </div>
+                                        <div class="col-lg-4 col-md-6 col-12">
+                                            <label for="cinNumber" class="form-label">CIN</label>
+                                            <input type="text" class="form-control" placeholder="Enter CIN" id="cinNumber" name="CIN" maxlength="21" style="text-transform:uppercase;">
+                                        </div>
+
+                                        <div class="col-lg-4 col-md-6 col-12">
+                                            <label for="website" class="form-label">Website</label>
+                                            <input type="url" class="form-control" placeholder="Enter Company Website" id="website" name="WebsiteAddress">
+                                        </div>
+                                        <div class="col-lg-4 col-md-6 col-12">
+                                            <label for="financialYear" class="form-label">Financial Year</label>
+                                            <div class="dropdown">
+                                                <select class="form-control" id="financialYear" name="FinancialYear">
+                                                    <option value="26-27" selected>26-27</option>
+                                                    <option value="25-26">25-26</option>
+                                                    <option value="24-25">24-25</option>
+                                                </select>
+                                                <i class="fas fa-chevron-down dropdown-arrow"></i>
+                                            </div>
+                                        </div>
+
+                                        <!-- Row 6: Credit Term, Debit Term -->
+                                        <div class="col-lg-4 col-md-6 col-12">
+                                            <label for="creditTerm" class="form-label">Credit Term (Days)</label>
+                                            <input type="text" class="form-control" placeholder="Enter Credit Term" id="creditTerm" name="CreditTerm" maxlength="4" inputmode="numeric" pattern="[0-9]*">
+                                        </div>
+                                        <div class="col-lg-4 col-md-6 col-12">
+                                            <label for="debitTerm" class="form-label">Debit Term (Days)</label>
+                                            <input type="text" class="form-control" placeholder="Enter Debit Term" id="debitTerm" name="DebitTerm" maxlength="4" inputmode="numeric" pattern="[0-9]*">
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                                <!-- ==================== BANK INFORMATION PANE ==================== -->
+                                <div class="acp-pane" id="pane-bankInfo">
+                                    <div class="row gx-4 gy-3">
+
+                                        <div class="col-lg-4 col-md-6 col-12">
+                                            <label for="bankName" class="form-label">Bank Name <span class="text-danger">*</span></label>
+                                            <div class="bank-name-wrap">
+                                                <div class="bank-logo-chip" id="bankLogoChip"><i class="fa-solid fa-building-columns"></i></div>
+                                                <div class="dropdown">
+                                                    <select class="form-control" id="bankName" name="BankName" required>
+                                                        <option value="" selected>Select Bank</option>
+                                                    </select>
+                                                    <i class="fas fa-chevron-down dropdown-arrow"></i>
+                                                </div>
+                                            </div>
+                                            <div class="logo-hint">Choose from all major Indian banks.</div>
+                                        </div>
+
+                                        <div class="col-lg-4 col-md-6 col-12">
+                                            <label for="bankBranch" class="form-label">Bank Branch <span class="text-danger">*</span></label>
+                                            <input type="text" class="form-control" placeholder="Enter Bank Branch" id="bankBranch" name="BankBranch" required>
+                                        </div>
+
+                                        <div class="col-lg-4 col-md-6 col-12">
+                                            <label for="ifscCode" class="form-label">IFSC Code <span class="text-danger">*</span></label>
+                                            <input type="text" class="form-control" placeholder="Enter IFSC Code" id="ifscCode" name="IFSCCode" maxlength="11" style="text-transform:uppercase;" required>
+                                            <div class="ifsc-status" id="ifscStatus"></div>
+                                        </div>
+
+                                        <div class="col-lg-4 col-md-6 col-12">
+                                            <label for="accountNo" class="form-label">Account No <span class="text-danger">*</span></label>
+                                            <input type="text" class="form-control" placeholder="Enter Account Number" id="accountNo" name="AccountNo" required>
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                                <!-- Crop / Adjust Modal (shared by Profile Image, Company Logo & Invoice Logo) -->
+                                <div class="crop-modal-overlay" id="cropModal">
+                                    <div class="crop-modal-box">
+                                        <div class="crop-modal-head">
+                                            <span id="cropModalTitle">Adjust Image</span>
+                                            <span class="close" id="cropModalClose">&times;</span>
+                                        </div>
+                                        <div class="crop-modal-body">
+                                            <div class="crop-img-container">
+                                                <img id="cropImage" src="" alt="Crop preview">
+                                            </div>
+                                            <div class="crop-modal-controls">
+                                                <div>
+                                                    <button type="button" class="btn btn-sm btn-outline-secondary" id="zoomOut"><i class="fa-solid fa-magnifying-glass-minus"></i> Zoom Out</button>
+                                                    <button type="button" class="btn btn-sm btn-outline-secondary" id="zoomIn"><i class="fa-solid fa-magnifying-glass-plus"></i> Zoom In</button>
+                                                </div>
+                                                <div>
+                                                    <button type="button" class="btn btn-sm btn-outline-secondary" id="rotateLeft"><i class="fa-solid fa-rotate-left"></i></button>
+                                                    <button type="button" class="btn btn-sm btn-outline-secondary" id="rotateRight"><i class="fa-solid fa-rotate-right"></i></button>
+                                                </div>
+                                                <div>
+                                                    <button type="button" class="btn btn-sm btn-outline-secondary" id="flipH"><i class="fa-solid fa-left-right"></i> Flip H</button>
+                                                    <button type="button" class="btn btn-sm btn-outline-secondary" id="flipV"><i class="fa-solid fa-up-down"></i> Flip V</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="crop-modal-foot">
+                                            <button type="button" class="btn btn-cancel pos btn-sm" id="cropCancel">Cancel</button>
+                                            <button type="button" class="btn btn-success pos btn-sm" id="cropApply">Apply</button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Action Buttons -->
+                                <div class="col-md-12 col-12 text-start d-flex gap-2" style="margin-top: 15px; margin-bottom: 10px;">
+                                    <input type="button" value="Save &amp; Continue" id="btnSubmit" class="btn btn-success pos btn-sm">
+                                    <input type="button" value="Cancel" id="btnCancel" class="btn btn-cancel pos btn-sm">
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-left">
+            <p>Powered By inRGB Solutions Pvt Ltd.,</p>
+        </div>
+        <div class="footer-right">
+            <div class="social-icons">
+                <span class="social-icons-label">Follow Us</span>
+                <i class="fab fa-facebook"></i>
+                <i class="fab fa-youtube"></i>
+                <i class="fab fa-instagram"></i>
+            </div>
+        </div>
+    </footer>
+    <nav class="mobile-bottom-nav" id="mobileBottomNav">
+        <a href="../index.html" class="mnav-item active">
+            <i class="fa-solid fa-house"></i>
+            <span>Dashboard</span>
+        </a>
+        <a href="../addclient.html" class="mnav-item">
+            <i class="fa-solid fa-user-plus"></i>
+            <span>Customer</span>
+        </a>
+        <a href="../addinvoicing.html" class="mnav-fab" aria-label="Add Invoice">
+            <i class="fa-solid fa-plus"></i>
+        </a>
+        <a href="../addproduct.html" class="mnav-item">
+            <i class="fa-solid fa-box"></i>
+            <span>Add Product</span>
+        </a>
+        <a href="login.html?loggedout=1" class="mnav-item">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>Logout</span>
+        </a>
+    </nav>
+
+    <script src="js/account.js"></script>
+    <script src="js/loader.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/company_profile.js"></script>
+</body>
+
+</html>

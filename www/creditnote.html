@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartGST® - Accounting Software | Powered by inRGB® Solutions</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Datepicker CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/css/bootstrap-datepicker.min.css">
+
+    <!-- jQuery UI CSS -->
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/smoothness/jquery-ui.css">
+
+    <!-- Simple Pagination CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/simplePagination.js/1.6/simplePagination.css">
+    <link href="css/loader.css" rel="stylesheet" />
+    <!-- App CSS -->
+    <link href="css/styles.css" rel="stylesheet" />
+    <link href="css/responsive.css" rel="stylesheet" />
+    <link href="css/sidebar.css" rel="stylesheet" />
+
+    <!-- SweetAlert2 CSS + JS  (required for all Swal.fire() calls) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js"></script>
+
+    <!-- jQuery (single copy — load before Bootstrap and plugins) -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <!-- Bootstrap Bundle (includes Popper) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- jQuery UI -->
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+
+    <!-- Bootstrap Datepicker -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/js/bootstrap-datepicker.min.js"></script>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Simple Pagination -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/simplePagination.js/1.6/jquery.simplePagination.min.js"></script>
+
+    <!-- TinyMCE (local) -->
+    <script src="tinymce/js/tinymce/tinymce.min.js"></script>
+
+    <!-- =========================================================
+         AUTO DATA-LABEL SCRIPT
+         Keeps the mobile "card view" labels (S.No, Description, ...)
+         working on #tbleffect automatically:
+           1. Labels every row already in the table on page load.
+           2. Watches the <tbody> and auto-labels any row added later
+              (e.g. by the "Add" button in js/sales.js) — so sales.js
+              never needs to know about data-label at all.
+         Safe to reuse on any page that has a table with id="tbleffect".
+    ========================================================= -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            document.querySelectorAll("table#tbleffect").forEach(setupAutoLabels);
+        });
+
+        function setupAutoLabels(table) {
+            const headers = Array.from(table.querySelectorAll("thead th"))
+                .map(th => th.textContent.trim());
+
+            function labelRow(row) {
+                if (row.tagName !== "TR") return;
+                row.querySelectorAll("td").forEach(function (td, i) {
+                    if (headers[i] && !td.hasAttribute("data-label")) {
+                        td.setAttribute("data-label", headers[i]);
+                    }
+                });
+            }
+
+            // Label rows already present in the HTML
+            table.querySelectorAll("tbody tr").forEach(labelRow);
+
+            // Auto-label rows added later at runtime (Add button, AJAX, etc.)
+            const tbody = table.querySelector("tbody");
+            if (tbody && window.MutationObserver) {
+                new MutationObserver(function (mutations) {
+                    mutations.forEach(function (m) {
+                        m.addedNodes.forEach(labelRow);
+                    });
+                }).observe(tbody, { childList: true });
+            }
+        }
+    </script>
+
+</head>
+<body>
+
+    <div id="pageLoader" class="page-loader hidden" aria-hidden="true">
+        <img src="images/loading.gif" alt="Loading...">
+    </div>
+
+    <header>
+        <div class="menu-toggle" aria-label="Toggle navigation">
+            <span class="hamburger">?</span>
+        </div>
+        <div class="header-left">
+            <img src="images/logo.png" alt="Logo" width="200">
+        </div>
+        <div class="header-right">
+            <div class="header-fy-inline">
+                <label for="headerFinancialYear">Financial Year</label>
+                <select id="headerFinancialYear" name="headerFinancialYear">
+                    <option value="25-26" selected="">25-26</option>
+                    <option value="24-25">24-25</option>
+                    <option value="23-24">23-24</option>
+                </select>
+            </div>
+            <div class="header-profile-wrap">
+                <button type="button" class="header-icon-btn" id="headerProfileBtn" aria-label="Account menu" aria-expanded="false">
+                    <i class="fa-solid fa-circle-user"></i>
+                </button>
+                <ul class="header-profile-menu" id="headerProfileMenu">
+                    <li><a href="companyprofile.html"><i class="fa-solid fa-building"></i> Company Profile</a></li>
+                    <li><a href="#" id="change-password-link1"><i class="fa-solid fa-key"></i> Change Password</a></li>
+                    <li><a href="templete.html"><i class="fa-solid fa-cogs"></i> Template Setting</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <!-- Bootstrap Modal Structure -->
+    <div class="modal fade" id="myModal" tabindex="-1" aria-labelledby="modalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content modal-invoice">
+                <div class="modal-header">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" id="modalBody">
+                    <!-- External HTML content will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="overlay"></div>
+
+    <div class="top-menu">
+        <h2 class="top-menu-page-title">Credit Note</h2>
+        <div class="top-menu-right">
+
+            <a href="login.html?loggedout=1" id="logoutBtn">Logout » </a>
+            <div class="top-menu-item">
+                <a href=""> My Account <i class="fa-solid fa-caret-down"></i>  </a>
+                <ul class="top-submenu">
+                    <li><a href="companyprofile.html"><i class="fa-solid fa-building"></i>Company Profile</a></li>
+                    <li><a href="#" id="change-password-link"><i class="fa-solid fa-key"></i> Change Password</a></li>
+                    <li><a href="templete.html"><i class="fa-solid fa-cogs"></i>Template Setting</a></li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="profileModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Your Profile</h2>
+
+            <!-- Form for User Inputs -->
+            <form id="profileForm">
+                <div class="mb-3">
+                    <label for="userName" class="form-label">
+                        Full Name <span class="text-danger">*</span>
+                    </label>
+                    <input type="text" class="form-control" id="userName" placeholder="Enter your full name">
+                </div>
+                <div class="mb-3">
+                    <label for="userEmail" class="form-label">Email address <span class="text-danger">*</span></label>
+                    <input type="email" class="form-control" id="userEmail" placeholder="Enter your email" required>
+                </div>
+                <div class="mb-3">
+                    <label for="userMobile" class="form-label">Mobile Number<span class="text-danger">*</span></label>
+                    <input type="tel" class="form-control" id="userMobile" placeholder="Enter your mobile number" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Submit</button>
+            </form>
+
+            <!-- Success Alert (Hidden by default) -->
+            <div id="successAlert" class="alert alert-success mt-3" role="alert" style="display: none;">
+                Profile updated successfully!
+            </div>
+        </div>
+    </div>
+
+
+    <div id="changePasswordModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Change Password</h2>
+
+            <form id="changePasswordForm" novalidate>
+                <div class="mb-3 password-wrapper" id="oldPasswordWrapper">
+                    <label for="oldPassword" class="form-label">Old Password</label>
+                    <input type="password" class="form-control" id="oldPassword" required>
+                    <i class="fa-solid fa-eye-slash toggle-password" data-target="oldPassword"></i>
+                    <small class="pw-hint" id="oldPasswordHint"></small>
+                </div>
+                <div class="mb-3 password-wrapper" id="newPasswordWrapper">
+                    <label for="newPassword" class="form-label">New Password</label>
+                    <input type="password" class="form-control" id="newPassword" required minlength="6">
+                    <i class="fa-solid fa-eye-slash toggle-password" data-target="newPassword"></i>
+                    <small class="pw-hint" id="newPasswordHint"></small>
+                </div>
+                <div class="mb-3 password-wrapper" id="confirmPasswordWrapper">
+                    <label for="confirmPassword" class="form-label">Confirm Password</label>
+                    <input type="password" class="form-control" id="confirmPassword" required>
+                    <i class="fa-solid fa-eye-slash toggle-password" data-target="confirmPassword"></i>
+                    <small class="pw-hint" id="confirmPasswordHint"></small>
+                </div>
+                <button type="submit" class="btn btn-primary">Change Password</button>
+            </form>
+
+            <div id="passwordSuccessAlert" class="alert alert-success mt-3">Password changed successfully!</div>
+            <div id="passwordErrorAlert" class="alert alert-danger mt-3">New and Confirm Passwords do not match!</div>
+        </div>
+    </div>
+
+
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <nav class="mainnav">
+        <div class="sidebar-head">
+            <span class="sidebar-title">SmartGST™ Software</span>
+            <button class="sidebar-collapse-btn" id="sidebarCollapseBtn" aria-label="Collapse menu">
+                <i class="fa-solid fa-angles-left"></i>
+            </button>
+        </div>
+        <div class="company-profile">
+            <div class="company-logo">
+                <!--<a href="profile.html" class="profile-icon" title="Profile">
+                <i class="fa fa-user"></i>
+                        </a>-->
+                <img src="images/profile.gif" alt="" id="companyLogo">
+            </div>
+            <div class="company-name" id="companyName">inRGB Solution</div>
+        </div>
+        <ul>
+            <li><a href="../index.html"><i class="fa-solid fa-gauge"></i><span class="label">Dashboard</span></a></li>
+            <li>
+                <a href="#" class="has-submenu"><i class="fa-solid fa-users"></i><span class="label">Clients</span> <i class="fa-solid fa-caret-down"></i></a>
+                <ul class="submenu">
+                    <li><a href="../addclient.html">Add Client</a></li>
+                    <li><a href="viewclient.html">Clients Summary</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="#" class="has-submenu"><i class="fa-solid fa-truck"></i><span class="label">Vendors</span> <i class="fa-solid fa-caret-down"></i></a>
+                <ul class="submenu">
+                    <li><a href="../addvendor.html">Add Vendor</a></li>
+                    <li><a href="viewvendor.html">Venor Summary</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="#" class="has-submenu"><i class="fa-solid fa-box"></i><span class="label">Products</span> <i class="fa-solid fa-caret-down"></i></a>
+                <ul class="submenu">
+                    <li><a href="../addproduct.html">Add Product</a></li>
+                    <li><a href="viewproducts.html">Product Summary</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="#" class="has-submenu"><i class="fa-solid fa-cart-shopping"></i><span class="label">Sales</span> <i class="fa-solid fa-caret-down"></i></a>
+                <ul class="submenu">
+                    <li><a href="pos-billing.html">POS Billing</a></li>
+                    <li><a href="../addinvoicing.html">Add Invoice</a></li><li><a href="../addproinvoice.html">Add Proforma Invoice</a></li>
+                    <li><a href="../creditnote.html">Credit Note</a></li>
+                    <li><a href="receivablerpt.html">Receivables/Receipts</a></li>
+                    <li><a href="viewreceipts.html">Receipt Summary</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="#" class="has-submenu"><i class="fa-solid fa-basket-shopping"></i><span class="label">Purchase</span> <i class="fa-solid fa-caret-down"></i></a>
+                <ul class="submenu">
+                    <li><a href="../addpurchase.html">Add Purchase</a></li>
+                    <li><a href="../debitnote.html">Debit Note</a></li>
+                    <li><a href="../payableresipt.html">Payable/Receipts</a></li>
+                    <li><a href="../viewpayments.html">Receipt Summary</a></li>
+
+
+                </ul>
+            </li>
+            <li>
+                <a href="#" class="has-submenu"><i class="fa-solid fa-file-signature"></i><span class="label">Quotation</span> <i class="fa-solid fa-caret-down"></i></a>
+                <ul class="submenu">
+                    <li><a href="../addquote.html">Add Quotation</a></li>
+                    <li><a href="viewquote.html">Quotation Summary</a></li>
+                </ul>
+            </li>
+            <li><a href="viewinventory.html"><i class="fa-solid fa-warehouse"></i><span class="label">Inventory</span></a></li>
+            <li>
+                <a href="#" class="has-submenu">
+                    <i class="fa-solid fa-coins"></i>
+                    <span class="label">Expenses</span>
+                    <i class="fa-solid fa-caret-down"></i>
+                </a>
+                <ul class="submenu">
+                    <li>
+                        <a href="addexpenses.html" class="has-submenu"> Add Expenses  </a>
+
+                    </li>
+                    <li>
+                        <a href="viewexpenses.html" class="has-submenu">Expenses Summary  </a>
+
+                    </li>
+                </ul>
+            </li>
+            <li>
+                <a href="reports.html" class="has-submenu"><i class="fa-solid fa-chart-line"></i><span class="label">Reports</span> </a>
+
+            <li><a href="contact.html"><i class="fa-solid fa-envelope"></i><span class="label">Contact</span></a></li>
+            <li class="mobile-logout-item"><a href="login.html?loggedout=1"><i class="fa-solid fa-right-from-bracket"></i><span class="label">Logout</span></a></li>
+        </ul>
+    </nav>
+    <!-- ======================================================= ADD NEW CUSTOMER MODAL -->
+    <div id="addnewCustomer" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2 class="table-title">Add New Customer</h2>
+            <hr class="title-line">
+            <form id="addCustomerForm" novalidate>
+                <div class="row">
+                    <!-- Left Column -->
+                    <div class="col-md-6">
+                        <div class="row mb-3 invoiceaddnewcusmodel-row-mb-3">
+                            <div class="col-md-4 invoiceaddnewcusmodel-row-mb-3">
+                                <label for="customerName" class="form-label">
+                                    Customer Name <span class="text-danger">*</span>
+                                </label>
+                                <input type="text" class="form-control" id="customerName"
+                                       name="customerName" placeholder="Enter Customer Name">
+                            </div>
+                            <div class="col-md-4 invoiceaddnewcusmodel-row-mb-3">
+                                <label for="mobileNo" class="form-label">
+                                    Mobile No <span class="text-danger">*</span>
+                                </label>
+                                <input type="tel" class="form-control" id="mobileNo"
+                                       name="mobileNo" placeholder="Enter 10-digit Mobile No"
+                                       maxlength="10">
+                            </div>
+                            <div class="col-md-4 invoiceaddnewcusmodel-row-mb-3">
+                                <label for="gstNo" class="form-label">GST No</label>
+                                <input type="text" class="form-control" id="gstNo"
+                                       name="gstNo" placeholder="Enter GST No">
+                            </div>
+                        </div>
+                        <div class="row mb-3 invoiceaddnewcusmodel-row-mb-3">
+                            <div class="col-md-4 invoiceaddnewcusmodel-row-mb-3">
+                                <label for="city" class="form-label">City</label>
+                                <input type="text" class="form-control" id="city"
+                                       name="city" placeholder="Enter City">
+                            </div>
+                            <div class="col-md-4 invoiceaddnewcusmodel-row-mb-3">
+                                <label for="pinCode" class="form-label">Pin Code</label>
+                                <input type="text" class="form-control" id="pinCode"
+                                       name="pinCode" placeholder="Enter Pin Code">
+                            </div>
+                            <div class="col-md-4 invoiceaddnewcusmodel-row-mb-3">
+                                <label for="state" class="form-label">State</label>
+                                <input type="text" class="form-control" id="state"
+                                       name="state" placeholder="Enter State">
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Right Column -->
+                    <div class="col-md-6">
+                        <label for="address" class="form-label">Address</label>
+                        <textarea class="form-control" id="address" name="address"
+                                  rows="5" placeholder="Enter Address"></textarea>
+                    </div>
+                </div>
+                <button type="submit" class="btn-add">
+                    <i class="fa-solid fa-plus"></i> Add Customer
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ======================================================= ADD NEW PRODUCT MODAL
+         FIX: this modal used to be nested INSIDE <label for="searchBox"> down in the
+         product-entry row. A <label> can't properly contain a whole modal/form —
+         that nesting broke the modal's layout/behaviour. It now lives here as its
+         own top-level block, as a sibling of #addnewCustomer above, exactly the
+         way a modal is supposed to be structured.
+    -->
+    <div id="addnewproduct" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2 class="table-title">Add New Product</h2>
+            <hr class="title-line">
+            <form id="addProductForm" novalidate>
+                <div class="row">
+                    <!-- Left Column -->
+                    <div class="col-md-6">
+                        <div class="row mb-3 invoiceaddnewproductmodel-row-mb-3">
+                            <div class="col-md-4 invoiceaddnewproductmodel-row-mb-3">
+                                <label for="productCode" class="form-label">
+                                    Product Code <span class="text-danger">*</span>
+                                </label>
+                                <input type="text" class="form-control" id="productCode"
+                                       name="productCode" placeholder="Enter Product Code">
+                            </div>
+                            <div class="col-md-4 invoiceaddnewproductmodel-row-mb-3">
+                                <label for="hsnCode" class="form-label">
+                                    HSN Code <span class="text-danger">*</span>
+                                </label>
+                                <input type="text" class="form-control" id="hsnCode"
+                                       name="hsnCode" placeholder="Enter HSN Code" maxlength="8">
+                            </div>
+                            <div class="col-md-4 invoiceaddnewproductmodel-row-mb-3">
+                                <label for="serialNumber" class="form-label">Serial Number</label>
+                                <input type="text" class="form-control" id="serialNumber"
+                                       name="serialNumber" placeholder="Enter Serial Number">
+                            </div>
+                        </div>
+                        <div class="row mb-3 invoiceaddnewproductmodel-row-mb-3">
+                            <div class="col-md-4 invoiceaddnewproductmodel-row-mb-3">
+                                <label for="unitPrice" class="form-label">
+                                    Unit Price (?) <span class="text-danger">*</span>
+                                </label>
+                                <input type="number" class="form-control" id="unitPrice"
+                                       name="unitPrice" placeholder="Enter Unit Price" min="0" step="0.01">
+                            </div>
+                            <div class="col-md-4 invoiceaddnewproductmodel-row-mb-3">
+                                <label for="gstPercent" class="form-label">
+                                    GST % <span class="text-danger">*</span>
+                                </label>
+                                <select class="form-control" id="gstPercent" name="gstPercent">
+                                    <option value="">Select GST %</option>
+                                    <option value="0">0%</option>
+                                    <option value="5">5%</option>
+                                    <option value="12">12%</option>
+                                    <option value="18">18%</option>
+                                    <option value="28">28%</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4 invoiceaddnewproductmodel-row-mb-3">
+                                <label for="stockQuantity" class="form-label">Stock Quantity</label>
+                                <input type="number" class="form-control" id="stockQuantity"
+                                       name="stockQuantity" placeholder="Enter Stock Quantity" min="0">
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Right Column -->
+                    <div class="col-md-6">
+                        <label for="productDescription" class="form-label">
+                            Product Description <span class="text-danger">*</span>
+                        </label>
+                        <textarea class="form-control" id="productDescription" name="productDescription"
+                                  rows="5" placeholder="Enter Product Description"></textarea>
+                    </div>
+                </div>
+                <button type="submit" class="btn-add">
+                    <i class="fa-solid fa-plus"></i> Add Product
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ======================================================= MAIN CONTENT -->
+    <div class="container">
+        <div class="row mt-4">
+            <form id="complaintForm" novalidate>
+
+                <!-- Invoice Details card -->
+                <div class="card h-auto">
+                    <div class="card-header bg-secondary text-white d-flex align-items-center">
+                        <h5 class="dashboard-title mb-0">Invoice Details</h5>
+                    </div>
+
+                    <div class="row mt-4 gx-4 gy-3 align-items-center" style="padding-bottom:0">
+
+                        <!-- Left: Customer selection -->
+                        <div class="col-md-16 col-12">
+                            <div class="row gx-3">
+
+
+
+
+                                <div class="col-md-8 col-12 align-self-start">
+                                    <div class="row">
+                                        <div class="col-md-4 col-12 mb-3 invoicerightcol-md-4col-12mb-3">
+                                            <label for="invoiceNo" class="form-label">
+                                                <strong>Select Customer <span class="text-danger">*</span></strong>
+                                            </label>
+                                            <div class="position-relative">
+                                                <div class="input-group">
+                                                    <input type="text" id="searchBox1" class="form-control"
+                                                           placeholder="Search Customer...">
+                                                    <span class="input-group-text">
+                                                        <i class="fas fa-chevron-down dropdown-arrow"></i>
+                                                    </span>
+                                                </div>
+                                                <div id="autoCompleteList1" class="dropdown-results"></div>
+                                            </div>
+                                        </div>
+
+
+
+                                        <div class="col-md-4 col-12 mb-3 invoicerightcol-md-4col-12mb-3">
+                                            <label for="financialYears" class="form-label">
+                                                <strong>Selcet Invoice No.  <span class="text-danger">*</span></strong>
+                                            </label>
+                                            <div class="position-relative">
+                                                <div class="input-group">
+                                                    <input type="text" id="searchBox2" class="form-control"
+                                                           placeholder="Search Invoice No.">
+                                                    <span class="input-group-text">
+                                                        <i class="fas fa-chevron-down dropdown-arrow"></i>
+                                                    </span>
+                                                </div>
+                                                <div id="autoCompleteList2" class="dropdown-results"></div>
+                                            </div>
+                                        </div>
+
+
+
+
+                                        <div class="col-9 mb-0">
+
+                                            <div class="row">
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-12 mt-2">
+                                        <div class="addinvocie-buy-details">
+                                            <p>To: (Buyer)</p>
+                                            <h3><strong>inRGB Solutions Pvt Ltd.</strong></h3>
+                                            <p>Salem, Tamil Nadu 636005, India</p>
+                                            <p>Mobile No: 9738382759, GST No: 33NDMCDFD322M</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Right: Invoice meta -->
+                                <div class="col-md-4 col-12">
+                                    <div class="row">
+                                        <div class="col-md-4 col-12 mb-3 invoicerightcol-md-4col-12mb-3">
+                                            <label for="invoiceNo" class="form-label">
+                                                <strong>Invoice No <span class="text-danger">*</span></strong>
+                                            </label>
+                                            <input type="text" id="invoiceNo" class="form-control" placeholder="Invoice No">
+                                        </div>
+                                        <div class="col-md-4 col-12 mb-3 invoicerightcol-md-4col-12mb-3">
+                                            <label for="financialYears" class="form-label">
+                                                <strong>Financial Year <span class="text-danger">*</span></strong>
+                                            </label>
+                                            <div class="dropdown">
+                                                <select class="form-control" id="financialYears" name="financialYears">
+                                                    <option value="" disabled selected>Select Year</option>
+                                                    <option value="25-26" selected>25-26</option>
+                                                    <option value="24-25">24-25</option>
+                                                    <option value="23-24">23-24</option>
+                                                </select>
+                                                <i class="fas fa-chevron-down dropdown-arrow"></i>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4 col-12 mb-3 invoicerightcol-md-4col-12mb-3">
+                                            <label for="invoiceDate" class="form-label">
+                                                <strong>Invoice Date <span class="text-danger">*</span></strong>
+                                            </label>
+                                            <div class="input-group">
+                                                <input type="text" id="invoiceDate" class="form-control datepicker"
+                                                       placeholder="Select Date" readonly>
+                                                <span class="input-group-text"><i class="fas fa-calendar-alt"></i></span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                        </div><!-- /row -->
+                    </div><!-- /card -->
+                    <!-- Product add row -->
+                    <div class="row" id="tblclientdetails">
+                        <div class="col-12">
+                            <div class="product-box">
+                                <div class="add-cart-group add-cart-group-prodcode">
+                                    <label for="searchBox">
+                                        Product Code: <span class="text-danger">*</span>
+
+
+                                    </label>
+
+                                    <div class="position-relative">
+                                        <div class="input-group">
+                                            <input type="text" id="searchBox" class="form-control form-control-addcart"
+                                                   placeholder="Type to search product...">
+                                            <span class="input-group-text">
+                                                <i class="fas fa-chevron-down dropdown-arrow"></i>
+                                            </span>
+                                        </div>
+                                        <div id="autoCompleteprodcode" class="dropdown-results"></div>
+                                    </div>
+                                </div>
+                                <div class="add-cart-group add-cart-group-50">
+                                    <label for="txtunitprice">
+                                        Unit Price: <span class="text-danger">*</span>
+                                    </label>
+                                    <input type="text" id="txtunitprice" class="form-controls"
+                                           placeholder="Enter unit price">
+                                </div>
+                                <div class="add-cart-group add-cart-group-50">
+                                    <label for="txtqty">
+                                        Quantity: <span class="text-danger">*</span>
+                                    </label>
+                                    <input type="text" id="txtqty" class="form-controls"
+                                           placeholder="Enter quantity">
+                                </div>
+                                <div class="add-cart-group">
+                                    <label for="drpGSTRate">GST Rate:</label>
+                                    <div class="dropdown">
+                                        <select class="form-control-addcart" id="drpGSTRate" name="gstRate">
+                                            <option value="">-Select-</option>
+                                            <option value="28.00">28%</option>
+                                            <option value="18.00">18%</option>
+                                            <option value="12.00">12%</option>
+                                            <option value="5.00">5%</option>
+                                            <option value="3.00">3%</option>
+                                            <option value="0.50">0.5%</option>
+                                            <option selected value="0.00">0%</option>
+                                        </select>
+                                        <i class="fas fa-chevron-down dropdown-arrow"></i>
+                                    </div>
+                                </div>
+                                <div class="add-cart-group">
+                                    <label for="drpDiscount">Discount:</label>
+                                    <div class="dropdown">
+                                        <select class="form-control-addcart" id="drpDiscount" name="discount">
+                                            <option value="">-Select-</option>
+                                            <option selected value="0.00">0%</option>
+                                            <option value="5.00">5%</option>
+                                            <option value="10.00">10%</option>
+                                            <option value="15.00">15%</option>
+                                            <option value="20.00">20%</option>
+                                            <option value="25.00">25%</option>
+                                            <option value="30.00">30%</option>
+                                        </select>
+                                        <i class="fas fa-chevron-down dropdown-arrow"></i>
+                                    </div>
+                                </div>
+                                <div class="add-cart-group button-container">
+                                    <button id="btnAdd" type="button" class="btn-add">Add</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Invoice items table -->
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="table-responsive">
+                                <div class="table-container">
+                                    <table id="tbleffect">
+                                        <thead>
+                                            <tr>
+                                                <th>S.No</th>
+                                                <th>Description</th>
+                                                <th>HSN Code</th>
+                                                <th>Unit Price</th>
+                                                <th>Unit</th>
+                                                <th>Qty</th>
+                                                <th>Discount</th>
+                                                <th>GST</th>
+                                                <th>Amount</th>
+                                                <th>Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td data-label="S.No">1</td>
+                                                <td data-label="Description">Jane Smith</td>
+                                                <td data-label="HSN Code">5649</td>
+                                                <td data-label="Unit Price">4502</td>
+                                                <td data-label="Unit">No's</td>
+                                                <td data-label="Qty">2</td>
+                                                <td data-label="Discount">0.00</td>
+                                                <td data-label="GST">0.00</td>
+                                                <td data-label="Amount">384723</td>
+                                                <td data-label="Action">
+                                                    <div class="icon-container">
+                                                        <a href="#" onclick="confirmDelete(); return false;" class="Ladgerdelete">
+                                                            <i class="fa fa-trash" title="Delete"></i>
+                                                        </a>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td data-label="S.No">2</td>
+                                                <td data-label="Description">Jane Smith</td>
+                                                <td data-label="HSN Code">5649</td>
+                                                <td data-label="Unit Price">4502</td>
+                                                <td data-label="Unit">No's</td>
+                                                <td data-label="Qty">2</td>
+                                                <td data-label="Discount">0.00</td>
+                                                <td data-label="GST">0.00</td>
+                                                <td data-label="Amount">384723</td>
+                                                <td data-label="Action">
+                                                    <div class="icon-container">
+                                                        <a href="#" onclick="confirmDelete(); return false;" class="Ladgerdelete">
+                                                            <i class="fa fa-trash" title="Delete"></i>
+                                                        </a>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tax table + totals -->
+                    <div class="row mt-4">
+                        <div class="col-lg-6">
+                            <div class="table-responsive">
+                                <table id="tbltaxeffect">
+                                    <thead>
+                                        <tr>
+                                            <th>S.No</th>
+                                            <th>HSN Code</th>
+                                            <th colspan="2" class="central-tax tax-column">Central Tax</th>
+                                            <th colspan="2">State Tax</th>
+                                            <th colspan="2">IGST Tax</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>1</td>
+                                            <td>52095120</td>
+                                            <td>6%</td>
+                                            <td>245</td>
+                                            <td>6%</td>
+                                            <td>245</td>
+                                            <td>12%</td>
+                                            <td>0</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="mt-3">
+                                <label for="proddescription" class="form-label">
+                                    <strong>Additional Note</strong>
+                                </label>
+                                <textarea class="form-control" id="proddescription" name="proddescription"
+                                          rows="4" placeholder="Enter Additional Note"></textarea>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div id="grandtotalAjaxPanel" class="invoice-summary">
+                                <div class="invoice-row">
+                                    <div class="invoice-label">Taxable Amount:</div>
+                                    <div class="invoice-value"><span id="lblsubtotal">?0.00</span></div>
+                                </div>
+                                <div class="invoice-row">
+                                    <div class="invoice-label">
+                                        <span id="lblcst">CGST: ?0.00</span>
+                                        <span id="lblsgst">SGST: ?0.00</span>
+                                        <span id="lblIgst">IGST: ?0.00</span> — GST Amount:
+                                    </div>
+                                    <div class="invoice-value"><span id="lblgrandgstamount">?0.00</span></div>
+                                </div>
+                                <div class="invoice-row">
+                                    <div class="invoice-label">Round off:</div>
+                                    <div class="invoice-value"><span id="lblnetpay">?0.00</span></div>
+                                </div>
+                                <div class="invoice-row total">
+                                    <div class="invoice-label">Total Amount:</div>
+                                    <div class="invoice-value red-text"><span id="lblroundedOff">?0.00</span></div>
+                                </div>
+                                <div class="invoice-row">
+                                    <div class="invoice-label">Discount Amount:</div>
+                                    <div class="invoice-value"><span id="lbldiscountamount">?0.00</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Save buttons -->
+                    <div class="row mt-4">
+                        <div class="col-lg-12 d-flex gap-2">
+                                <div class="add-cart-button-group">
+                                <button id="btnAdd1" type="button" class="finalbtn-add">
+                                    <i class="fa-solid fa-floppy-disk"></i> Save
+                                </button>
+                            </div>
+                            <div class="add-cart-button-group">
+                                <button id="btnAdd2" type="button" class="finalbtn-add">
+                                    <i class="fa-solid fa-print"></i> Save &amp; Print
+                                </button>
+                            </div>
+                            <div class="add-cart-button-group">
+                                <button id="btnCancelInvoice" type="button" class="finalbtn-add">
+                                    <i class="fa-solid fa-cancel"></i> Cancel
+                                </button>
+                            </div>
+                            <div class="add-cart-button-group">
+                                <button id="btnSaveDraft" type="button" class="finalbtn-add">
+                                    <i class="fa-solid fa-floppy-disk"></i> Save Draft
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ======================================================= FOOTER -->
+    <footer class="footer">
+        <div class="footer-left">
+            <p class="powered-by">
+                Powered By
+                <a href="https://inrgb.solutions/" target="_blank">
+                    <label>inRGB Solutions Pvt Ltd.</label>
+                </a>
+            </p>
+        </div>
+        <div class="footer-right">
+            <div class="social-icons">
+                <span class="social-icons-label">Follow Us</span>
+                <i class="fab fa-facebook"></i>
+                <i class="fab fa-youtube"></i>
+                <i class="fab fa-instagram"></i>
+            </div>
+        </div>
+    </footer>
+    <nav class="mobile-bottom-nav" id="mobileBottomNav">
+        <a href="../index.html" class="mnav-item active">
+            <i class="fa-solid fa-house"></i>
+            <span>Dashboard</span>
+        </a>
+        <a href="../addclient.html" class="mnav-item">
+            <i class="fa-solid fa-user-plus"></i>
+            <span>Customer</span>
+        </a>
+        <a href="../addinvoicing.html" class="mnav-fab" aria-label="Add Invoice">
+            <i class="fa-solid fa-plus"></i>
+        </a>
+        <a href="../addproduct.html" class="mnav-item">
+            <i class="fa-solid fa-box"></i>
+            <span>Add Product</span>
+        </a>
+        <a href="login.html?loggedout=1" class="mnav-item">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>Logout</span>
+        </a>
+    </nav>
+
+    <!-- App JS (load last) -->
+    <script src="js/sales.js"></script>
+    <script src="js/loader.js"></script>
+    <script src="js/Change pass.js"></script>
+
+</body>
+</html>

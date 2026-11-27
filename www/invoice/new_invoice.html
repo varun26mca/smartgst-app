@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Tax Invoice - IN-1</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #4a4a4a;
+    padding: 30px 0;
+  }
+  .page {
+    max-width: 900px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 40px 50px;
+  }
+
+  /* Header */
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 25px;
+  }
+  .logo-block { display: flex; align-items: center; gap: 12px; }
+  .logo-block img { height: 55px; }
+  .logo-text .brand { font-size: 24px; font-weight: bold; color: #2b3a67; letter-spacing: 0.5px; }
+  .logo-text .tagline { font-size: 10px; letter-spacing: 2px; color: #888; }
+  .invoice-title { text-align: right; }
+  .invoice-title .original { font-size: 11px; color: #333; margin-bottom: 4px; }
+  .invoice-title h1 { font-size: 22px; letter-spacing: 1px; color: #222; }
+  .invoice-title .invnum { font-size: 22px; font-weight: bold; color: #1f2f5c; }
+
+  /* Amount Due bar */
+  .amount-due {
+    background: #1f2f5c;
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 20px;
+    font-size: 14px;
+    margin-bottom: 25px;
+  }
+  .amount-due strong { font-size: 15px; }
+
+  /* Top info section */
+  .top-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 25px;
+  }
+  .company-info { max-width: 55%; font-size: 12px; line-height: 1.6; color: #333; }
+  .company-info .name { font-weight: bold; font-size: 14px; margin-bottom: 4px; }
+  .company-info .link { color: #2b6cb0; }
+
+  .meta-table { font-size: 12px; color: #333; }
+  .meta-table div { display: flex; justify-content: space-between; gap: 25px; padding: 2px 0; }
+  .meta-table .label { color: #444; }
+  .meta-table .value { font-weight: bold; text-align: right; }
+
+  /* Client / Ship To */
+  .parties {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    gap: 40px;
+  }
+  .party { flex: 1; font-size: 12px; line-height: 1.6; color: #333; }
+  .party .label { color: #555; font-size: 11px; margin-bottom: 2px; }
+  .party .name { font-weight: bold; font-size: 14px; color: #1f2f5c; margin-bottom: 4px; }
+  .party .link { color: #2b6cb0; }
+  .party .field-label { color: #2b6cb0; font-weight: bold; }
+
+  /* Items table */
+  table.items {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 15px;
+    font-size: 12px;
+  }
+  table.items thead th {
+    background: #1f2f5c;
+    color: #fff;
+    padding: 8px 10px;
+    text-align: left;
+    font-weight: normal;
+  }
+  table.items thead th.num { text-align: right; }
+  table.items tbody td {
+    padding: 10px;
+    border-bottom: 1px solid #e0e0e0;
+    vertical-align: top;
+    color: #333;
+  }
+  table.items tbody td.num { text-align: right; }
+  table.items .item-title { color: #2b6cb0; font-weight: bold; }
+  table.items .item-desc { color: #777; font-size: 11px; }
+  table.items .igst-pct { display: block; color: #777; font-size: 10px; }
+
+  .total-row td {
+    font-weight: bold;
+    border-top: 2px solid #1f2f5c;
+    border-bottom: none !important;
+    padding-top: 10px;
+  }
+
+  /* Bank + totals section */
+  .bottom-section {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px;
+    gap: 30px;
+  }
+  .bank-info { font-size: 12px; line-height: 1.7; color: #333; max-width: 55%; }
+  .bank-info b { color: #222; }
+
+  .totals { font-size: 12px; min-width: 260px; }
+  .totals div { display: flex; justify-content: space-between; padding: 3px 0; }
+  .totals .label { color: #333; }
+  .totals .value { font-weight: bold; }
+  .totals .grand { border-top: 1px solid #ccc; padding-top: 6px; }
+  .totals .words { color: #2b6cb0; font-weight: bold; text-align: right; }
+
+  /* Payment QR */
+  .payment-section {
+    margin-top: 25px;
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+  }
+  .qr-box { text-align: center; font-size: 11px; color: #333; }
+  .qr-box img { width: 110px; height: 110px; display: block; margin-bottom: 6px; }
+  .payment-icons { margin-top: 8px; }
+  .payment-icons img { height: 18px; margin-right: 6px; }
+
+  /* Terms + signature */
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 40px;
+    border-top: 1px solid #ddd;
+    padding-top: 20px;
+    font-size: 11px;
+    color: #444;
+  }
+  .terms { max-width: 60%; line-height: 1.6; }
+  .terms h4 { font-size: 12px; margin-bottom: 8px; color: #222; }
+  .terms .note { font-style: italic; margin-bottom: 6px; }
+
+  .signature-block { text-align: center; }
+  .signature-block img { max-height: 60px; margin-bottom: 4px; }
+  .signature-block .sig-label { font-size: 10px; border-top: 1px solid #999; padding-top: 4px; width: 160px; }
+  .signature-block .provider { color: #2b6cb0; font-size: 11px; margin-top: 8px; }
+</style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- Header -->
+    <div class="header">
+      <div class="logo-block">
+        <img src="images\logo.gif" alt="Company Logo">
+        <div class="logo-text">
+         </div>
+      </div>
+      <div class="invoice-title">
+        <div class="original">Original for Recipient</div>
+        <h1>TAX INVOICE</h1>
+        <div class="invnum">IN-1</div>
+      </div>
+    </div>
+
+    <!-- Amount Due -->
+    <div class="amount-due">
+      <span>Amount Due:</span>
+      <strong>₹1,18,000.00</strong>
+    </div>
+
+    <!-- Top Info -->
+    <div class="top-info">
+      <div class="company-info">
+        <div class="name">V K Control System Private Limited</div>
+        <div>Nirmal Vijay, Panchshil Square, Tapovan Road, Camp, Amravati, MH (27) 444602, IN</div>
+        <div class="link">sales@sleekbill.in</div>
+        <div>GSTIN: 27AAFCV2449G1Z7 LUT Bond No.: 123456789</div>
+        <div>PAN: AAFCV2449G CIN No.: 987654321 CST No.: 27AA1254632</div>
+        <div>FSSAI No.: FSMH27 TAN: AAFCV2449G D.L. No.: DL78986</div>
+        <div>Website: <span class="link">www.sleekbill.in</span> Contact Name: Vicky Kalbande</div>
+      </div>
+
+      <div class="meta-table">
+        <div><span class="label">Issue Date:</span><span class="value">02 - Oct - 2024</span></div>
+        <div><span class="label">Due Date:</span><span class="value">02 - Oct - 2024</span></div>
+        <div><span class="label">Dispatch From:</span><span class="value">1285</span></div>
+        <div><span class="label">Dispatch Date:</span><span class="value">01 - Oct - 2024</span></div>
+        <div><span class="label">Place of Supply:</span><span class="value">DL (07)</span></div>
+        <div><span class="label">Vendor Code:</span><span class="value">1010</span></div>
+      </div>
+    </div>
+
+    <!-- Client / Ship To -->
+    <div class="parties">
+      <div class="party">
+        <div class="label">Client Name</div>
+        <div class="name">Same State GST Client</div>
+        <div>Kovid</div>
+        <div>Hinjewadi - Wakad Road, Hinjewadi , Pune, MH (27) 444602, IN</div>
+        <div class="link">sales@sleekbill.in 9168696090</div>
+        <div>GSTIN: 27AAFCV2449G1Z7 PAN: AAFCV2449G</div>
+      </div>
+
+      <div class="party">
+        <div class="label">Ship To</div>
+        <div class="name">Same State Other State Shipping</div>
+        <div>Kovid</div>
+        <div>Delhi Address, New Delhi, DL (07) 100100, IN</div>
+        <br>
+        <div><span class="field-label">Vehicle No.</span> MH27GH7271 <span class="field-label">Ship by</span> Road</div>
+        <div><span class="field-label">Transporter Name</span> Global Transport</div>
+      </div>
+    </div>
+
+    <!-- Items table -->
+    <table class="items">
+      <thead>
+        <tr>
+          <th class="num">S.No</th>
+          <th>Item Description</th>
+          <th>HSN/SAC</th>
+          <th class="num">Qty UoM</th>
+          <th class="num">Price (₹)</th>
+          <th class="num">Taxable Value (₹)</th>
+          <th class="num">IGST (₹)</th>
+          <th class="num">Amount (₹)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="num">1</td>
+          <td>
+            <div class="item-title">Hard Rubber 18% Item</div>
+            <div class="item-desc">other than waste and scrap; articles of hard rubber</div>
+          </td>
+          <td>4017</td>
+          <td class="num">1<br><span class="item-desc">MTS</span></td>
+          <td class="num">1,00,000.00</td>
+          <td class="num">1,00,000.00</td>
+          <td class="num">18,000.00<span class="igst-pct">18%</span></td>
+          <td class="num">1,18,000.00</td>
+        </tr>
+        <tr class="total-row">
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td class="num">Total @18%</td>
+          <td class="num">1,00,000.00</td>
+          <td class="num">18,000.00</td>
+          <td class="num">1,18,000.00</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Bottom section: bank + totals -->
+    <div class="bottom-section">
+      <div class="bank-info">
+        <div><b>Account Holder Name:</b> V K CONTROL SYSTEM PRIVATE LIMITED</div>
+        <div><b>Bank Name:</b> ICICI LTD.</div>
+        <div><b>Account Number:</b> 696905600545</div>
+        <div><b>Branch Name:</b> JAY STHAMBH, AMRAVATI</div>
+        <div><b>IFSC Code:</b> ICIC0006969</div>
+      </div>
+
+      <div class="totals">
+        <div><span class="label">Total Taxable Value</span><span class="value">₹1,00,000.00</span></div>
+        <div><span class="label">Total Tax Amount</span><span class="value">₹18,000.00</span></div>
+        <div class="grand"><span class="label">Total Value (in figure)</span><span class="value">₹1,18,000</span></div>
+        <div><span class="label">Total Value (in words)</span></div>
+        <div class="words">₹ One Lakh Eighteen Thousand Only</div>
+      </div>
+    </div>
+
+    <!-- Payment QR -->
+    <div class="payment-section">
+      <div class="qr-box">
+        <div style="font-weight:bold; margin-bottom:4px;">PAYMENT QR CODE</div>
+        <img src="images/paymentqr.png" alt="Payment QR Code">
+        <div>UPI ID:</div>
+        <div>9890968677@okbizaxis</div>
+      </div>
+    </div>
+
+    <!-- Footer: Terms + Signature -->
+    <div class="footer">
+      <div class="terms">
+        <h4>Terms &amp; Conditions</h4>
+        <div class="note">Note for Invoice</div>
+        <div>1. Check the invoice amount and confirm.</div>
+        <div>2. Payment should be made to the mentioned account only.</div>
+        <div>3. The 30-day return policy is applicable to non-broken products only.</div>
+      </div>
+
+      <div class="signature-block">
+        <img src="images/digitalsignature.png" alt="Signature">
+        <div class="sig-label">For, Company Name</div>
+        <div class="provider">Provider Signature</div>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>

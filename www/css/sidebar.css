@@ -1,0 +1,810 @@
+:root {
+    --sidebar-width: 220px;
+    --sidebar-collapsed-width: 64px;
+    --sidebar-bg: #1e1e1e;
+    --sidebar-bg-hover: #333333;
+    --sidebar-border: #2c2c2c;
+    --sidebar-text: #e6e6e6;
+    --sidebar-accent: #0a75c7;
+}
+
+body {
+    transition: padding-left 0.3s ease-in-out;
+}
+
+@media (min-width: 769px) {
+    body {
+        padding-left: var(--sidebar-width);
+    }
+
+        body.sidebar-collapsed {
+            padding-left: var(--sidebar-collapsed-width);
+        }
+}
+
+.mainnav {
+    background: var(--sidebar-bg);
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: var(--sidebar-width);
+    border-bottom: none;
+    border-right: 1px solid var(--sidebar-border);
+    overflow-y: auto;
+    overflow-x: hidden;
+    /* FIX: raised from 1040 to 1200 — the account-dropdown .overlay
+       (in styles.css) now sits at z-index:1150 so it can dim the
+       white <header>. Without this change, the sidebar (previously
+       1040, below the overlay) would also get dimmed, which wasn't
+       requested. 1200 matches the blue .top-menu strip's z-index, so
+       both the sidebar and the blue strip stay fully bright while
+       only the header + page content dim behind the overlay. */
+    z-index: 1200;
+    transition: width 0.25s ease-in-out;
+    padding-top: 0;
+}
+
+    .mainnav.collapsed {
+        width: var(--sidebar-collapsed-width);
+    }
+
+.sidebar-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 12px;
+    border-bottom: 1px solid var(--sidebar-border);
+    background: #161616;
+    flex-shrink: 0;
+}
+
+    .sidebar-head .sidebar-title {
+        color: #fff;
+        font-size: 11px;
+        font-weight: 600;
+        white-space: nowrap;
+        overflow: hidden;
+        opacity: 1;
+        transition: opacity 0.2s ease-in-out;
+    }
+
+.mainnav.collapsed .sidebar-head .sidebar-title {
+    opacity: 0;
+    width: 0;
+}
+
+.sidebar-collapse-btn {
+    background: transparent;
+    border: 1px solid #444;
+    color: #fff;
+    width: 30px;
+    height: 30px;
+    min-width: 30px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    transition: background 0.2s, transform 0.25s ease-in-out;
+}
+
+    .sidebar-collapse-btn:hover {
+        background: var(--sidebar-accent);
+        border-color: var(--sidebar-accent);
+    }
+
+.mainnav.collapsed .sidebar-collapse-btn i {
+    transform: rotate(180deg);
+}
+
+.mainnav ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    padding: 8px 0;
+    margin: 0;
+    width: 100%;
+}
+
+    .mainnav ul li {
+        position: relative;
+        border-left: none;
+        width: 100%;
+    }
+
+        .mainnav ul li a {
+            color: var(--sidebar-text);
+            text-decoration: none;
+            font-size: 13.5px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 5px 10px;
+            white-space: nowrap;
+        }
+
+            .mainnav ul li a > i:first-child {
+                width: 16px;
+                min-width: 16px;
+                text-align: center;
+                flex-shrink: 0;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .mainnav ul li a span.label {
+                flex: 1;
+                text-align: left;
+            }
+
+            .mainnav ul li a i.fa-caret-down {
+                margin-left: auto;
+                font-size: 11px;
+                transition: transform 0.2s ease-in-out;
+            }
+
+        .mainnav ul li.open > a > i.fa-caret-down {
+            transform: rotate(180deg);
+        }
+
+        .mainnav ul li.open > a {
+            background: var(--sidebar-bg-hover);
+        }
+
+.mainnav > ul > li > a::before {
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    width: 16px;
+    text-align: center;
+    flex-shrink: 0;
+    color: #9fd3ff;
+}
+
+.mainnav.collapsed ul li a {
+    justify-content: center;
+    padding: 11px 0;
+}
+
+    .mainnav.collapsed ul li a span.label,
+    .mainnav.collapsed ul li a i.fa-caret-down {
+        display: none;
+    }
+
+    .mainnav.collapsed ul li a > i:first-child {
+        width: auto;
+        min-width: 0;
+    }
+
+.mainnav .submenu {
+    position: static;
+    display: none;
+    list-style: none;
+    background: #161616;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    box-shadow: none;
+    z-index: auto;
+}
+
+.mainnav ul li.open > .submenu {
+    display: block !important;
+}
+
+.mainnav .submenu li a {
+    padding-left: 40px;
+    font-size: 11.5px;
+    color: #cfcfcf;
+}
+
+.mainnav .submenu .submenu li a {
+    padding-left: 60px;
+}
+
+.mainnav .submenu .submenu {
+    position: static;
+    width: 100%;
+    left: 0;
+    top: 0;
+}
+
+.mainnav.collapsed ul li.open > .submenu {
+    display: none !important;
+}
+
+.mainnav.collapsed .submenu.flyout-open {
+    display: block !important;
+    position: fixed;
+    width: 220px;
+    background: #1e1e1e;
+    box-shadow: 4px 4px 12px rgba(0,0,0,0.3);
+    border-radius: 6px;
+    padding: 6px 0;
+    z-index: 1260;
+}
+
+.mainnav.collapsed .submenu li a {
+    padding-left: 16px;
+}
+
+.mainnav.collapsed .submenu .submenu li a {
+    padding-left: 28px;
+}
+
+.mainnav.collapsed .submenu .submenu.flyout-open {
+    display: block !important;
+    position: fixed;
+    width: 220px;
+    background: #1e1e1e;
+    box-shadow: 4px 4px 12px rgba(0,0,0,0.3);
+    border-radius: 6px;
+    padding: 6px 0;
+    z-index: 1261;
+}
+
+/* ---- Mobile: off-canvas drawer ---- */
+@media (max-width: 768px) {
+    html, body {
+        overflow-x: hidden;
+        width: 100%;
+    }
+
+    body {
+        padding-left: 0 !important;
+    }
+
+    .mainnav {
+        display: flex !important;
+        left: -280px !important;
+        width: 250px !important;
+        height: 100% !important;
+        top: 0 !important;
+        opacity: 0;
+        box-shadow: none;
+        z-index: 1200 !important;
+        transition: left 0.35s ease-in-out, opacity 0.3s ease-in-out;
+        pointer-events: none;
+    }
+
+        .mainnav.active {
+            left: 0 !important;
+            opacity: 1;
+            box-shadow: 4px 0 18px rgba(0, 0, 0, 0.35);
+            pointer-events: auto;
+            z-index: 1210 !important;
+            /* FIX: drawer now starts directly below the fixed 62px header
+               instead of the old "padding-top: 18%" gap, and stops just
+               short of the viewport height so it never rides over the
+               header. This is what produces the Image 2 look: header
+               (hamburger / logo / FY / profile) stays visible above the
+               drawer instead of being covered by / floating over it. */
+            top: 62px !important;
+            height: calc(100% - 62px) !important;
+            padding-top: 0;
+        }
+
+        .mainnav.collapsed {
+            width: 250px !important;
+        }
+
+    .sidebar-collapse-btn {
+        display: none;
+    }
+
+    .sidebar-head {
+        display: none;
+    }
+
+    .mainnav ul {
+        padding-top: 10px;
+    }
+
+    .mainnav.collapsed ul li a span.label,
+    .mainnav.collapsed ul li a i.fa-caret-down {
+        display: flex;
+    }
+
+    .mainnav.collapsed ul li a {
+        justify-content: flex-start;
+        padding: 11px 16px;
+    }
+
+    .mainnav ul li a {
+        font-size: 13.5px !important;
+    }
+
+    .sidebar-backdrop {
+        display: none;
+        position: fixed;
+        /* FIX: was "inset: 0" (covered the whole viewport, including the
+           header, which is why the header looked dimmed in Image 1).
+           Now offset by the header height (62px) so the backdrop only
+           dims the page content below the header, matching Image 2
+           where the header stays fully bright while the drawer is open. */
+        top: 62px;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.5);
+        /* Just below the drawer (1210), so it dims the page content but
+           still sits under the header/bottom nav, which remain visible
+           and undimmed above it. */
+        z-index: 1190;
+    }
+
+        .sidebar-backdrop.active {
+            display: block;
+        }
+
+    /* While the mobile sidebar drawer is open, hide the top-menu's
+       My Account + Financial Year row so it can't visually overlap
+       the sidebar — the header itself (logo/FY/profile icon) stays
+       visible on top by design (see z-index note above). */
+    body.nav-open .top-menu-right {
+        visibility: hidden;
+        pointer-events: none;
+    }
+
+    body.nav-open {
+        overflow: hidden;
+    }
+}
+
+@media (min-width: 769px) {
+    .menu-toggle {
+        display: none !important;
+    }
+
+    .sidebar-backdrop {
+        display: none !important;
+    }
+}
+
+/* =========================================================
+   STICKY FOOTER
+   ========================================================= */
+.footer {
+    position: sticky;
+    bottom: 0;
+    margin-top: auto;
+    width: 100%;
+    z-index: 900;
+}
+
+/* =========================================================
+   SIDE NAV — click-only submenu behavior (kills hover-open)
+   ========================================================= */
+.mainnav ul li:hover > .submenu {
+    display: none !important;
+}
+
+.mainnav ul li.open > .submenu {
+    display: block !important;
+}
+
+/* =========================================================
+   "My Account" top-right menu — click to open, not mouse-over
+   ========================================================= */
+.top-menu-item:hover .top-submenu {
+    display: none !important;
+}
+
+.top-menu-item .top-submenu.open {
+    display: block !important;
+    z-index: 1200 !important;
+    transition: none !important;
+    animation: none !important;
+}
+
+.top-menu-item {
+    /* FIX: raised from 1100 to 1200 — above the .overlay (styles.css,
+       z-index:1150), which now dims the header, the blue .top-menu
+       strip, and the page content. This keeps ONLY the "My Account"
+       button + its dropdown (and the sidebar, .mainnav, also at
+       1200) fully bright and clickable while everything else dims. */
+    z-index: 1200;
+}
+
+.overlay {
+    transition: none !important;
+}
+
+/* =========================================================
+   Financial Year dropdown — top-right corner, in the top-menu bar
+   ========================================================= */
+.top-menu-fy {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-right: 16px;
+}
+
+    .top-menu-fy label {
+        color: #ffffff;
+        font-size: 13px;
+        margin: 0;
+        white-space: nowrap;
+    }
+
+    .top-menu-fy select {
+        background: #ffffff;
+        color: #1e1e1e;
+        border: none;
+        border-radius: 4px;
+        padding: 4px 8px;
+        font-size: 13px;
+        cursor: pointer;
+        height: auto;
+    }
+
+        .top-menu-fy select:focus {
+            outline: 2px solid rgba(255, 255, 255, 0.6);
+        }
+
+@media (max-width: 768px) {
+    .top-menu {
+        flex-wrap: wrap;
+        padding: 10px;
+    }
+
+    .top-menu-fy {
+        margin-right: 8px;
+    }
+}
+
+/* =========================================================
+   Footer social icons — 5px spacing + "Follow Us" label
+   ========================================================= */
+.social-icons {
+    gap: 5px !important;
+}
+
+    .social-icons i {
+        padding-left: 0 !important;
+    }
+
+.social-icons-label {
+    color: inherit;
+    font-size: 10pt;
+    margin-right: 4px;
+    white-space: nowrap;
+}
+
+/* =========================================================
+   Dashboard title inside .top-menu (left-aligned on desktop)
+   ========================================================= */
+.top-menu {
+    justify-content: space-between !important;
+}
+
+.top-menu-page-title {
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.top-menu-right {
+    display: flex;
+    align-items: center;
+    gap: 0;
+}
+
+@media (max-width: 768px) {
+    .top-menu {
+        flex-wrap: wrap;
+        margin-top: 2%;
+    }
+
+    .top-menu-page-title {
+        color: #072f97;
+        font-size: 18px;
+        flex: 1 0 100%;
+        margin-bottom: 6px;
+    }
+
+    .top-menu-right {
+        flex-wrap: wrap;
+        row-gap: 8px;
+        justify-content: center;
+        width: 100%;
+    }
+}
+
+/* =========================================================
+   Dashboard page tweaks
+   ========================================================= */
+.card.h-auto {
+    margin-top: 20px;
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding-left: 10px !important;
+        padding-right: 10px !important;
+    }
+
+    .top-menu-page-title {
+        text-align: center;
+        width: 100%;
+    }
+
+    .top-menu-fy {
+        width: 100%;
+        justify-content: center;
+    }
+
+        .top-menu-fy select {
+            width: 50%;
+        }
+}
+
+/* =========================================================
+   Search card "Financial Year" field (#companystate) —
+   center the whole column (label + dropdown) on mobile,
+   dropdown at 50% width
+   ========================================================= */
+@media (max-width: 768px) {
+    .col-md-4.col-12.mb-3.no-padding-right {
+        text-align: center;
+    }
+
+        .col-md-4.col-12.mb-3.no-padding-right .dropdown {
+            width: 50%;
+            margin: 0 auto;
+        }
+
+    #companystate {
+        width: 100%;
+    }
+}
+
+.company-profile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px 10px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 8px;
+    flex-shrink: 0;
+}
+
+.company-logo {
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #6c757d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 8px;
+}
+
+    .company-logo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+.company-name {
+    font-size: 11.5px;
+    font-weight: 500;
+    color: #fff;
+    word-break: break-word;
+}
+
+.mainnav.collapsed .company-name {
+    display: none;
+}
+
+.mainnav.collapsed .company-profile {
+    display: none;
+}
+
+.profile-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    background: #dedede;
+    color: #fff;
+    font-size: 20px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.fa-user:before {
+    color: #444;
+}
+
+.profile-icon:hover {
+    background: #084298;
+    color: #fff;
+    transform: scale(1.1);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+/* =========================================================
+   MOBILE-ONLY LOGOUT ITEM — appended to sidebar nav after
+   "Contact" (see index.html). Hidden on desktop; only shown
+   in the mobile off-canvas drawer. Superseded by the fixed
+   mobile bottom nav (below), which now covers Logout on
+   mobile, so this in-sidebar item is hidden there too — see
+   the ".mobile-logout-item { display:none }" rule inside the
+   767.98px bottom-nav block further down.
+   ========================================================= */
+@media (min-width: 768px) {
+    .mobile-logout-item {
+        display: none !important;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .mobile-logout-item {
+        margin-top: 6px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+        .mobile-logout-item > a {
+            color: #ff6b6b;
+        }
+
+            .mobile-logout-item > a:hover,
+            .mobile-logout-item > a:active {
+                background: rgba(255, 107, 107, 0.12);
+            }
+}
+
+@media (max-width: 768px) {
+
+    /* Fix the header (logo, Financial Year, profile icon) to the top
+       of the viewport on mobile only, so it stays visible while the
+       page — or the open drawer — scrolls beneath it. Desktop/tablet
+       header behavior (position: relative, in normal flow) is
+       untouched. */
+    header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+        /* FIX: raised from 1100 to 1230 — now above both the mobile
+           drawer (.mainnav.active, z-index:1210) and its backdrop
+           (.sidebar-backdrop, z-index:1190). This guarantees the
+           header (hamburger / logo / Financial Year / profile icon)
+           always renders on top and stays fully bright/undimmed while
+           the sidebar drawer is open, matching Image 2. */
+        z-index: 1230;
+    }
+
+    /* Header is now taken out of normal document flow (position:fixed),
+       so push page content down by the header's height to avoid it
+       being hidden underneath. Adjust this value if your header's
+       actual rendered height differs on your device testing. */
+    body {
+        padding-top: 62px;
+    }
+
+    /* The top-menu bar (blue "Dashboard" bar) sits directly under the
+       header in normal flow — no extra offset needed there since
+       body's padding-top already accounts for the header space. */
+}
+
+/* =========================================================
+   MOBILE BOTTOM NAV — Dashboard / Add Customer / + (Invoice) /
+   Add Product / Logout. Shares the same .mnav-item / .mnav-fab
+   class names used on pos-billing.html so both pages render an
+   identical bottom bar. Fixed to the viewport bottom.
+
+   Stays VISIBLE — sitting on top of — the off-canvas sidebar
+   drawer when it's open (per the reference design: the bottom
+   bar stays bright/usable while the dark drawer is showing).
+   That's done purely with stacking order: the drawer
+   (.mainnav.active) is z-index:1210 and its dimming backdrop
+   (.sidebar-backdrop) is z-index:1190, both LOWER than this bar's
+   z-index:1220, so the bar always renders above both and stays
+   fully clickable — no visibility toggling needed.
+
+   COLOR STATE: only the item for the CURRENT page should read
+   blue — every other item (icon + label) stays gray. Add
+   class="mnav-item active" (or "mnav-fab active" for the center
+   button) to whichever link matches the current page, server-side
+   or via a small inline script comparing the link's href against
+   location.pathname. Nothing else in this file needs to change
+   per page — the coloring below reacts purely to the "active"
+   class.
+   ========================================================= */
+.mobile-bottom-nav {
+    display: none;
+}
+
+@media (max-width: 767.98px) {
+    body {
+        padding-bottom: 64px; /* keeps footer/content clear of the fixed bar */
+    }
+
+    .mobile-bottom-nav {
+        display: flex;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 1220; /* above .mainnav.active (1210) and .sidebar-backdrop (1190) */
+        background: #fff;
+        border-top: 1px solid #e6e8ec;
+        align-items: center;
+        justify-content: space-around;
+        padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+        box-shadow: 0 -2px 10px rgba(0, 0, 0, .06);
+    }
+
+    /* Default (inactive) state: gray icon + gray label */
+    .mnav-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+        font-size: 10px;
+        font-weight: 600;
+        color: #6c757d;
+        background: none;
+        border: none;
+        padding: 4px 6px;
+        cursor: pointer;
+        text-decoration: none;
+    }
+
+        .mnav-item i {
+            font-size: 17px;
+            color: inherit; /* icon always matches the label's gray/blue state */
+        }
+
+        /* Active (current-page) state: blue icon + blue label.
+           This is the ONLY selector that should ever turn an item blue —
+           mark the current page's link with class="mnav-item active". */
+        .mnav-item.active {
+            color: #0d47a1;
+        }
+
+    /* Center "+" button: blue by default (its own circular background,
+       not the icon/label pattern above). If the "+" page itself is the
+       current page, .active swaps it to green so it still reads as
+       "selected" against the other blue circle state. */
+    .mnav-fab {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: #0d47a1;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        margin-top: -26px;
+        box-shadow: 0 4px 10px rgba(13, 71, 161, .4);
+        border: 3px solid #fff;
+        cursor: pointer;
+        text-decoration: none;
+    }
+
+        .mnav-fab.active {
+            background: #198754;
+        }
+
+    /* The old in-sidebar "Logout" item is now redundant — the bottom
+       nav's Logout icon covers this on mobile. */
+    .mobile-logout-item {
+        display: none !important;
+    }
+}

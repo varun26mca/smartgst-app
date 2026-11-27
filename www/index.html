@@ -1,0 +1,629 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartGST® - Accounting Software | Powered by inRGB® Solutions </title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- jQuery (single full copy), Popper, Bootstrap, Chart.js -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/smoothness/jquery-ui.css">
+
+    <link href="css/styles.css" rel="stylesheet" />
+    <link href="css/responsive.css" rel="stylesheet" />
+    <link href="css/sidebar.css" rel="stylesheet" />
+    <link href="css/loader.css" rel="stylesheet" />
+</head>
+<body class="dashboard-page">
+
+    <div id="pageLoader" class="page-loader hidden" aria-hidden="true">
+        <img src="images/loading.gif" alt="Loading...">
+    </div>
+
+    <header>
+        <div class="menu-toggle" aria-label="Toggle navigation">
+            <span class="hamburger">☰</span>
+        </div>
+        <div class="header-left">
+            <img src="images/logo.png" alt="Logo" width="200">
+        </div>
+        <div class="header-right">
+            <div class="header-fy-inline">
+                <label for="headerFinancialYear">Financial Year</label>
+                <select id="headerFinancialYear" name="headerFinancialYear">
+                    <option value="25-26" selected="">25-26</option>
+                    <option value="24-25">24-25</option>
+                    <option value="23-24">23-24</option>
+                </select>
+            </div>
+            <div class="header-profile-wrap">
+                <button type="button" class="header-icon-btn" id="headerProfileBtn" aria-label="Account menu" aria-expanded="false">
+                    <i class="fa-solid fa-circle-user"></i>
+                </button>
+                <ul class="header-profile-menu" id="headerProfileMenu">
+                    <li><a href="companyprofile.html"><i class="fa-solid fa-building"></i> Company Profile</a></li>
+                    <li><a href="#" id="change-password-link1"><i class="fa-solid fa-key"></i> Change Password</a></li>
+                    <li><a href="templete.html"><i class="fa-solid fa-cogs"></i> Template Setting</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <!-- Bootstrap Modal Structure -->
+    <div class="modal fade" id="myModal" tabindex="-1" aria-labelledby="modalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content modal-invoice">
+                <div class="modal-header">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" id="modalBody"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="overlay"></div>
+
+    <div class="top-menu">
+        <h2 class="top-menu-page-title">Dashboard</h2>
+        <div class="top-menu-right">
+            <a href="login.html?loggedout=1" id="logoutBtn">Logout » </a>
+            <div class="top-menu-item">
+                <a href=""> My Account <i class="fa-solid fa-caret-down"></i> </a>
+                <ul class="top-submenu">
+                    <li><a href="companyprofile.html"><i class="fa-solid fa-building"></i>Company Profile</a></li>
+                    <li><a href="#" id="change-password-link"><i class="fa-solid fa-key"></i> Change Password</a></li>
+                    <li><a href="templete.html"><i class="fa-solid fa-cogs"></i>Template Setting</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="profileModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Your Profile</h2>
+            <form id="profileForm">
+                <div class="mb-3">
+                    <label for="userName" class="form-label">Full Name <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="userName" placeholder="Enter your full name">
+                </div>
+                <div class="mb-3">
+                    <label for="userEmail" class="form-label">Email address <span class="text-danger">*</span></label>
+                    <input type="email" class="form-control" id="userEmail" placeholder="Enter your email" required>
+                </div>
+                <div class="mb-3">
+                    <label for="userMobile" class="form-label">Mobile Number<span class="text-danger">*</span></label>
+                    <input type="tel" class="form-control" id="userMobile" placeholder="Enter your mobile number" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Submit</button>
+            </form>
+            <div id="successAlert" class="alert alert-success mt-3" role="alert" style="display: none;">
+                Profile updated successfully!
+            </div>
+        </div>
+    </div>
+
+    <div id="changePasswordModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Change Password</h2>
+            <form id="changePasswordForm" novalidate>
+                <div class="mb-3 password-wrapper" id="oldPasswordWrapper">
+                    <label for="oldPassword" class="form-label">Old Password</label>
+                    <input type="password" class="form-control" id="oldPassword" required>
+                    <i class="fa-solid fa-eye-slash toggle-password" data-target="oldPassword"></i>
+                    <small class="pw-hint" id="oldPasswordHint"></small>
+                </div>
+                <div class="mb-3 password-wrapper" id="newPasswordWrapper">
+                    <label for="newPassword" class="form-label">New Password</label>
+                    <input type="password" class="form-control" id="newPassword" required minlength="6">
+                    <i class="fa-solid fa-eye-slash toggle-password" data-target="newPassword"></i>
+                    <small class="pw-hint" id="newPasswordHint"></small>
+                </div>
+                <div class="mb-3 password-wrapper" id="confirmPasswordWrapper">
+                    <label for="confirmPassword" class="form-label">Confirm Password</label>
+                    <input type="password" class="form-control" id="confirmPassword" required>
+                    <i class="fa-solid fa-eye-slash toggle-password" data-target="confirmPassword"></i>
+                    <small class="pw-hint" id="confirmPasswordHint"></small>
+                </div>
+                <button type="submit" class="btn btn-primary">Change Password</button>
+            </form>
+            <div id="passwordSuccessAlert" class="alert alert-success mt-3">Password changed successfully!</div>
+            <div id="passwordErrorAlert" class="alert alert-danger mt-3">New and Confirm Passwords do not match!</div>
+        </div>
+    </div>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <nav class="mainnav">
+        <div class="sidebar-head">
+            <span class="sidebar-title">SmartGST™ Software</span>
+            <button class="sidebar-collapse-btn" id="sidebarCollapseBtn" aria-label="Collapse menu">
+                <i class="fa-solid fa-angles-left"></i>
+            </button>
+        </div>
+        <div class="company-profile">
+            <div class="company-logo">
+                <img src="images/profile.gif" alt="" id="companyLogo">
+            </div>
+            <div class="company-name" id="companyName">inRGB Solution</div>
+        </div>
+        <ul>
+            <li><a href="../index.html"><i class="fa-solid fa-gauge"></i><span class="label">Dashboard</span></a></li>
+            <li>
+                <a href="#" class="has-submenu"><i class="fa-solid fa-users"></i><span class="label">Clients</span> <i class="fa-solid fa-caret-down"></i></a>
+                <ul class="submenu">
+                    <li><a href="../addclient.html">Add Client</a></li>
+                    <li><a href="viewclient.html">Clients Summary</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="#" class="has-submenu"><i class="fa-solid fa-truck"></i><span class="label">Vendors</span> <i class="fa-solid fa-caret-down"></i></a>
+                <ul class="submenu">
+                    <li><a href="../addvendor.html">Add Vendor</a></li>
+                    <li><a href="viewvendor.html">Venor Summary</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="#" class="has-submenu"><i class="fa-solid fa-box"></i><span class="label">Products</span> <i class="fa-solid fa-caret-down"></i></a>
+                <ul class="submenu">
+                    <li><a href="../addproduct.html">Add Product</a></li>
+                    <li><a href="viewproducts.html">Product Summary</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="#" class="has-submenu"><i class="fa-solid fa-cart-shopping"></i><span class="label">Sales</span> <i class="fa-solid fa-caret-down"></i></a>
+                <ul class="submenu">
+                    <li><a href="../addinvoicing.html">Add Invoice</a></li>
+                    <li><a href="../addproinvoice.html">Add Proforma Invoice</a></li>
+                    <li><a href="../creditnote.html">Credit Note</a></li>
+                    <li><a href="receivablerpt.html">Receivables/Receipts</a></li>
+                    <li><a href="viewreceipts.html">Receipt Summary</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="#" class="has-submenu"><i class="fa-solid fa-basket-shopping"></i><span class="label">Purchase</span> <i class="fa-solid fa-caret-down"></i></a>
+                <ul class="submenu">
+                    <li><a href="../addpurchase.html">Add Purchase</a></li>
+                    <li><a href="../debitnote.html">Debit Note</a></li>
+                    <li><a href="../payableresipt.html">Payable/Receipts</a></li>
+                    <li><a href="../viewpayments.html">Receipt Summary</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="#" class="has-submenu"><i class="fa-solid fa-file-signature"></i><span class="label">Quotation</span> <i class="fa-solid fa-caret-down"></i></a>
+                <ul class="submenu">
+                    <li><a href="../addquote.html">Add Quotation</a></li>
+                    <li><a href="viewquote.html">Quotation Summary</a></li>
+                </ul>
+            </li>
+            <li><a href="viewinventory.html"><i class="fa-solid fa-warehouse"></i><span class="label">Inventory</span></a></li>
+            <li>
+                <a href="#" class="has-submenu">
+                    <i class="fa-solid fa-coins"></i>
+                    <span class="label">Expenses</span>
+                    <i class="fa-solid fa-caret-down"></i>
+                </a>
+                <ul class="submenu">
+                    <li><a href="addexpenses.html" class="has-submenu"> Add Expenses </a></li>
+                    <li><a href="viewexpenses.html" class="has-submenu">Expenses Summary </a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="reports.html" class="has-submenu"><i class="fa-solid fa-chart-line"></i><span class="label">Reports</span> </a>
+            </li>
+            <li><a href="contact.html"><i class="fa-solid fa-envelope"></i><span class="label">Contact</span></a></li>
+            <li class="mobile-logout-item"><a href="login.html?loggedout=1"><i class="fa-solid fa-right-from-bracket"></i><span class="label">Logout</span></a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+
+        <div class="row mt-4">
+            <div class="col-md-12">
+                <div class="card h-auto">
+                    <div class="row mt-4 gx-4 gy-3 align-items-center">
+                        <div class="col-md-6 col-12">
+                            <div class="row gx-3" style="padding-bottom: 1.5px;"></div>
+                        </div>
+                        <div class="col-md-6 col-12 d-flex justify-content-end align-items-center gap-2 flex-wrap">
+                            <a href="pos-billing.html" class="btn custom-creditinvocie-btn" style="background:#0d47a1;color:#fff;">
+                                <i class="fa-solid fa-cash-register"></i> POS Billing
+                            </a>
+                            <a href="addinvoicing.html" class="btn custom-creditinvocie-btn">
+                                <i class="fa-solid fa-file-invoice"></i> Create Invoice
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-md-4 g-3">
+
+                <div class="col">
+                    <div class="card dashboard-card shadow-sm bg-primary">
+                        <div class="card-body">
+                            <div class="text-content"><h6>Total Sales</h6><h4>₹4,23,15,000</h4></div>
+                            <div class="icon-box"><i class="fas fa-shopping-cart"></i></div>
+                        </div>
+                        <i class="fas fa-shopping-cart bg-icon"></i>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="card dashboard-card shadow-sm bg-success">
+                        <div class="card-body">
+                            <div class="text-content"><h6>Received</h6><h4>₹120,000</h4></div>
+                            <div class="icon-box"><i class="fas fa-chart-line"></i></div>
+                        </div>
+                        <i class="fas fa-chart-line bg-icon"></i>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="card dashboard-card shadow-sm bg-primary">
+                        <div class="card-body">
+                            <div class="text-content"><h6>Taxable Amount</h6><h4>₹48,492</h4></div>
+                            <div class="icon-box"><i class="fas fa-indian-rupee-sign"></i></div>
+                        </div>
+                        <i class="fas fa-indian-rupee-sign bg-icon"></i>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="card dashboard-card shadow-sm bg-danger">
+                        <div class="card-body">
+                            <div class="text-content"><h6>Due</h6><h4>₹25,000</h4></div>
+                            <div class="icon-box"><i class="fas fa-hourglass-half"></i></div>
+                        </div>
+                        <i class="fas fa-hourglass-half bg-icon"></i>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="card dashboard-card shadow-sm bg-info text-dark">
+                        <div class="card-body">
+                            <div class="text-content"><h6>Purchases Today</h6><h4>₹8,500</h4></div>
+                            <div class="icon-box"><i class="fas fa-truck"></i></div>
+                        </div>
+                        <i class="fas fa-truck bg-icon"></i>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="card dashboard-card shadow-sm bg-secondary">
+                        <div class="card-body">
+                            <div class="text-content"><h6>Purchases This Month</h6><h4>₹95,000</h4></div>
+                            <div class="icon-box"><i class="fas fa-boxes"></i></div>
+                        </div>
+                        <i class="fas fa-boxes bg-icon"></i>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="card dashboard-card shadow-sm bg-dark">
+                        <div class="card-body">
+                            <div class="text-content"><h6>Total Purchases</h6><h4>₹4.1M</h4></div>
+                            <div class="icon-box"><i class="fas fa-wallet"></i></div>
+                        </div>
+                        <i class="fas fa-wallet bg-icon"></i>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="card dashboard-card shadow-sm bg-warning">
+                        <div class="card-body">
+                            <div class="text-content"><h6>Purchases Pending</h6><h4>₹18,000</h4></div>
+                            <div class="icon-box"><i class="fas fa-exclamation-circle"></i></div>
+                        </div>
+                        <i class="fas fa-exclamation-circle bg-icon"></i>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Top 5 Recent Sales -->
+            <div class="col-xs-6 col-md-4">
+                <h5 class="dashboard-title">Top 5 Recent Sales</h5>
+                <div class="table-responsive">
+                    <table id="tbleffect">
+                        <thead>
+                            <tr>
+                                <th>S.No</th>
+                                <th>Name</th>
+                                <th>Invoice Date</th>
+                                <th>Amount</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td data-label="S.No">1</td>
+                                <td data-label="Name">Aere</td>
+                                <td data-label="Invoice Date">12/03/2025</td>
+                                <td data-label="Total Amount">₹1,344.00</td>
+                                <td data-label="Action">
+                                    <div class="icon-container">
+                                        <a href="#" id="InvoiceopenModal-123" class="InvoiceopenModal"><i class="fa fa-eye" style="color: #000;" aria-hidden="true"></i> </a>
+                                        <a href="#"><i class="fa-solid fa-file-pdf" style="color: #ff5733;"></i></a>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td data-label="S.No">2</td>
+                                <td data-label="Name">Bsds</td>
+                                <td data-label="Invoice Date">12/03/2025</td>
+                                <td data-label="Total Amount">₹1,344.00</td>
+                                <td data-label="Action">
+                                    <div class="icon-container">
+                                        <a href="#" id="InvoiceopenModal-123" class="InvoiceopenModal"><i class="fa fa-eye" style="color: #000;" aria-hidden="true"></i> </a>
+                                        <a href="#"><i class="fa-solid fa-file-pdf" style="color: #ff5733;"></i></a>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td data-label="S.No">3</td>
+                                <td data-label="Name">Ccsds</td>
+                                <td data-label="Invoice Date">12/03/2025</td>
+                                <td data-label="Total Amount">₹1,344.00</td>
+                                <td data-label="Action">
+                                    <div class="icon-container">
+                                        <a href="#" id="InvoiceopenModal-123" class="InvoiceopenModal"><i class="fa fa-eye" style="color: #000;" aria-hidden="true"></i> </a>
+                                        <a href="#"><i class="fa-solid fa-file-pdf" style="color: #ff5733;"></i></a>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td data-label="S.No">4</td>
+                                <td data-label="Name">Dwewew</td>
+                                <td data-label="Invoice Date">12/02/2025</td>
+                                <td data-label="Total Amount">₹1,344.00</td>
+                                <td data-label="Action">
+                                    <div class="icon-container">
+                                        <a href="#" id="InvoiceopenModal-123" class="InvoiceopenModal"><i class="fa fa-eye" style="color: #000;" aria-hidden="true"></i> </a>
+                                        <a href="#"><i class="fa-solid fa-file-pdf" style="color: #ff5733;"></i></a>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td data-label="S.No">5</td>
+                                <td data-label="Name">Edsds</td>
+                                <td data-label="Invoice Date">12/02/2025</td>
+                                <td data-label="Total Amount">₹1,344.00</td>
+                                <td data-label="Action">
+                                    <div class="icon-container">
+                                        <a href="#" id="InvoiceopenModal-123" class="InvoiceopenModal"><i class="fa fa-eye" style="color: #000;" aria-hidden="true"></i> </a>
+                                        <a href="#"><i class="fa-solid fa-file-pdf" style="color: #ff5733;"></i></a>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Top 5 Due List -->
+            <div class="col-xs-6 col-md-4">
+                <h5 class="dashboard-title">Top 5 Due List</h5>
+                <div class="table-responsive">
+                    <table id="tbleffect">
+                        <thead>
+                            <tr>
+                                <th>S.No</th>
+                                <th>Name</th>
+                                <th>Total Amount</th>
+                                <th>Paid</th>
+                                <th>Due</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td data-label="S.No">1</td>
+                                <td data-label="Name">Adfd</td>
+                                <td data-label="Total Amount">₹1,344.00</td>
+                                <td data-label="Paid">₹1,344.00</td>
+                                <td data-label="Due"><span class="badge bg-danger">₹1,344.00</span></td>
+                            </tr>
+                            <tr>
+                                <td data-label="S.No">2</td>
+                                <td data-label="Name">Bvds</td>
+                                <td data-label="Total Amount">₹1,344.00</td>
+                                <td data-label="Paid">₹1,344.00</td>
+                                <td data-label="Due"><span class="badge bg-danger">₹1,344.00</span></td>
+                            </tr>
+                            <tr>
+                                <td data-label="S.No">3</td>
+                                <td data-label="Name">Cdwwd</td>
+                                <td data-label="Total Amount">₹1,344.00</td>
+                                <td data-label="Paid">₹1,344.00</td>
+                                <td data-label="Due"><span class="badge bg-danger">₹1,344.00</span></td>
+                            </tr>
+                            <tr>
+                                <td data-label="S.No">4</td>
+                                <td data-label="Name">Dbvdw</td>
+                                <td data-label="Total Amount">₹1,344.00</td>
+                                <td data-label="Paid">₹1,344.00</td>
+                                <td data-label="Due"><span class="badge bg-danger">₹1,344.00</span></td>
+                            </tr>
+                            <tr>
+                                <td data-label="S.No">5</td>
+                                <td data-label="Name">Edwd</td>
+                                <td data-label="Total Amount">₹1,344.00</td>
+                                <td data-label="Paid">₹1,344.00</td>
+                                <td data-label="Due"><span class="badge bg-danger">₹1,344.00</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Original chart (still drawn by js/dashboard.js) -->
+            <div class="col-xs-6 col-md-4">
+                <h5 class="dashboard-title">Last 12 Months Sales Chart</h5>
+                <canvas id="salesChart"></canvas>
+            </div>
+
+            <!-- Sales vs Purchase bar chart (month wise only) -->
+            <div class="col-12 mt-4">
+                <div class="card p-3">
+                    <div style="position:relative; height:360px;">
+                        <canvas id="salesPurchaseChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-left">
+            <p>Powered By inRGB Solutions Pvt Ltd.,</p>
+        </div>
+        <div class="footer-right">
+            <div class="social-icons">
+                <span class="social-icons-label">Follow Us</span>
+                <i class="fab fa-facebook"></i>
+                <i class="fab fa-youtube"></i>
+                <i class="fab fa-instagram"></i>
+            </div>
+        </div>
+    </footer>
+
+    <nav class="mobile-bottom-nav" id="mobileBottomNav">
+        <a href="../index.html" class="mnav-item active">
+            <i class="fa-solid fa-house"></i>
+            <span>Dashboard</span>
+        </a>
+        <a href="../addclient.html" class="mnav-item">
+            <i class="fa-solid fa-user-plus"></i>
+            <span>Customer</span>
+        </a>
+        <a href="../addinvoicing.html" class="mnav-fab" aria-label="Add Invoice">
+            <i class="fa-solid fa-plus"></i>
+        </a>
+        <a href="../addproduct.html" class="mnav-item">
+            <i class="fa-solid fa-box"></i>
+            <span>Add Product</span>
+        </a>
+        <a href="login.html?loggedout=1" class="mnav-item">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>Logout</span>
+        </a>
+    </nav>
+
+    <!-- App scripts -->
+    <script src="js/loader.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/account.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- Sales vs Purchase chart (month wise only) -->
+    <script>
+        /* ==========================================================
+           CHANGE COLORS HERE (any hex / rgb / rgba value)
+           ========================================================== */
+        const CHART_COLORS = {
+            sales: '#023D22',      // Sales bars
+            purchase: '#E24252',   // Purchase bars
+            title: '#222222',      // Chart title text
+            legendText: '#333333', // Legend text
+            axisText: '#444444',   // X and Y axis labels
+            gridLine: '#e3e3e3'    // Horizontal grid lines
+        };
+
+        const REPORT_DAYS = 30;    // change to 7, 15, 60 etc. if needed
+        let spChart = null;
+
+        function renderSalesPurchaseChart(labels, sales, purchase) {
+            const ctx = document.getElementById('salesPurchaseChart').getContext('2d');
+            if (spChart) spChart.destroy();
+
+            spChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [
+                        { label: 'Sales', data: sales, backgroundColor: CHART_COLORS.sales, barPercentage: 0.9, categoryPercentage: 0.7 },
+                        { label: 'Purchase', data: purchase, backgroundColor: CHART_COLORS.purchase, barPercentage: 0.9, categoryPercentage: 0.7 }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: { display: true, text: 'Sales vs Purchase (Last ' + REPORT_DAYS + ' Days)', color: CHART_COLORS.title, font: { size: 16, weight: '600' } },
+                        legend: { position: 'top', labels: { boxWidth: 10, boxHeight: 10, color: CHART_COLORS.legendText } },
+                        tooltip: { callbacks: { label: c => c.dataset.label + ': ₹' + Number(c.raw).toLocaleString('en-IN') } }
+                    },
+                    scales: {
+                        x: {
+                            grid: { display: false },
+                            ticks: {
+                                color: CHART_COLORS.axisText,
+                                autoSkip: false,     // show every date with its month
+                                maxRotation: 90,
+                                minRotation: 45,
+                                font: { size: 11 }
+                            }
+                        },
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: CHART_COLORS.gridLine },
+                            ticks: { color: CHART_COLORS.axisText }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Returns the last N days as Date objects, oldest first, ending today
+        function getLastNDays(n) {
+            const days = [];
+            const today = new Date();
+            for (let i = n - 1; i >= 0; i--) {
+                days.push(new Date(today.getFullYear(), today.getMonth(), today.getDate() - i));
+            }
+            return days;
+        }
+
+        // Label like "18 Oct"
+        function formatDayLabel(d) {
+            return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short' });
+        }
+
+        // Local date as YYYY-MM-DD (avoids the UTC shift from toISOString in IST)
+        function toYMD(d) {
+            const m = String(d.getMonth() + 1).padStart(2, '0');
+            const day = String(d.getDate()).padStart(2, '0');
+            return d.getFullYear() + '-' + m + '-' + day;
+        }
+
+        function loadSalesPurchase() {
+            const days = getLastNDays(REPORT_DAYS);
+            const labels = days.map(formatDayLabel);
+
+            // TODO: replace the sample data below with your API data.
+            // Arrays must be in the same order as `days`, oldest first:
+            //
+            // fetch('/api/reports/sales-purchase?from=' + toYMD(days[0]) + '&to=' + toYMD(days[days.length - 1]))
+            //     .then(r => r.json())
+            //     .then(d => renderSalesPurchaseChart(labels, d.sales, d.purchase));
+            //
+            // Sample data for testing:
+            const sales = labels.map(() => Math.round(8000 + Math.random() * 20000));
+            const purchase = labels.map(() => Math.round(5000 + Math.random() * 15000));
+
+            renderSalesPurchaseChart(labels, sales, purchase);
+        }
+
+        document.addEventListener('DOMContentLoaded', loadSalesPurchase);
+    </script>
+
+</body>
+</html>
